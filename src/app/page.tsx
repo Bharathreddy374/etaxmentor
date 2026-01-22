@@ -59,7 +59,7 @@ export default function HomePage() {
             <div className="h-4"></div> {/* Added space */}
             <div className="h-4"></div> {/* Added space */}
             <div className="h-4"></div> {/* Added space */}
-            
+          
             
           </div>
         </div>
@@ -468,7 +468,7 @@ export default function HomePage() {
               Avoid Penalties. Maximize Deductions. File Your ITR Accurately with eTaxMentor&apos;s Trusted CAs. 
               100% Compliant and Stress-Free.
             </p>
-            <div className="flex flex-col sm:flex-row gap-5 justify-end">
+            <div className="flex flex-col sm:flex-row gap-5 justify-center">
               <Link href="/contact">
                 <Button size="xl" variant="secondary" className="min-w-55">
                   Contact Us Today
