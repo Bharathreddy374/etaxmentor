@@ -228,9 +228,9 @@ export default function Header() {
                     <Link
                       href="/login"
                       onClick={() => setIsMenuOpen(false)}
-                      className="px-4 py-3 text-[#1E3A8A] font-semibold hover:bg-blue-50 rounded-lg transition-colors"
+                      className="mx-4 py-3 text-center border-2 border-[#1E3A8A] text-[#1E3A8A] font-semibold rounded-lg hover:bg-blue-50 transition-colors"
                     >
-                      Login
+                      Login / Register
                     </Link>
                     <Link
                       href="/services/itr-filing"
