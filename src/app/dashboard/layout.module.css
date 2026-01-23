@@ -1,0 +1,224 @@
+.container {
+  display: flex;
+  height: 100vh;
+  background-color: #f9fafb;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 16rem;
+  background-color: white;
+  border-right: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s ease;
+}
+
+.sidebarCollapsed {
+  width: 5rem;
+}
+
+.sidebarLogo {
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  background-color: #fdf2f8;
+  transition: padding 0.3s ease;
+}
+
+.sidebarCollapsed .sidebarLogo {
+  padding: 0;
+  justify-content: center;
+}
+
+.logoIcon {
+  width: 2rem;
+  height: 2rem;
+  background-color: #1e40af;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+}
+
+.logoText {
+  font-weight: bold;
+  color: #1e3a8a;
+  font-size: 1.125rem;
+}
+
+/* Sidebar Navigation */
+.sidebarNav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sidebarItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+  color: #4b5563;
+}
+
+.sidebarCollapsed .sidebarItem {
+  justify-content: center;
+  padding: 0.625rem 0;
+  gap: 0;
+}
+
+.sidebarItem:hover {
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+.sidebarItemActive {
+  background-color: #eff6ff;
+  color: #1e40af;
+  font-weight: 500;
+}
+
+.sidebarIcon {
+  width: 1.5rem;
+  height: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sidebarLabel {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Logout Button */
+.logoutButton {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #dc2626;
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.logoutButton:hover {
+  background-color: #fee2e2;
+}
+
+.logoutButtonContainer {
+  border-top: 1px solid #e5e7eb;
+  padding: 0.75rem;
+  transition: padding 0.3s ease;
+}
+
+.sidebarCollapsed .logoutButtonContainer {
+  padding: 0.75rem 0.5rem;
+}
+
+.sidebarCollapsed .logoutButton {
+  justify-content: center;
+  padding: 0.625rem 0;
+}
+
+/* Main Content Area */
+.mainContent {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Top Navbar */
+.topNavbar {
+  height: 4rem;
+  background-color: white;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+}
+
+.pageTitle {
+  text-transform: capitalize;
+  color: #4b5563;
+  font-weight: 500;
+  padding-left: 2rem;
+}
+
+/* Navbar Actions */
+.navbarActions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Notification Link */
+.notificationLink {
+  cursor: pointer;
+  transition: color 0.2s ease;
+  color: #6b7280;
+}
+
+.notificationLink:hover {
+  color: #374151;
+}
+
+/* User Profile Link */
+.userProfileLink {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  color: #4b5563;
+  padding-right: 2rem;
+}
+
+.userProfileLink:hover {
+  color: #2563eb;
+}
+
+.userName {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #4b5563;
+}
+
+.userAvatar {
+  width: 2rem;
+  height: 2rem;
+  background-color: #2563eb;
+  border-radius: 50%;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+}
+
+/* Page Content */
+.pageContent {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+}

@@ -1,12 +1,13 @@
 'use client'
 
-// import Image from 'next/image'
+import Image from 'next/image'
 import Link from 'next/link'
 import { 
   Target, Eye, Award, Users, CheckCircle, ArrowRight,
   Shield, Clock, ThumbsUp, Headphones, TrendingUp, Heart
 } from 'lucide-react'
 import { Button, Card, CardContent } from '@/components/ui'
+import { AboutTimeline } from '@/components/AboutTimeline'
 
 const stats = [
   { number: '10,000+', label: 'Happy Clients' },
@@ -40,32 +41,32 @@ const values = [
 
 const team = [
   {
-    name: 'CA Rajesh Kumar',
-    role: 'Founder & Managing Partner',
+    name: 'CA Subba Nagaraju',
+    role: 'Founder & CEO',
     experience: '20+ years',
     expertise: 'Direct Taxation, Corporate Law',
-    image: '/team/rajesh.jpg',
+    image: '/Leadership/nagarajusir.jpeg',
   },
   {
-    name: 'CA Priya Sharma',
-    role: 'Partner - GST Practice',
+    name: 'CA Siva Pavan Kumar Ambati',
+    role: 'Founder & Practicing Chartered Accountant',
+    experience: '9+ years',
+    expertise: 'Taxation, Financial Advisory, FP&A, Business Consulting, Budgeting & Forecasting, Financial Controllership',
+    image: '/Leadership/siva pavan kumar.png',
+  },
+  {
+    name: 'Pasupula Subramanyam',
+    role: 'Chief Operating Officer (COO)',
     experience: '15+ years',
-    expertise: 'Indirect Taxation, GST',
-    image: '/team/priya.jpg',
+    expertise: 'Operations Management, Strategic Execution',
+    image: '/Leadership/subramanyamsir.jpg.jpeg',
   },
   {
-    name: 'CA Amit Verma',
-    role: 'Partner - Audit',
-    experience: '12+ years',
-    expertise: 'Statutory Audit, Internal Audit',
-    image: '/team/amit.jpg',
-  },
-  {
-    name: 'CA Sneha Patel',
-    role: 'Senior Manager',
-    experience: '10+ years',
-    expertise: 'Tax Planning, NRI Taxation',
-    image: '/team/sneha.jpg',
+    name: 'Jaya Sree Gutti',
+    role: 'Manager – Accounts',
+    experience: '18+ years',
+    expertise: 'Accounting Operations, Financial Records Management, Compliance Support, Internal Coordination',
+    image: '/Leadership/jayasrimam.png',
   },
 ]
 
@@ -82,21 +83,19 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative bg-linear-to-br from-[#1E3A8A] via-[#1E40AF] to-[#3B82F6] py-20">
-        <div className="container mx-auto px-4">
+      <section className="relative bg-linear-to-br from-[#1E3A8A] via-[#1E40AF] to-[#3B82F6] py-20 md:py-32 min-h-[450px] flex flex-col items-center justify-center text-center">
+        <div className="container mx-auto px-4 flex flex-col items-center justify-center text-white relative z-10">
           <br/>
-          <div className="w-full flex flex-col items-center justify-center text-white">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 text-center w-full">
-              About eTaxMentor
-            </h1>
-            <br/>
-            <p className="text-xl text-blue-100 mb-8 text-center max-w-4xl mx-auto">
-              Your trusted partner in tax compliance and financial success. 
-              Since 2008, we&apos;ve been helping individuals and businesses 
-              navigate the complex world of taxation with expertise and care.
-            </p>
-            <br/>
-          </div>
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-8 text-white tracking-tight text-center w-full">
+            About eTaxMentor
+          </h1>
+          <br/>
+          <p className="text-xl md:text-2xl text-blue-100 mb-12 max-w-4xl mx-auto leading-relaxed text-center">
+            Your trusted partner in tax compliance and financial success. 
+            Since 2008, we&apos;ve been helping individuals and businesses 
+            navigate the complex world of taxation with expertise and care.
+          </p>
+          <br/>
         </div>
       </section>
             <div style={{height:'1cm'}}></div>
@@ -119,7 +118,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-            <div style={{height:'1cm'}}></div>
+            <div style={{height:'2cm'}}></div>
 
 
       {/* Mission & Vision */}
@@ -164,7 +163,7 @@ export default function AboutPage() {
       </section>
 
       {/* Our Values */}
-      <div style={{height:'1cm'}}></div>
+      <div style={{height:'2cm'}}></div>
       <section className="py-16 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12 w-full">
@@ -194,160 +193,51 @@ export default function AboutPage() {
       <div style={{height:'1cm'}}></div>
 
 
-      {/* Our Journey */}
-      <section className="py-16">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Our Journey</h2>
-            <p className="text-gray-600">A timeline of growth and excellence</p>
-          </div>
-
-          <div className="max-w-3xl mx-auto flex justify-center items-center">
-            <div className="relative py-8 w-full" style={{ minHeight: '650px' }}>
-              {/* SVG Snake Curved Path */}
-              <svg 
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full pointer-events-none"
-                viewBox="0 0 800 650"
-                preserveAspectRatio="xMidYMid meet"
-              >
-                <defs>
-                  <linearGradient id="timelineGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="#1E3A8A" stopOpacity="0.5" />
-                    <stop offset="50%" stopColor="#3B82F6" stopOpacity="0.6" />
-                    <stop offset="100%" stopColor="#10B981" stopOpacity="0.5" />
-                  </linearGradient>
-                </defs>
-                {/* Snake Curved Path - zigzag left to right */}
-                <path
-                  d="M 400 40 
-                     C 250 70, 200 90, 150 130
-                     S 200 180, 300 220
-                     S 500 260, 650 300
-                     S 600 370, 500 410
-                     S 300 450, 200 490
-                     S 250 560, 400 600"
-                  fill="none"
-                  stroke="url(#timelineGradient)"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-
-              {/* Timeline Items */}
-              {milestones.map((milestone, idx) => {
-                // Snake positions - alternating left and right
-                const positions = [
-                  { top: '8%', left: '50%' },     // 2008 - center top
-                  { top: '20%', left: '19%' },    // 2012 - left
-                  { top: '34%', left: '37%' },    // 2015 - center-left
-                  { top: '46%', left: '81%' },    // 2018 - right
-                  { top: '63%', left: '62%' },    // 2020 - center-right
-                  { top: '76%', left: '25%' },    // 2023 - left
-                ];
-                
-                const isLeft = idx % 2 === 1;
-                
-                return (
-                  <div 
-                    key={idx} 
-                    className="absolute transition-all duration-500 hover:scale-105"
-                    style={{ 
-                      top: positions[idx].top,
-                      left: positions[idx].left,
-                      transform: 'translate(-50%, -50%)'
-                    }}
-                  >
-                    {/* Timeline Dot with Glow */}
-                    <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
-                      <div className="relative">
-                        <div className="w-5 h-5 bg-[#1E3A8A] rounded-full border-4 border-white shadow-lg relative z-10 hover:scale-125 transition-transform duration-300">
-                          <div className="absolute inset-0 bg-[#3B82F6] rounded-full animate-ping opacity-20"></div>
-                        </div>
-                        <div className="absolute inset-0 w-5 h-5 bg-[#3B82F6]/30 rounded-full blur-md"></div>
-                      </div>
-                    </div>
-
-                    {/* Card */}
-                    <div 
-                      className="absolute"
-                      style={{
-                        width: '280px',
-                        left: '50%',
-                        top: '50%',
-                        marginLeft: '-140px',
-                        marginTop: isLeft ? '45px' : '-210px',
-                        opacity: 1,
-                        animation: `fadeInUp 0.6s ease-out ${idx * 0.15}s both`
-                      }}
-                    >
-                      <Card className="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 overflow-hidden group">
-                        <CardContent className="p-5">
-                          <div className="flex items-start gap-4">
-                            <div className="flex-1">
-                              <div className="text-xl font-bold text-[#1E3A8A] mb-2 group-hover:text-[#3B82F6] transition-colors">
-                                {milestone.year}
-                              </div>
-                              <p className="text-gray-600 text-sm leading-relaxed">
-                                {milestone.event}
-                              </p>
-                            </div>
-                          </div>
-                          {/* Decorative gradient bar */}
-                          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#1E3A8A] via-[#3B82F6] to-[#10B981] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
-                        </CardContent>
-                      </Card>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-
-        {/* Keyframe Animation */}
-        <style jsx>{`
-          @keyframes fadeInUp {
-            from {
-              opacity: 0;
-              transform: translateY(30px);
-            }
-            to {
-              opacity: 1;
-              transform: translateY(0);
-            }
-          }
-        `}</style>
-      </section>
+      <AboutTimeline milestones={milestones} />
 
 
 
 
 
       {/* Our Team */}
+      <div style={{minHeight:"20px"}}></div>
       <section className="py-16 bg-gray-50">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
+          <div className="flex flex-col items-center text-center mb-12 w-full">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">Meet Our Leadership</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
+            <p className="text-gray-600 max-w-2xl text-center">
               Experienced professionals dedicated to your financial success
             </p>
           </div>
+          <br/>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {team.map((member, idx) => (
-              <Card key={idx} className="text-center overflow-hidden group">
-                <CardContent className="p-6">
-                  {/* Avatar placeholder */}
-                  <div className="w-24 h-24 bg-linear-to-br from-[#1E3A8A] to-[#3B82F6] rounded-full mx-auto mb-4 flex items-center justify-center">
-                    <span className="text-3xl font-bold text-white">
-                      {member.name.split(' ').map(n => n[0]).join('')}
-                    </span>
+              <Card key={idx} className="text-center overflow-hidden group hover:shadow-xl transition-all duration-300">
+                <CardContent className="p-6 flex flex-col items-center">
+                  {/* Member Image */}
+                  <div className="w-32 h-32 rounded-full overflow-hidden mb-4 border-4 border-blue-50 shadow-md group-hover:border-blue-100 transition-colors">
+                    {member.image ? (
+                      <div className="relative w-full h-full">
+                        <Image
+                          src={member.image}
+                          alt={member.name}
+                          fill
+                          className="object-cover group-hover:scale-110 transition-transform duration-500"
+                        />
+                      </div>
+                    ) : (
+                      <div className="w-full h-full bg-linear-to-br from-[#1E3A8A] to-[#3B82F6] flex items-center justify-center">
+                        <span className="text-3xl font-bold text-white">
+                          {member.name.split(' ').map(n => n[0]).join('')}
+                        </span>
+                      </div>
+                    )}
                   </div>
-                  <h3 className="text-lg font-bold text-gray-900">{member.name}</h3>
-                  <p className="text-[#1E3A8A] text-sm font-medium mb-2">{member.role}</p>
+                  <h3 className="text-lg font-bold text-gray-900 group-hover:text-[#1E3A8A] transition-colors">{member.name}</h3>
+                  <p className="text-[#1E3A8A] text-sm font-semibold mb-2">{member.role}</p>
                   <p className="text-gray-500 text-sm mb-1">{member.experience} experience</p>
-                  <p className="text-gray-500 text-xs">{member.expertise}</p>
+                  <p className="text-gray-500 text-xs leading-tight">{member.expertise}</p>
                 </CardContent>
               </Card>
             ))}
@@ -355,6 +245,7 @@ export default function AboutPage() {
         </div>
       </section>
 
+<div style={{minHeight:"70px"}}></div>
       {/* Why Choose Us */}
       <section className="py-16">
         <div className="container mx-auto px-4">
@@ -363,6 +254,7 @@ export default function AboutPage() {
               <h2 className="text-3xl font-bold text-gray-900 mb-6">
                 Why 10,000+ Clients Trust Us
               </h2>
+              <br/>
               <div className="space-y-4">
                 {[
                   'Experienced team of CAs and tax experts',
@@ -381,25 +273,25 @@ export default function AboutPage() {
                 ))}
               </div>
             </div>
-            <div className="bg-linear-to-br from-[#1E3A8A]/5 to-[#3B82F6]/5 rounded-2xl p-8">
+            <div className="from-[#1E3A8A]/5 to-[#3B82F6]/5 rounded-2xl p-8">
               <div className="grid grid-cols-2 gap-6">
-                <div className="bg-white rounded-xl p-6 text-center shadow-sm">
-                  <Award className="w-10 h-10 text-[#1E3A8A] mx-auto mb-3" />
+                <div className="bg-white rounded-xl p-6 text-center shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-default group">
+                  <Award className="w-10 h-10 text-[#1E3A8A] mx-auto mb-3 transition-transform duration-300 group-hover:scale-110" />
                   <div className="text-2xl font-bold text-gray-900">15+</div>
                   <div className="text-sm text-gray-600">Years of Excellence</div>
                 </div>
-                <div className="bg-white rounded-xl p-6 text-center shadow-sm">
-                  <Users className="w-10 h-10 text-[#10B981] mx-auto mb-3" />
+                <div className="bg-white rounded-xl p-6 text-center shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-default group">
+                  <Users className="w-10 h-10 text-[#10B981] mx-auto mb-3 transition-transform duration-300 group-hover:scale-110" />
                   <div className="text-2xl font-bold text-gray-900">50+</div>
                   <div className="text-sm text-gray-600">Expert Team</div>
                 </div>
-                <div className="bg-white rounded-xl p-6 text-center shadow-sm">
-                  <TrendingUp className="w-10 h-10 text-[#F59E0B] mx-auto mb-3" />
+                <div className="bg-white rounded-xl p-6 text-center shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-default group">
+                  <TrendingUp className="w-10 h-10 text-[#F59E0B] mx-auto mb-3 transition-transform duration-300 group-hover:scale-110" />
                   <div className="text-2xl font-bold text-gray-900">₹100Cr+</div>
                   <div className="text-sm text-gray-600">Refunds Processed</div>
                 </div>
-                <div className="bg-white rounded-xl p-6 text-center shadow-sm">
-                  <Heart className="w-10 h-10 text-[#EF4444] mx-auto mb-3" />
+                <div className="bg-white rounded-xl p-6 text-center shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-default group">
+                  <Heart className="w-10 h-10 text-[#EF4444] mx-auto mb-3 transition-transform duration-300 group-hover:scale-110" />
                   <div className="text-2xl font-bold text-gray-900">4.9/5</div>
                   <div className="text-sm text-gray-600">Client Rating</div>
                 </div>
@@ -408,16 +300,19 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
+<div style={{minHeight:"70px"}}></div>
       {/* CTA Section */}
       <section className="py-16 bg-linear-to-r from-[#1E3A8A] to-[#3B82F6]">
-        <div className="container mx-auto px-4 text-center">
+        <div className="container mx-auto px-4 flex flex-col items-center text-center">
+          <br/>
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
             Ready to Experience the eTaxMentor Difference?
           </h2>
-          <p className="text-blue-100 text-lg mb-8 max-w-2xl mx-auto">
+        
+          <p className="text-blue-100 text-lg mb-8 max-w-2xl text-center">
             Join thousands of satisfied clients who trust us with their tax needs.
           </p>
+            <br/>
           <div className="flex flex-wrap justify-center gap-4">
             <Link href="/contact">
               <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-[#1E3A8A]">
@@ -431,6 +326,7 @@ export default function AboutPage() {
               </Button>
             </Link>
           </div>
+            <br/>
         </div>
       </section>
     </div>

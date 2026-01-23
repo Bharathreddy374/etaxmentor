@@ -153,6 +153,24 @@ const services = [
     color: 'bg-pink-500',
     href: '/services',
   },
+  {
+    id: 'form-16',
+    icon: Calculator,
+    title: 'Form 16 Services',
+    shortDesc: 'Form 16 generation & processing',
+    description: 'Hassle-free Form 16 processing and bulk generation for employers and employees.',
+    features: [
+      'Form 16 Part A & B',
+      'Bulk Generation',
+      'Digital Signing',
+      'TRACES Integration',
+      'Employee Support',
+      'Compliance Check',
+    ],
+    pricing: 'Starting at ₹199/employee',
+    color: 'bg-rose-500',
+    href: '/services',
+  },
 ]
 
 const whyChoose = [
@@ -225,25 +243,27 @@ export default function ServicesPage() {
             {services.map((service) => {
               const Icon = service.icon
               return (
-                <Card key={service.id} className="group hover:shadow-xl transition-all duration-300 overflow-hidden">
-                  <CardContent className="p-6">
-                    <div className={`w-14 h-14 ${service.color} rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+                <Card key={service.id} className="group hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col h-full">
+                  <CardContent className="p-8 flex flex-col h-full">
+                    <div className={`w-14 h-14 ${service.color} rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
                       <Icon className="w-7 h-7 text-white" />
                     </div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-2">
-                      {service.title}
-                    </h3>
-                    <p className="text-gray-600 text-sm mb-4">
-                      {service.shortDesc}
-                    </p>
-                    <ul className="space-y-2 mb-4">
-                      {service.features.slice(0, 3).map((feature, idx) => (
-                        <li key={idx} className="flex items-center gap-2 text-sm text-gray-600">
-                          <CheckCircle className="w-4 h-4 text-[#10B981] shrink-0" />
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
+                    <div className="flex-1">
+                      <h3 className="text-xl font-bold text-gray-900 mb-2">
+                        {service.title}
+                      </h3>
+                      <p className="text-gray-600 text-sm mb-6 leading-relaxed">
+                        {service.shortDesc}
+                      </p>
+                      <ul className="space-y-3 mb-6">
+                        {service.features.slice(0, 3).map((feature, idx) => (
+                          <li key={idx} className="flex items-start gap-2 text-sm text-gray-600">
+                            <CheckCircle className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
+                            <span className="leading-snug">{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                     <div className="pt-4 border-t border-gray-100">
                       <p className="text-[#1E3A8A] font-semibold mb-3">{service.pricing}</p>
                       <Link href={service.href}>

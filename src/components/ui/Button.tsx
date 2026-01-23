@@ -3,7 +3,7 @@ import { ButtonHTMLAttributes, forwardRef } from 'react'
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost'
-  size?: 'sm' | 'md' | 'lg' | 'xl'
+  size?: 'sm' | 'md' | 'lg' | 'xl' | 'icon' | 'default'
   isLoading?: boolean
 }
 
@@ -23,6 +23,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       md: 'px-6 py-3 text-base',
       lg: 'px-8 py-4 text-lg',
       xl: 'px-10 py-5 text-xl',
+      icon: 'h-10 w-10 p-2',
+      default: 'px-6 py-3 text-base',
     }
 
     return (

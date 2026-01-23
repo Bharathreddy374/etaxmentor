@@ -17,15 +17,15 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   title: {
-    default: "eTaxMentor - Expert Tax Solutions | ITR Filing, GST & CFO Services",
+    default: "eTaxMentor - Expert Tax Solutions | ITR Filing, GST & Form 16",
     template: "%s | eTaxMentor",
   },
-  description: "All-in-one platform trusted by 10,000+ for seamless ITR filing, GST compliance, TDS, CFO services, and business structuring. File your taxes with expert CAs.",
+  description: "All-in-one platform trusted by 10,000+ for seamless ITR filing, GST compliance, TDS, Form 16, and business structuring. File your taxes with expert CAs.",
   keywords: ["ITR filing", "GST filing", "tax consultant", "CA services", "income tax", "tax returns", "Hyderabad", "India"],
   authors: [{ name: "eTaxMentor" }],
   openGraph: {
     title: "eTaxMentor - Expert Tax Solutions",
-    description: "All-in-one platform trusted by 10,000+ for seamless ITR filing, GST compliance, and CFO services.",
+    description: "All-in-one platform trusted by 10,000+ for seamless ITR filing, GST compliance, and Tax Advisory.",
     url: "https://www.etaxmentor.com",
     siteName: "eTaxMentor",
     locale: "en_IN",

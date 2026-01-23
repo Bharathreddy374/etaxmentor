@@ -1,18 +1,27 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { useRouter } from 'next/navigation'
-import { User, Mail, Phone, MapPin, Briefcase, Calendar, Edit2, Save, X, Loader2 } from 'lucide-react'
+import {
+  User,
+  MapPin,
+  Briefcase,
+  Edit2,
+  Save,
+  X,
+  Loader2,
+} from 'lucide-react'
 import { Button, Input, Card, CardContent } from '@/components/ui'
 import { useAuth } from '@/contexts'
+import styles from './page.module.css'
 
 export default function ProfilePage() {
-  const router = useRouter()
   const { user } = useAuth()
+
   const [isEditing, setIsEditing] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -48,19 +57,16 @@ export default function ProfilePage() {
     setSuccess('')
 
     try {
-      const response = await fetch('/api/user/profile', {
+      const res = await fetch('/api/user/profile', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       })
 
-      const data = await response.json()
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.error || 'Update failed')
 
-      if (!response.ok) {
-        throw new Error(data.error || 'Failed to update profile')
-      }
-
-      setSuccess('Profile updated successfully!')
+      setSuccess('Profile updated successfully')
       setIsEditing(false)
     } catch (err: any) {
       setError(err.message)
@@ -71,240 +77,218 @@ export default function ProfilePage() {
 
   const handleCancel = () => {
     setIsEditing(false)
-    if (user) {
-      setFormData({
-        name: user.name || '',
-        email: user.email || '',
-        phone: user.phone || '',
-        address: '',
-        city: '',
-        state: '',
-        pincode: '',
-        panNumber: '',
-        aadhaarNumber: '',
-      })
-    }
     setError('')
     setSuccess('')
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="container mx-auto px-4 py-8 max-w-4xl">
-        {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">My Profile</h1>
-          <p className="text-gray-600">Manage your personal information</p>
-        </div>
+    <div className={styles.profilePage}>
+      {/* Page Header */}
+      <div className={styles.pageHeader}>
+        <h1 className={styles.pageTitle}>My Profile</h1>
+        
+        <p className={styles.pageDescription}>
+          Manage your personal and account information
+        </p>
+      </div>
 
-        {/* Profile Card */}
-        <Card>
-          <CardContent className="p-8">
+      <div className={styles.cardContainer}>
+        <Card className={styles.profileCard}>
+          <div className={styles.cardContent}>
             {/* Profile Header */}
-            <div className="flex items-start justify-between mb-8">
-              <div className="flex items-center gap-4">
-                <div className="w-20 h-20 bg-gradient-to-br from-[#1E3A8A] to-[#3B82F6] rounded-full flex items-center justify-center text-white text-3xl font-bold">
+            <div className={styles.profileHeader}>
+              <div className={styles.avatarSection}>
+                <div className={styles.avatar}>
                   {user?.name?.charAt(0).toUpperCase() || 'U'}
                 </div>
-                <div>
-                  <h2 className="text-2xl font-bold text-gray-900">{user?.name}</h2>
-                  <p className="text-gray-500">{user?.email}</p>
-                  <div className="flex items-center gap-2 mt-2">
-                    <span className={`px-3 py-1 rounded-full text-xs font-medium ${
-                      user?.emailVerified 
-                        ? 'bg-green-100 text-green-700' 
-                        : 'bg-yellow-100 text-yellow-700'
-                    }`}>
-                      {user?.emailVerified ? '✓ Verified' : 'Unverified'}
-                    </span>
-                  </div>
+
+                <div className={styles.userInfo}>
+                  <h2 className={styles.userName}>
+                    {user?.name}
+                  </h2>
+                  <p className={styles.userEmail}>{user?.email}</p>
+
+                  <span
+                    className={`${styles.verificationBadge} ${
+                      user?.emailVerified
+                        ? styles.verified
+                        : styles.unverified
+                    }`}
+                  >
+                    {user?.emailVerified ? 'Verified' : 'Unverified'}
+                  </span>
                 </div>
               </div>
+
               {!isEditing && (
                 <Button
-                  onClick={() => setIsEditing(true)}
                   variant="outline"
-                  size="sm"
+                  onClick={() => setIsEditing(true)}
                 >
-                  <Edit2 className="w-4 h-4 mr-2" />
+                  <Edit2 className={styles.buttonIcon} />
                   Edit Profile
                 </Button>
               )}
             </div>
 
-            {/* Messages */}
+            {/* ALERTS */}
             {success && (
-              <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg text-green-700 text-sm">
+              <div className={`${styles.alert} ${styles.successAlert}`}>
                 {success}
               </div>
             )}
             {error && (
-              <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+              <div className={`${styles.alert} ${styles.errorAlert}`}>
                 {error}
               </div>
             )}
 
             {/* Form */}
-            <form onSubmit={handleSubmit}>
-              <div className="space-y-6">
-                {/* Personal Information */}
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                    <User className="w-5 h-5 text-[#1E3A8A]" />
-                    Personal Information
-                  </h3>
-                  <div className="grid md:grid-cols-2 gap-4">
-                    <Input
-                      label="Full Name"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      disabled={!isEditing}
-                      required
-                    />
-                    <Input
-                      label="Email Address"
-                      type="email"
-                      value={formData.email}
-                      disabled
-                      helperText="Email cannot be changed"
-                    />
-                    <Input
-                      label="Phone Number"
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      disabled={!isEditing}
-                      placeholder="+91 XXXXX XXXXX"
-                    />
-                    <Input
-                      label="Date of Birth"
-                      type="date"
-                      disabled={!isEditing}
-                    />
-                  </div>
-                </div>
+            <form onSubmit={handleSubmit} className={styles.form}>
+              {/* Personal Info */}
+              <section className={styles.section}>
+                <h3 className={styles.sectionTitle}>
+                  <User className={styles.sectionIcon} />
+                  Personal Information
+                </h3>
 
-                {/* Address */}
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                    <MapPin className="w-5 h-5 text-[#1E3A8A]" />
-                    Address
-                  </h3>
-                  <div className="grid gap-4">
-                    <Input
-                      label="Address Line"
-                      value={formData.address}
-                      onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                      disabled={!isEditing}
-                      placeholder="House No., Building Name, Street"
-                    />
-                    <div className="grid md:grid-cols-3 gap-4">
-                      <Input
-                        label="City"
-                        value={formData.city}
-                        onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                        disabled={!isEditing}
-                      />
-                      <Input
-                        label="State"
-                        value={formData.state}
-                        onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                        disabled={!isEditing}
-                      />
-                      <Input
-                        label="Pincode"
-                        value={formData.pincode}
-                        onChange={(e) => setFormData({ ...formData, pincode: e.target.value })}
-                        disabled={!isEditing}
-                        maxLength={6}
-                      />
-                    </div>
-                  </div>
-                </div>
+                <div className={styles.grid}>
+                  <Input
+                    label="Full Name"
+                    value={formData.name}
+                    disabled={!isEditing}
+                    onChange={(e) =>
+                      setFormData({ ...formData, name: e.target.value })
+                    }
+                  />
 
-                {/* Tax Information */}
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                    <Briefcase className="w-5 h-5 text-[#1E3A8A]" />
-                    Tax Information
-                  </h3>
-                  <div className="grid md:grid-cols-2 gap-4">
-                    <Input
-                      label="PAN Number"
-                      value={formData.panNumber}
-                      onChange={(e) => setFormData({ ...formData, panNumber: e.target.value.toUpperCase() })}
-                      disabled={!isEditing}
-                      placeholder="ABCDE1234F"
-                      maxLength={10}
-                    />
-                    <Input
-                      label="Aadhaar Number"
-                      value={formData.aadhaarNumber}
-                      onChange={(e) => setFormData({ ...formData, aadhaarNumber: e.target.value })}
-                      disabled={!isEditing}
-                      placeholder="XXXX XXXX XXXX"
-                      maxLength={12}
-                    />
-                  </div>
-                </div>
+                  <Input
+                    label="Email"
+                    value={formData.email}
+                    disabled
+                    helperText="Email cannot be changed"
+                  />
 
-                {/* Account Details */}
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                    <Calendar className="w-5 h-5 text-[#1E3A8A]" />
-                    Account Details
-                  </h3>
-                  <div className="grid md:grid-cols-2 gap-4">
-                    <div className="p-4 bg-gray-50 rounded-lg">
-                      <p className="text-sm text-gray-500 mb-1">Account Created</p>
-                      <p className="text-gray-900 font-medium">
-                        {user?.createdAt ? new Date(user.createdAt).toLocaleDateString('en-IN', {
-                          year: 'numeric',
-                          month: 'long',
-                          day: 'numeric'
-                        }) : 'N/A'}
-                      </p>
-                    </div>
-                    <div className="p-4 bg-gray-50 rounded-lg">
-                      <p className="text-sm text-gray-500 mb-1">Account Type</p>
-                      <p className="text-gray-900 font-medium capitalize">{user?.role?.toLowerCase() || 'User'}</p>
-                    </div>
-                  </div>
-                </div>
+                  <Input
+                    label="Phone"
+                    value={formData.phone}
+                    disabled={!isEditing}
+                    onChange={(e) =>
+                      setFormData({ ...formData, phone: e.target.value })
+                    }
+                  />
 
-                {/* Action Buttons */}
-                {isEditing && (
-                  <div className="flex gap-3 pt-4 border-t">
-                    <Button
-                      type="submit"
-                      disabled={loading}
-                      className="flex-1"
-                    >
-                      {loading ? (
-                        <>
-                          <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                          Saving...
-                        </>
-                      ) : (
-                        <>
-                          <Save className="w-4 h-4 mr-2" />
-                          Save Changes
-                        </>
-                      )}
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      onClick={handleCancel}
-                      disabled={loading}
-                    >
-                      <X className="w-4 h-4 mr-2" />
-                      Cancel
-                    </Button>
-                  </div>
-                )}
-              </div>
+                  <Input label="Date of Birth" type="date" disabled />
+                </div>
+              </section>
+
+              {/* Address */}
+              <section className={styles.section}>
+                <h3 className={styles.sectionTitle}>
+                  <MapPin className={styles.sectionIcon} />
+                  Address
+                </h3>
+
+                <Input
+                  label="Address"
+                  disabled={!isEditing}
+                  value={formData.address}
+                  onChange={(e) =>
+                    setFormData({ ...formData, address: e.target.value })
+                  }
+                />
+
+                <div className={`${styles.grid} ${styles.gridThree}`}>
+                  <Input
+                    label="City"
+                    disabled={!isEditing}
+                    value={formData.city}
+                    onChange={(e) =>
+                      setFormData({ ...formData, city: e.target.value })
+                    }
+                  />
+                  <Input
+                    label="State"
+                    disabled={!isEditing}
+                    value={formData.state}
+                    onChange={(e) =>
+                      setFormData({ ...formData, state: e.target.value })
+                    }
+                  />
+                  <Input
+                    label="Pincode"
+                    disabled={!isEditing}
+                    value={formData.pincode}
+                    onChange={(e) =>
+                      setFormData({ ...formData, pincode: e.target.value })
+                    }
+                  />
+                </div>
+              </section>
+
+              {/* Tax Info */}
+              <section className={styles.section}>
+                <h3 className={styles.sectionTitle}>
+                  <Briefcase className={styles.sectionIcon} />
+                  Tax Information
+                </h3>
+
+                <div className={styles.grid}>
+                  <Input
+                    label="PAN Number"
+                    disabled={!isEditing}
+                    value={formData.panNumber}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        panNumber: e.target.value.toUpperCase(),
+                      })
+                    }
+                  />
+                  <Input
+                    label="Aadhaar Number"
+                    disabled={!isEditing}
+                    value={formData.aadhaarNumber}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        aadhaarNumber: e.target.value,
+                      })
+                    }
+                  />
+                </div>
+              </section>
+
+              {/* ACTION BUTTONS */}
+              {isEditing && (
+                <div className={styles.actionButtons}>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={handleCancel}
+                    disabled={loading}
+                  >
+                    <X className={styles.buttonIcon} />
+                    Cancel
+                  </Button>
+
+                  <Button type="submit" disabled={loading}>
+                    {loading ? (
+                      <>
+                        <Loader2 className={`${styles.buttonIcon} animate-spin`} />
+                        Saving...
+                      </>
+                    ) : (
+                      <>
+                        <Save className={styles.buttonIcon} />
+                        Save Changes
+                      </>
+                    )}
+                  </Button>
+                </div>
+              )}
             </form>
-          </CardContent>
+          </div>
         </Card>
       </div>
     </div>

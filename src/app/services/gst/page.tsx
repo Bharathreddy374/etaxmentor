@@ -303,30 +303,30 @@ export default function GSTServicesPage() {
                     RECOMMENDED
                   </div>
                 )}
-                <CardContent className="p-10 flex flex-col flex-1">
-                  <div className="text-center mb-6">
+                <CardContent className="p-8 md:p-12 flex flex-col flex-1">
+                  <div className="text-center mb-6 px-4">
                     <h3 className="text-xl font-bold text-gray-900">{pkg.name}</h3>
                     <p className="text-sm text-gray-500">{pkg.description}</p>
                   </div>
                   
-                  <div className="text-center mb-6">
+                  <div className="text-center mb-6 px-4">
                     <div className="flex items-end justify-center">
                       <span className="text-4xl font-bold text-[#10B981]">₹{pkg.price}</span>
                       <span className="text-gray-500">{pkg.period}</span>
                     </div>
                   </div>
 
-                  <ul className="space-y-3 mb-8 flex-1">
+                  <ul className="space-y-3 mb-8 flex-1 px-2">
                     {pkg.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-center gap-3">
-                        <CheckCircle className="w-5 h-5 text-[#10B981] shrink-0" />
-                        <span className="text-gray-700">{feature}</span>
+                      <li key={idx} className="flex items-start gap-3">
+                        <CheckCircle className="w-5 h-5 text-[#10B981] shrink-0 mt-0.5" />
+                        <span className="text-gray-700 text-sm leading-snug">{feature}</span>
                       </li>
                     ))}
                     {pkg.notIncluded.map((feature, idx) => (
-                      <li key={idx} className="flex items-center gap-3">
-                        <AlertCircle className="w-5 h-5 text-gray-300 shrink-0" />
-                        <span className="text-gray-400">{feature}</span>
+                      <li key={idx} className="flex items-start gap-3">
+                        <AlertCircle className="w-5 h-5 text-gray-300 shrink-0 mt-0.5" />
+                        <span className="text-gray-400 text-sm leading-snug">{feature}</span>
                       </li>
                     ))}
                   </ul>
@@ -405,6 +405,7 @@ export default function GSTServicesPage() {
               <h2 className="text-3xl font-bold text-gray-900 mb-6">
                 Why Choose eTaxMentor for GST?
               </h2>
+              <br/>
               <div className="space-y-4">
                 {[
                   { icon: Shield, title: 'Expert Team', desc: 'Qualified GST practitioners with years of experience' },
@@ -417,9 +418,10 @@ export default function GSTServicesPage() {
                   const Icon = item.icon
                   return (
                     <div key={idx} className="flex items-start gap-4">
-                      <div className="w-10 h-10 bg-[#10B981]/10 rounded-lg flex items-center justify-center shrink-0">
-                        <Icon className="w-5 h-5 text-[#10B981]" />
+                      <div className="w-10 h-10 bg-[#10B981]/10 rounded-lg flex items-center justify-center shrink-0 ">
+                        <Icon className="w-5 h-5 text-[#10B981] p-4" />
                       </div>
+                      <br/>
                       <div>
                         <h3 className="font-semibold text-gray-900">{item.title}</h3>
                         <p className="text-sm text-gray-600">{item.desc}</p>

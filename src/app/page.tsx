@@ -66,7 +66,7 @@ export default function HomePage() {
 
       <p className="text-lg md:text-xl text-blue-100 max-w-2xl leading-relaxed -mt-4">
         Seamless tax compliance powered by AI and expertise. All-in-one platform for
-        ITR filing, GST, TDS, CFO, and business structuring services.
+        ITR filing, GST, TDS, Form 16, and business structuring services.
       </p>
 
       <div className="flex flex-col sm:flex-row gap-6 justify-center items-center pt-4">
@@ -243,7 +243,7 @@ export default function HomePage() {
               Our <span className="text-[#1E3A8A]">Services</span>
             </h2>
             <p className="text-lg text-gray-600 font-medium max-w-2xl mx-auto">
-              From Tax Filing to CFO Advisory — We&apos;ve Got You Covered
+              From Tax Filing to Form 16 Assistance — We&apos;ve Got You Covered
             </p>
           </div>
           
@@ -252,7 +252,7 @@ export default function HomePage() {
               { icon: Calculator, title: 'ITR Filing', desc: 'Income tax returns filed by expert CAs', color: 'blue', href: '/services/itr-filing' },
               { icon: FileText, title: 'GST Services', desc: 'GST registration, filing & compliance', color: 'green', href: '/services/gst' },
               { icon: ShieldCheck, title: 'Tax Advisory', desc: 'Expert tax planning and consultation', color: 'purple', href: '/services' },
-              { icon: Briefcase, title: 'CFO Services', desc: 'On-demand CFOs for finance management', color: 'orange', href: '/services' },
+              { icon: Calculator, title: 'Form 16', desc: 'Secure and accurate Form 16 processing', color: 'orange', href: '/services' },
               { icon: Building2, title: 'Business Setup', desc: 'Company incorporation & structuring', color: 'indigo', href: '/services' },
               { icon: Award, title: 'Compliance', desc: 'ROC filings & statutory compliance', color: 'pink', href: '/services' },
             ].map((service) => (

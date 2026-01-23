@@ -197,30 +197,30 @@ export default function PricingPage() {
                     MOST POPULAR
                   </div>
                 )}
-                <CardContent className="p-8">
-                  <div className="text-center mb-6">
+                <CardContent className="p-8 md:p-10 flex flex-col flex-1">
+                  <div className="text-center mb-8 px-4">
                     <h3 className="text-xl font-bold text-gray-900">{plan.name}</h3>
                     <p className="text-sm text-gray-500">{plan.tagline}</p>
                   </div>
 
-                  <div className="text-center mb-6">
+                  <div className="text-center mb-8 px-4">
                     <div className="flex items-center justify-center gap-2">
                       <span className="text-4xl font-bold text-[#1E3A8A]">₹{plan.price}</span>
                       <span className="text-gray-500">{plan.period}</span>
                     </div>
-                    <div className="text-sm text-gray-400 line-through">₹{plan.originalPrice}</div>
-                    <p className="text-sm text-gray-600 mt-2">{plan.description}</p>
+                    <div className="text-sm text-gray-400 line-through mt-1">₹{plan.originalPrice}</div>
+                    <p className="text-sm text-gray-600 mt-3 leading-relaxed">{plan.description}</p>
                   </div>
 
-                  <ul className="space-y-3 mb-8">
+                  <ul className="space-y-4 mb-10 flex-1 px-2">
                     {plan.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-center gap-3">
+                      <li key={idx} className="flex items-start gap-3">
                         {feature.included ? (
-                          <Check className="w-5 h-5 text-[#10B981] flex-shrink-0" />
+                          <Check className="w-5 h-5 text-[#10B981] flex-shrink-0 mt-0.5" />
                         ) : (
-                          <X className="w-5 h-5 text-gray-300 flex-shrink-0" />
+                          <X className="w-5 h-5 text-gray-300 flex-shrink-0 mt-0.5" />
                         )}
-                        <span className={feature.included ? 'text-gray-700' : 'text-gray-400'}>
+                        <span className={`text-sm leading-snug ${feature.included ? 'text-gray-700' : 'text-gray-400'}`}>
                           {feature.name}
                         </span>
                       </li>
