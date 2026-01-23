@@ -30,12 +30,12 @@ export const NAV_LINKS = {
     { name: 'Contact', href: '/contact' },
   ],
   services: [
-    { name: 'UAN-EPFO', href: '/services/uan-epfo' },
-    { name: 'GST-Services', href: '/services/gst' },
-    { name: 'Advisory Services', href: '/services/advisory' },
-    { name: 'CFO Services', href: '/services/cfo' },
-    { name: 'Tax Services', href: '/services/tax' },
-    { name: 'Structuring services', href: '/services/structuring' },
+    { name: 'UAN-EPFO', href: '/services/uan-pf', description: 'Manage your EPFO UAN and PF services' },
+    { name: 'GST-Services', href: '/services/gst', description: 'Complete GST filing and compliance' },
+    { name: 'Advisory Services', href: '/services/advisory', description: 'Expert tax and financial advice' },
+    { name: 'CFO Services', href: '/services/cfo', description: 'Chief Financial Officer services' },
+    { name: 'Tax Services', href: '/services/tax', description: 'Comprehensive tax planning and filing' },
+    { name: 'Structuring services', href: '/services/structuring', description: 'Business structuring and optimization' },
   ],
   footer: {
     information: [
@@ -48,7 +48,7 @@ export const NAV_LINKS = {
       { name: 'ITR Filing', href: '/services/itr-filing' },
       { name: 'GST Filing', href: '/services/gst' },
       { name: 'Form 16', href: '/services/form-16' },
-      { name: 'UAN-PF', href: '/services/uan-pf' },
+      { name: 'UAN-EPFO', href: '/services/uan-pf' },
       { name: 'All Services', href: '/services' },
     ],
     legal: [

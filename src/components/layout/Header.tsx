@@ -2,8 +2,8 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
-import { Menu, X, ChevronDown, Phone, Mail, User, LogOut, LayoutDashboard } from 'lucide-react'
-import { NAV_LINKS, APP_CONFIG } from '@/lib/constants'
+import { Menu, X, ChevronDown, User, LogOut, LayoutDashboard } from 'lucide-react'
+import { NAV_LINKS } from '@/lib/constants'
 import { useAuth } from '@/contexts'
 
 export default function Header() {
