@@ -47,6 +47,8 @@ export const NAV_LINKS = {
     services: [
       { name: 'ITR Filing', href: '/services/itr-filing' },
       { name: 'GST Filing', href: '/services/gst' },
+      { name: 'Form 16', href: '/services/form-16' },
+      { name: 'UAN-PF', href: '/services/uan-pf' },
       { name: 'All Services', href: '/services' },
     ],
     legal: [
