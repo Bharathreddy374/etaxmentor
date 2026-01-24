@@ -3,6 +3,7 @@ import { registerUser } from '@/lib/auth'
 import { registerSchema } from '@/lib/validations'
 import { prisma } from '@/lib/db'
 import { sendVerificationEmail, generateSecureToken } from '@/lib/email'
+import { verifyCaptcha } from '@/lib/captcha'
 
 export const dynamic = 'force-dynamic'
 
@@ -20,7 +21,18 @@ export async function POST(request: NextRequest) {
       )
     }
     
-    const { name, email, password, phone } = validatedData.data
+    const { name, email, password, phone, captchaToken } = validatedData.data
+    
+    // Verify CAPTCHA
+    if (process.env.TURNSTILE_SECRET_KEY) {
+      const captchaResult = await verifyCaptcha(captchaToken || '')
+      if (!captchaResult.success) {
+        return NextResponse.json(
+          { error: captchaResult.error || 'CAPTCHA verification failed' },
+          { status: 400 }
+        )
+      }
+    }
     
     // Register user
     const user = await registerUser({ name, email, password, phone })

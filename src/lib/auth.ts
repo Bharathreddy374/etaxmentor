@@ -182,6 +182,40 @@ export async function registerUser(data: {
   return user
 }
 
+// Validate credentials without creating session (for 2FA flow)
+export async function validateCredentials(email: string, password: string) {
+  const user = await prisma.user.findUnique({
+    where: { email },
+    include: { password: true },
+  })
+
+  if (!user || !user.password) {
+    throw new Error('Invalid email or password')
+  }
+
+  if (user.status === 'SUSPENDED') {
+    throw new Error('Your account has been suspended')
+  }
+
+  const isValid = await verifyPassword(password, user.password.hash)
+
+  if (!isValid) {
+    throw new Error('Invalid email or password')
+  }
+
+  return {
+    user: {
+      id: user.id,
+      email: user.email,
+      name: user.name,
+      role: user.role,
+      status: user.status,
+      phone: user.phone,
+      twoFactorEnabled: user.twoFactorEnabled,
+    }
+  }
+}
+
 // Login user
 export async function loginUser(email: string, password: string) {
   const user = await prisma.user.findUnique({

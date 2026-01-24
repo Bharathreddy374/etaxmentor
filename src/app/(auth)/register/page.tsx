@@ -1,11 +1,12 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Eye, EyeOff, Mail, Lock, User, Phone, ArrowRight, CheckCircle } from 'lucide-react'
 import { Button, Input } from '@/components/ui'
 import { useAuth } from '@/contexts'
+import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile'
 
 export default function RegisterPage() {
   const router = useRouter()
@@ -21,6 +22,8 @@ export default function RegisterPage() {
     agreeTerms: false,
   })
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null)
+  const turnstileRef = useRef<TurnstileInstance>(null)
 
   // Redirect if already authenticated
   useEffect(() => {
@@ -49,6 +52,9 @@ export default function RegisterPage() {
       newErrors.confirmPassword = 'Passwords do not match'
     }
     if (!formData.agreeTerms) newErrors.agreeTerms = 'You must agree to the terms'
+    if (!captchaToken && process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) {
+      newErrors.captcha = 'Please complete the CAPTCHA'
+    }
     
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors)
@@ -62,11 +68,15 @@ export default function RegisterPage() {
       password: formData.password,
       confirmPassword: formData.confirmPassword,
       phone: formData.phone,
+      captchaToken: captchaToken || undefined,
     })
 
     if (result.success) {
       router.push('/login?registered=true')
     } else {
+      // Reset captcha on failure
+      turnstileRef.current?.reset()
+      setCaptchaToken(null)
       setErrors({ general: result.error || 'Registration failed' })
     }
     
@@ -211,6 +221,29 @@ export default function RegisterPage() {
                 <p className="mt-1 text-sm text-red-500">{errors.agreeTerms}</p>
               )}
             </div>
+
+            {/* CAPTCHA */}
+            {process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && (
+              <div className="flex flex-col items-center">
+                <Turnstile
+                  ref={turnstileRef}
+                  siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
+                  onSuccess={(token) => setCaptchaToken(token)}
+                  onError={() => {
+                    setCaptchaToken(null)
+                    setErrors(prev => ({ ...prev, captcha: 'CAPTCHA failed. Please try again.' }))
+                  }}
+                  onExpire={() => {
+                    setCaptchaToken(null)
+                    setErrors(prev => ({ ...prev, captcha: 'CAPTCHA expired. Please verify again.' }))
+                  }}
+                  options={{ theme: 'light', size: 'normal' }}
+                />
+                {errors.captcha && (
+                  <p className="text-red-500 text-sm mt-1">{errors.captcha}</p>
+                )}
+              </div>
+            )}
 
             <Button type="submit" className="w-full" size="lg" variant="secondary" isLoading={isLoading}>
               Create Account

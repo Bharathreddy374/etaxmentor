@@ -1,7 +1,7 @@
 'use client'
 
-import { useState } from 'react'
-import { Shield, Bell, Lock, Mail, Smartphone, Trash2, Eye, EyeOff, CheckCircle, Loader2 } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { Shield, Bell, Lock, Mail, Smartphone, Trash2, Eye, EyeOff, CheckCircle, Loader2, RefreshCw } from 'lucide-react'
 import { Button, Input, Card, CardContent } from '@/components/ui'
 import { useAuth } from '@/contexts'
 
@@ -203,23 +203,7 @@ function SecuritySettings() {
       </Card>
 
       {/* Two-Factor Authentication */}
-      <Card>
-        <CardContent className="p-6">
-          <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-            <Smartphone className="w-5 h-5 text-[#1E3A8A]" />
-            Two-Factor Authentication
-          </h2>
-          <p className="text-gray-600 mb-4">
-            Add an extra layer of security to your account by enabling 2FA.
-          </p>
-          <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
-            <p className="text-sm text-gray-600 mb-3">Status: <span className="font-medium text-gray-900">Disabled</span></p>
-            <Button variant="outline" disabled>
-              Enable 2FA (Coming Soon)
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
+      <TwoFactorSettings />
 
       {/* Danger Zone */}
       <Card>
@@ -242,6 +226,287 @@ function SecuritySettings() {
         </CardContent>
       </Card>
     </div>
+  )
+}
+
+function TwoFactorSettings() {
+  const { user, refreshUser } = useAuth()
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const [success, setSuccess] = useState('')
+  const [step, setStep] = useState<'idle' | 'verify' | 'disable'>('idle')
+  const [otp, setOtp] = useState('')
+  const [sessionId, setSessionId] = useState('')
+  const [twoFAEnabled, setTwoFAEnabled] = useState(false)
+  const [resendCooldown, setResendCooldown] = useState(0)
+
+  // Fetch current 2FA status
+  useEffect(() => {
+    const fetch2FAStatus = async () => {
+      try {
+        const res = await fetch('/api/user/profile')
+        if (res.ok) {
+          const data = await res.json()
+          setTwoFAEnabled(data.user?.twoFactorEnabled || false)
+        }
+      } catch {
+        console.error('Failed to fetch 2FA status')
+      }
+    }
+    fetch2FAStatus()
+  }, [])
+
+  // Resend cooldown timer
+  useEffect(() => {
+    if (resendCooldown > 0) {
+      const timer = setTimeout(() => setResendCooldown(resendCooldown - 1), 1000)
+      return () => clearTimeout(timer)
+    }
+  }, [resendCooldown])
+
+  const handleEnable2FA = async () => {
+    if (!user?.phone) {
+      setError('Please add a phone number to your profile first')
+      return
+    }
+
+    setLoading(true)
+    setError('')
+    setSuccess('')
+
+    try {
+      // Send OTP to user's phone
+      const res = await fetch('/api/auth/send-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phoneNumber: user.phone, userId: user.id })
+      })
+
+      const data = await res.json()
+
+      if (data.success) {
+        setSessionId(data.sessionId)
+        setStep('verify')
+        setResendCooldown(60)
+        setSuccess('OTP sent to your phone number')
+      } else {
+        setError(data.error || 'Failed to send OTP')
+      }
+    } catch {
+      setError('Failed to send OTP. Please try again.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleVerifyOTP = async () => {
+    if (!otp || otp.length !== 6) {
+      setError('Please enter a valid 6-digit OTP')
+      return
+    }
+
+    setLoading(true)
+    setError('')
+
+    try {
+      const res = await fetch('/api/auth/verify-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          sessionId,
+          otp,
+          userId: user?.id,
+          action: 'enable2fa'
+        })
+      })
+
+      const data = await res.json()
+
+      if (data.success) {
+        setTwoFAEnabled(true)
+        setStep('idle')
+        setOtp('')
+        setSuccess('Two-factor authentication has been enabled!')
+        refreshUser()
+      } else {
+        setError(data.error || 'Invalid OTP')
+      }
+    } catch {
+      setError('Failed to verify OTP')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleDisable2FA = async () => {
+    // For now, directly disable - in production, you might want to verify password
+    setLoading(true)
+    setError('')
+
+    try {
+      const res = await fetch('/api/user/profile', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ twoFactorEnabled: false })
+      })
+
+      const data = await res.json()
+
+      if (res.ok) {
+        setTwoFAEnabled(false)
+        setStep('idle')
+        setSuccess('Two-factor authentication has been disabled')
+        refreshUser()
+      } else {
+        setError(data.error || 'Failed to disable 2FA')
+      }
+    } catch {
+      setError('Failed to disable 2FA')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleResendOTP = async () => {
+    if (resendCooldown > 0 || !user?.phone) return
+
+    setLoading(true)
+    try {
+      const res = await fetch('/api/auth/send-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phoneNumber: user.phone, userId: user.id })
+      })
+
+      const data = await res.json()
+      
+      if (data.success) {
+        setSessionId(data.sessionId)
+        setResendCooldown(60)
+        setSuccess('OTP sent successfully!')
+      } else {
+        setError(data.error || 'Failed to resend OTP')
+      }
+    } catch {
+      setError('Failed to resend OTP')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <Card>
+      <CardContent className="p-6">
+        <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
+          <Smartphone className="w-5 h-5 text-[#1E3A8A]" />
+          Two-Factor Authentication
+        </h2>
+        <p className="text-gray-600 mb-4">
+          Add an extra layer of security to your account by enabling SMS-based 2FA.
+        </p>
+
+        {success && (
+          <div className="mb-4 p-4 bg-green-50 border border-green-200 rounded-lg text-green-700 text-sm flex items-center gap-2">
+            <CheckCircle className="w-5 h-5" />
+            {success}
+          </div>
+        )}
+        {error && (
+          <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+            {error}
+          </div>
+        )}
+
+        {step === 'idle' && (
+          <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+            <p className="text-sm text-gray-600 mb-3">
+              Status:{' '}
+              <span className={`font-medium ${twoFAEnabled ? 'text-green-600' : 'text-gray-900'}`}>
+                {twoFAEnabled ? 'Enabled ✓' : 'Disabled'}
+              </span>
+            </p>
+            {!twoFAEnabled ? (
+              <Button onClick={handleEnable2FA} disabled={loading}>
+                {loading ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
+                Enable 2FA
+              </Button>
+            ) : (
+              <Button 
+                variant="outline" 
+                onClick={() => setStep('disable')}
+                className="border-red-300 text-red-600 hover:bg-red-50"
+              >
+                Disable 2FA
+              </Button>
+            )}
+          </div>
+        )}
+
+        {step === 'verify' && (
+          <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+            <p className="text-sm text-gray-700 mb-4">
+              Enter the 6-digit code sent to your phone ending in{' '}
+              <span className="font-medium">***{user?.phone?.slice(-4)}</span>
+            </p>
+            <div className="flex gap-3 mb-4">
+              <input
+                type="text"
+                maxLength={6}
+                placeholder="000000"
+                value={otp}
+                onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                className="w-40 px-4 py-2 text-center text-xl tracking-widest border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1E3A8A] focus:border-transparent"
+              />
+              <Button onClick={handleVerifyOTP} disabled={loading || otp.length !== 6}>
+                {loading ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
+                Verify
+              </Button>
+            </div>
+            <div className="flex items-center gap-4">
+              <button
+                onClick={handleResendOTP}
+                disabled={resendCooldown > 0 || loading}
+                className="text-sm text-[#1E3A8A] hover:underline disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1"
+              >
+                <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+                {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : 'Resend OTP'}
+              </button>
+              <button
+                onClick={() => { setStep('idle'); setOtp(''); setError('') }}
+                className="text-sm text-gray-500 hover:text-gray-700"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        )}
+
+        {step === 'disable' && (
+          <div className="p-4 bg-red-50 rounded-lg border border-red-200">
+            <p className="text-sm text-gray-700 mb-4">
+              Are you sure you want to disable two-factor authentication? This will make your account less secure.
+            </p>
+            <div className="flex gap-3">
+              <Button 
+                variant="outline"
+                className="border-red-300 text-red-600 hover:bg-red-100"
+                onClick={handleDisable2FA} 
+                disabled={loading}
+              >
+                {loading ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
+                Yes, Disable 2FA
+              </Button>
+              <Button 
+                variant="outline"
+                onClick={() => { setStep('idle'); setError('') }}
+              >
+                Cancel
+              </Button>
+            </div>
+          </div>
+        )}
+      </CardContent>
+    </Card>
   )
 }
 

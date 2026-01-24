@@ -27,6 +27,7 @@ export async function GET(request: NextRequest) {
         phone: true,
         role: true,
         emailVerified: true,
+        twoFactorEnabled: true,
         createdAt: true,
       },
     })
@@ -35,7 +36,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 })
     }
 
-    return NextResponse.json(user)
+    return NextResponse.json({ user })
   } catch (error) {
     console.error('Get profile error:', error)
     return NextResponse.json(
@@ -76,6 +77,7 @@ export async function PUT(request: NextRequest) {
         phone: true,
         role: true,
         emailVerified: true,
+        twoFactorEnabled: true,
         createdAt: true,
       },
     })
@@ -83,6 +85,62 @@ export async function PUT(request: NextRequest) {
     return NextResponse.json(updatedUser)
   } catch (error) {
     console.error('Update profile error:', error)
+    return NextResponse.json(
+      { error: 'Failed to update profile' },
+      { status: 500 }
+    )
+  }
+}
+
+// PATCH handler for partial updates (like 2FA toggle)
+export async function PATCH(request: NextRequest) {
+  try {
+    const token = request.cookies.get('auth-token')?.value
+
+    if (!token) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    const decoded = await verifyToken(token)
+    if (!decoded) {
+      return NextResponse.json({ error: 'Invalid token' }, { status: 401 })
+    }
+    const userId = decoded.userId
+
+    const body = await request.json()
+    
+    // Only allow certain fields to be updated via PATCH
+    const allowedFields = ['twoFactorEnabled', 'name', 'phone'] as const
+    const updateData: Record<string, unknown> = {}
+    
+    for (const field of allowedFields) {
+      if (field in body && body[field] !== undefined) {
+        updateData[field] = body[field]
+      }
+    }
+
+    if (Object.keys(updateData).length === 0) {
+      return NextResponse.json({ error: 'No valid fields to update' }, { status: 400 })
+    }
+
+    const updatedUser = await db.user.update({
+      where: { id: userId },
+      data: updateData,
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        phone: true,
+        role: true,
+        emailVerified: true,
+        twoFactorEnabled: true,
+        createdAt: true,
+      },
+    })
+
+    return NextResponse.json({ user: updatedUser })
+  } catch (error) {
+    console.error('Patch profile error:', error)
     return NextResponse.json(
       { error: 'Failed to update profile' },
       { status: 500 }

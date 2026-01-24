@@ -12,6 +12,7 @@ export const registerSchema = z.object({
     .regex(/[0-9]/, 'Password must contain at least one number')
     .regex(/[^A-Za-z0-9]/, 'Password must contain at least one special character'),
   confirmPassword: z.string(),
+  captchaToken: z.string().optional(),
 }).refine((data) => data.password === data.confirmPassword, {
   message: "Passwords don't match",
   path: ["confirmPassword"],
@@ -20,6 +21,7 @@ export const registerSchema = z.object({
 export const loginSchema = z.object({
   email: z.string().email('Invalid email address'),
   password: z.string().min(1, 'Password is required'),
+  captchaToken: z.string().optional(),
 })
 
 // Contact form validation
@@ -33,30 +35,35 @@ export const contactSchema = z.object({
 
 // ITR Filing validation
 export const itrFilingSchema = z.object({
-  assessmentYear: z.string().regex(/^\d{4}-\d{2}$/, 'Invalid assessment year format'),
-  itrType: z.enum(['ITR1', 'ITR2', 'ITR3', 'ITR4', 'ITR5', 'ITR6', 'ITR7']),
-  panNumber: z.string()
-    .regex(/^[A-Za-z]{5}[0-9]{4}[A-Za-z]{1}$/, 'Invalid PAN number format')
-    .transform(val => val.toUpperCase()),
-  dateOfBirth: z.string().datetime().optional(),
+  assessmentYear: z.string().min(1, 'Assessment year is required'),
+  itrType: z.string().min(1, 'ITR type is required'),
+  pan: z.string()
+    .min(10, 'PAN must be 10 characters')
+    .max(10, 'PAN must be 10 characters')
+    .regex(/^[A-Za-z]{5}[0-9]{4}[A-Za-z]{1}$/, 'Invalid PAN format')
+    .transform(val => val.toUpperCase())
+    .optional(),
+  aadhaar: z.string().optional(),
+  remarks: z.string().optional(),
+  status: z.string().optional(),
   
-  // Income details
-  salaryIncome: z.number().min(0).optional(),
-  housePropertyIncome: z.number().optional(),
-  capitalGains: z.number().optional(),
-  businessIncome: z.number().optional(),
-  otherIncome: z.number().optional(),
+  // Form data containing income and deduction details
+  formData: z.object({
+    salaryIncome: z.number().min(0).optional().default(0),
+    housePropertyIncome: z.number().optional().default(0),
+    capitalGains: z.number().optional().default(0),
+    businessIncome: z.number().optional().default(0),
+    otherIncome: z.number().optional().default(0),
+    section80C: z.number().min(0).optional().default(0),
+    section80D: z.number().min(0).optional().default(0),
+    section80G: z.number().min(0).optional().default(0),
+    homeLoanInterest: z.number().min(0).optional().default(0),
+  }).optional(),
   
-  // Deductions
-  section80C: z.number().min(0).max(150000).optional(),
-  section80D: z.number().min(0).max(100000).optional(),
-  section80G: z.number().min(0).optional(),
-  homeLoanInterest: z.number().min(0).max(200000).optional(),
-  
-  // Bank details
+  // Bank details (optional)
   bankName: z.string().optional(),
   accountNumber: z.string().optional(),
-  ifscCode: z.string().regex(/^[A-Z]{4}0[A-Z0-9]{6}$/, 'Invalid IFSC code').optional(),
+  ifscCode: z.string().optional(),
 })
 
 // GST Filing validation

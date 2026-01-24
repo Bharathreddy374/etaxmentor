@@ -4,6 +4,7 @@ import { prisma } from '@/lib/db'
 import { writeFile, mkdir } from 'fs/promises'
 import path from 'path'
 import { v4 as uuidv4 } from 'uuid'
+import { getCurrentUser } from '@/lib/auth'
 
 // Force dynamic rendering to avoid build-time database access
 export const dynamic = 'force-dynamic'
@@ -29,12 +30,14 @@ const documentQuerySchema = z.object({
   limit: z.string().default('50'),
 })
 
-// Mock user ID for development - replace with real auth
-const MOCK_USER_ID = 'user_123'
-
 // GET - List user documents
 export async function GET(request: NextRequest) {
   try {
+    const user = await getCurrentUser()
+    if (!user) {
+      return NextResponse.json({ success: false, message: 'Unauthorized' }, { status: 401 })
+    }
+
     const { searchParams } = new URL(request.url)
     const query = documentQuerySchema.parse({
       type: searchParams.get('type') || undefined,
@@ -51,7 +54,7 @@ export async function GET(request: NextRequest) {
 
     // Build where clause
     const where: any = {
-      userId: MOCK_USER_ID,
+      userId: user.id,
     }
 
     if (query.type) {
@@ -102,7 +105,7 @@ export async function GET(request: NextRequest) {
     // Get summary statistics
     const stats = await prisma.document.groupBy({
       by: ['status'],
-      where: { userId: MOCK_USER_ID },
+      where: { userId: user.id },
       _count: { id: true },
     })
 
@@ -144,6 +147,11 @@ export async function GET(request: NextRequest) {
 // POST - Upload document
 export async function POST(request: NextRequest) {
   try {
+    const user = await getCurrentUser()
+    if (!user) {
+      return NextResponse.json({ success: false, message: 'Unauthorized' }, { status: 401 })
+    }
+
     const formData = await request.formData()
     const file = formData.get('file') as File
     const type = formData.get('type') as string
@@ -193,25 +201,35 @@ export async function POST(request: NextRequest) {
     // Generate unique filename
     const fileExtension = path.extname(file.name)
     const fileName = `${uuidv4()}${fileExtension}`
-    const uploadDir = path.join(process.cwd(), 'uploads', MOCK_USER_ID)
-    const filePath = path.join(uploadDir, fileName)
-
-    // Create upload directory if it doesn't exist
-    await mkdir(uploadDir, { recursive: true })
-
-    // Save file
+    
+    // Convert file to buffer
     const buffer = Buffer.from(await file.arrayBuffer())
-    await writeFile(filePath, buffer)
+    
+    // Save to public/uploads directory (works locally and can be served statically)
+    const uploadDir = path.join(process.cwd(), 'public', 'uploads', user.id)
+    const filePath = path.join(uploadDir, fileName)
+    const publicPath = `/uploads/${user.id}/${fileName}`
+    
+    try {
+      await mkdir(uploadDir, { recursive: true })
+      await writeFile(filePath, buffer)
+    } catch (fsError) {
+      console.error('File system error:', fsError)
+      return NextResponse.json(
+        { success: false, message: 'Failed to save file. Please try again.' },
+        { status: 500 }
+      )
+    }
 
     // Save document record to database
     const document = await prisma.document.create({
       data: {
-        userId: MOCK_USER_ID,
+        userId: user.id,
         fileName,
         originalName: file.name,
         mimeType: file.type,
         size: file.size,
-        path: filePath,
+        path: publicPath,
         type: metadata.type,
         financialYear: metadata.financialYear,
         assessmentYear: metadata.assessmentYear,
