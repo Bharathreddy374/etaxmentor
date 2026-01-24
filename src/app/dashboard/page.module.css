@@ -419,6 +419,9 @@
   padding: 1.25rem;
   border-top: 1px solid #f9fafb;
   transition: background-color 0.2s;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
 }
 
 .activityItem:hover {
@@ -431,14 +434,13 @@
   height: 0.75rem;
   border-radius: 9999px;
   background: linear-gradient(to right, #3b82f6, #6366f1);
-  ring: 2px solid #dbeafe;
+  box-shadow: 0 0 0 2px #dbeafe;
   flex-shrink: 0;
 }
 
 .activityContent {
   min-width: 0;
   flex: 1;
-  margin-left: 1rem;
 }
 
 .activityHeader {

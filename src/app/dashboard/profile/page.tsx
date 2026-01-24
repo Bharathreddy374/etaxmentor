@@ -164,6 +164,7 @@ export default function ProfilePage() {
                       setFormData({ ...formData, name: e.target.value })
                     }
                     required
+                    className={styles.formInput}
                   />
 
                   <Input
@@ -171,6 +172,7 @@ export default function ProfilePage() {
                     value={formData.email}
                     disabled
                     helperText="Email cannot be changed"
+                    className={styles.formInput}
                   />
 
                   <Input
@@ -180,9 +182,15 @@ export default function ProfilePage() {
                     onChange={(e) =>
                       setFormData({ ...formData, phone: e.target.value })
                     }
+                    className={styles.formInput}
                   />
 
-                  <Input label="Date of Birth" type="date" disabled />
+                  <Input 
+                    label="Date of Birth" 
+                    type="date" 
+                    disabled 
+                    className={styles.formInput}
+                  />
                 </div>
               </section>
 
@@ -200,6 +208,7 @@ export default function ProfilePage() {
                   onChange={(e) =>
                     setFormData({ ...formData, address: e.target.value })
                   }
+                  className={styles.formInput}
                 />
 
                 <div className={`${styles.grid} ${styles.gridThree}`}>
@@ -210,6 +219,7 @@ export default function ProfilePage() {
                     onChange={(e) =>
                       setFormData({ ...formData, city: e.target.value })
                     }
+                    className={styles.formInput}
                   />
                   <Input
                     label="State"
@@ -218,6 +228,7 @@ export default function ProfilePage() {
                     onChange={(e) =>
                       setFormData({ ...formData, state: e.target.value })
                     }
+                    className={styles.formInput}
                   />
                   <Input
                     label="Pincode"
@@ -227,6 +238,7 @@ export default function ProfilePage() {
                     onChange={(e) =>
                       setFormData({ ...formData, pincode: e.target.value })
                     }
+                    className={styles.formInput}
                   />
                 </div>
               </section>
@@ -250,6 +262,7 @@ export default function ProfilePage() {
                         panNumber: e.target.value.toUpperCase(),
                       })
                     }
+                    className={styles.formInput}
                   />
                   <Input
                     label="Aadhaar Number"
@@ -262,6 +275,7 @@ export default function ProfilePage() {
                         aadhaarNumber: e.target.value,
                       })
                     }
+                    className={styles.formInput}
                   />
                 </div>
               </section>

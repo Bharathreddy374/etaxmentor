@@ -6,12 +6,13 @@ import {
   Building2, ArrowRight, CheckCircle 
 } from 'lucide-react'
 import { Button, Input, Card, CardContent } from '@/components/ui'
+import styles from './page.module.css'
 
 const contactInfo = [
   {
     icon: MapPin,
     title: 'Visit Us',
-    details: ['123 Tax Plaza, Financial District', 'Bangalore, Karnataka 560001', 'India'],
+    details: ['#709, 7th Floor, Gowra Fountainhead', 'HUDA Techno Enclave, HITEC City', 'Hyderabad, Telangana - 500081'],
   },
   {
     icon: Phone,
@@ -21,7 +22,7 @@ const contactInfo = [
   {
     icon: Mail,
     title: 'Email Us',
-    details: ['info@etaxmentor.com', 'support@etaxmentor.com', 'sales@etaxmentor.com'],
+    details: ['enquiry@etaxmentor.com', 'support@etaxmentor.com', 'info@etaxmentor.com'],
   },
   {
     icon: Clock,
@@ -64,7 +65,6 @@ export default function ContactPage() {
     e.preventDefault()
     setIsSubmitting(true)
     
-    // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 1500))
     
     setIsSubmitting(false)
@@ -73,15 +73,14 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative bg-linear-to-br from-[#1E3A8A] via-[#1E40AF] to-[#3B82F6] py-20">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center text-white">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">
+    <div className={styles.container}>
+      <section className={styles.heroSection}>
+        <div className={styles.innerContainer}>
+          <div className={styles.heroContainer}>
+            <h1 className={styles.heroTitle}>
               Get in Touch
             </h1>
-            <p className="text-xl text-blue-100">
+            <p className={styles.heroSubtitle}>
               Have questions? We&apos;re here to help. Reach out to us through any 
               of the channels below or fill out the form.
             </p>
@@ -89,21 +88,20 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Contact Info Cards */}
-      <section className="py-12 -mt-8 relative z-10">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <section className={styles.contactInfoSection}>
+        <div className={styles.innerContainer}>
+          <div className={styles.contactInfoGrid}>
             {contactInfo.map((info, idx) => {
               const Icon = info.icon
               return (
-                <Card key={idx} className="text-center hover:shadow-lg transition-shadow">
-                  <CardContent className="p-6">
-                    <div className="w-14 h-14 bg-[#1E3A8A]/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <Icon className="w-7 h-7 text-[#1E3A8A]" />
+                <Card key={idx} className={styles.contactCard}>
+                  <CardContent className={styles.contactCardContent}>
+                    <div className={styles.contactIconWrapper}>
+                      <Icon className={styles.contactIcon} />
                     </div>
-                    <h3 className="text-lg font-bold text-gray-900 mb-3">{info.title}</h3>
+                    <h3 className={styles.contactTitle}>{info.title}</h3>
                     {info.details.map((detail, i) => (
-                      <p key={i} className="text-gray-600 text-sm">{detail}</p>
+                      <p key={i} className={styles.contactDetail}>{detail}</p>
                     ))}
                   </CardContent>
                 </Card>
@@ -113,29 +111,27 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Contact Form & Map */}
-      <section className="py-16 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12">
-            {/* Contact Form */}
-            <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-2">
+      <section className={styles.formSection}>
+        <div className={styles.innerContainer}>
+          <div className={styles.formGrid}>
+            <div className={styles.formColumn}>
+              <h2 className={styles.formTitle}>
                 Send us a Message
               </h2>
-              <p className="text-gray-600 mb-8">
+              <p className={styles.formSubtitle}>
                 Fill out the form below and we&apos;ll get back to you within 24 hours.
               </p>
 
               {submitted ? (
-                <Card className="bg-green-50 border-green-200">
-                  <CardContent className="p-8 text-center">
-                    <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <CheckCircle className="w-8 h-8 text-green-600" />
+                <Card className={styles.successCard}>
+                  <CardContent className={styles.successCardContent}>
+                    <div className={styles.successIconWrapper}>
+                      <CheckCircle className={styles.successIcon} />
                     </div>
-                    <h3 className="text-xl font-bold text-green-800 mb-2">
+                    <h3 className={styles.successTitle}>
                       Message Sent Successfully!
                     </h3>
-                    <p className="text-green-700 mb-4">
+                    <p className={styles.successMessage}>
                       Thank you for contacting us. Our team will reach out to you shortly.
                     </p>
                     <Button onClick={() => setSubmitted(false)} variant="secondary">
@@ -144,8 +140,8 @@ export default function ContactPage() {
                   </CardContent>
                 </Card>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="grid md:grid-cols-2 gap-5">
+                <form onSubmit={handleSubmit} className={styles.formFields}>
+                  <div className={styles.formRow}>
                     <Input
                       label="Full Name"
                       type="text"
@@ -163,7 +159,7 @@ export default function ContactPage() {
                       required
                     />
                   </div>
-                  <div className="grid md:grid-cols-2 gap-5">
+                  <div className={styles.formRow}>
                     <Input
                       label="Phone Number"
                       type="tel"
@@ -173,13 +169,13 @@ export default function ContactPage() {
                       required
                     />
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                      <label className={styles.fieldLabel}>
                         Service Required
                       </label>
                       <select
                         value={formData.service}
                         onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                        className="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#1E3A8A] focus:border-transparent transition-all"
+                        className={styles.select}
                         required
                       >
                         <option value="">Select a service</option>
@@ -194,7 +190,7 @@ export default function ContactPage() {
                     </div>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                    <label className={styles.fieldLabel}>
                       Message
                     </label>
                     <textarea
@@ -202,7 +198,7 @@ export default function ContactPage() {
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Tell us about your requirements..."
                       rows={5}
-                      className="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#1E3A8A] focus:border-transparent transition-all resize-none"
+                      className={styles.textarea}
                       required
                     />
                   </div>
@@ -214,39 +210,36 @@ export default function ContactPage() {
               )}
             </div>
 
-            {/* Map & Quick Actions */}
-            <div className="space-y-6">
-              {/* Map Placeholder */}
-              <div className="bg-gray-200 rounded-xl h-75 flex items-center justify-center">
-                <div className="text-center">
-                  <Building2 className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-                  <p className="text-gray-500">Interactive Map</p>
-                  <p className="text-sm text-gray-400">Google Maps integration coming soon</p>
+            <div className={styles.mapSidebar}>
+              <div className={styles.mapPlaceholder}>
+                <div className={styles.mapPlaceholderContent}>
+                  <Building2 className={styles.mapIcon} />
+                  <p className={styles.mapText}>Interactive Map</p>
+                  <p className={styles.mapSubtext}>Google Maps integration coming soon</p>
                 </div>
               </div>
 
-              {/* Quick Actions */}
-              <Card className="bg-linear-to-br from-[#1E3A8A] to-[#3B82F6] text-white">
-                <CardContent className="p-6">
-                  <h3 className="text-xl font-bold mb-4">Need Immediate Help?</h3>
-                  <p className="text-blue-100 mb-6">
+              <Card className={styles.quickActionsCard}>
+                <CardContent className={styles.quickActionsContent}>
+                  <h3 className={styles.quickActionsTitle}>Need Immediate Help?</h3>
+                  <p className={styles.quickActionsSubtitle}>
                     Our support team is available during business hours for instant assistance.
                   </p>
-                  <div className="space-y-3">
+                  <div className={styles.quickActionsList}>
                     <a
                       href="tel:+918012345678"
-                      className="flex items-center gap-3 p-3 bg-white/10 rounded-lg hover:bg-white/20 transition-colors"
+                      className={styles.quickActionLink}
                     >
-                      <Phone className="w-5 h-5" />
+                      <Phone className={styles.quickActionIcon} />
                       <span>Call: +91 80-1234-5678</span>
                     </a>
                     <a
                       href="https://wa.me/919876543210"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-3 p-3 bg-white/10 rounded-lg hover:bg-white/20 transition-colors"
+                      className={styles.quickActionLink}
                     >
-                      <MessageCircle className="w-5 h-5" />
+                      <MessageCircle className={styles.quickActionIcon} />
                       <span>WhatsApp Support</span>
                     </a>
                   </div>
@@ -257,31 +250,30 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* FAQ Section */}
-      <section className="py-16">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+      <section className={styles.faqSection}>
+        <div className={styles.innerContainer}>
+          <div className={styles.faqHeader}>
+            <h2 className={styles.faqTitle}>
               Frequently Asked Questions
             </h2>
-            <p className="text-gray-600">Quick answers to common queries</p>
+            <p className={styles.faqSubtitle}>Quick answers to common queries</p>
           </div>
 
-          <div className="max-w-3xl mx-auto space-y-4">
+          <div className={styles.faqList}>
             {faqs.map((faq, idx) => (
-              <Card key={idx} className="hover:shadow-md transition-shadow">
-                <CardContent className="p-6">
-                  <h3 className="font-bold text-gray-900 mb-2">{faq.question}</h3>
-                  <p className="text-gray-600">{faq.answer}</p>
+              <Card key={idx} className={styles.faqCard}>
+                <CardContent className={styles.faqCardContent}>
+                  <h3 className={styles.faqQuestion}>{faq.question}</h3>
+                  <p className={styles.faqAnswer}>{faq.answer}</p>
                 </CardContent>
               </Card>
             ))}
           </div>
 
-          <div className="text-center mt-8">
-            <a href="/faq" className="inline-flex items-center gap-2 text-[#1E3A8A] font-semibold hover:underline">
+          <div className={styles.faqFooter}>
+            <a href="/faq" className={styles.faqLink}>
               View All FAQs
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className={styles.faqLinkIcon} />
             </a>
           </div>
         </div>

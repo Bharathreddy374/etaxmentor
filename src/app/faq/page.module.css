@@ -1,0 +1,296 @@
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hero Section */
+.heroSection {
+  position: relative;
+  background: linear-gradient(to bottom right, #1E3A8A, #3B82F6);
+  padding: 5rem 0;
+}
+
+.heroContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.heroContent {
+  max-width: 48rem;
+  margin: 0 auto;
+  text-align: center;
+  color: white;
+}
+
+.heroTitle {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .heroTitle {
+    font-size: 3.125rem;
+  }
+}
+
+.heroSubtitle {
+  font-size: 1.25rem;
+  color: #DBEAFE;
+  margin-bottom: 2rem;
+}
+
+/* Search */
+.searchContainer {
+  position: relative;
+  max-width: 36rem;
+  margin: 0 auto;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #9CA3AF;
+}
+
+.searchInput {
+  width: 100%;
+  padding-left: 3rem;
+  padding-right: 1rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-radius: 0.5rem;
+  background-color: white;
+  color: #111827;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.searchInput::placeholder {
+  color: #6B7280;
+}
+
+.searchInput:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+}
+
+/* Category Tabs */
+.categoriesSection {
+  background-color: white;
+  border-bottom: 1px solid #E5E7EB;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.categoriesContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.categoriesList {
+  display: flex;
+  overflow-x: auto;
+  gap: 0.5rem;
+  padding: 1rem 0;
+}
+
+.categoryButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background-color: #F3F4F6;
+  color: #4B5563;
+}
+
+.categoryButton:hover {
+  background-color: #E5E7EB;
+}
+
+.categoryButtonActive {
+  background-color: #1E3A8A;
+  color: white;
+}
+
+.categoryIcon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* FAQs Section */
+.faqsSection {
+  padding: 3rem 0;
+}
+
+.faqsContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.faqsList {
+  max-width: 48rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Empty State */
+.emptyState {
+  text-align: center;
+  padding: 3rem 0;
+}
+
+.emptyStateIcon {
+  width: 4rem;
+  height: 4rem;
+  color: #D1D5DB;
+  margin: 0 auto 1rem;
+}
+
+.emptyStateTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1F2937;
+  margin-bottom: 0.5rem;
+}
+
+.emptyStateDescription {
+  color: #6B7280;
+}
+
+/* FAQ Card */
+.faqCard {
+  overflow: hidden;
+  border-radius: 0.5rem;
+  border: 1px solid #E5E7EB;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.faqQuestionButton {
+  width: 100%;
+  padding: 1.5rem;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.faqQuestionButton:hover {
+  background-color: #F9FAFB;
+}
+
+.faqQuestion {
+  font-weight: 600;
+  color: #111827;
+  font-size: 1rem;
+  flex: 1;
+}
+
+.faqToggleIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #9CA3AF;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+  transition: transform 0.2s ease;
+}
+
+.faqAnswerContainer {
+  padding: 0 1.5rem 1.5rem;
+}
+
+.faqAnswer {
+  padding-top: 1rem;
+  border-top: 1px solid #E5E7EB;
+  color: #4B5563;
+  white-space: pre-line;
+  line-height: 1.6;
+}
+
+/* Still Have Questions Section */
+.ctaSection {
+  padding: 4rem 0;
+  background-color: #F9FAFB;
+}
+
+.ctaContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  text-align: center;
+}
+
+.ctaTitle {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #111827;
+  margin-bottom: 1rem;
+}
+
+.ctaDescription {
+  color: #6B7280;
+  margin-bottom: 2rem;
+  max-width: 36rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ctaButtons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.primaryButton {
+  background-color: #1E3A8A;
+  color: white;
+}
+
+.primaryButton:hover {
+  background-color: rgba(30, 58, 138, 0.9);
+}
+
+.secondaryButton {
+  border: 1px solid #E5E7EB;
+  color: #374151;
+  background-color: white;
+}
+
+.secondaryButton:hover {
+  background-color: #F3F4F6;
+}

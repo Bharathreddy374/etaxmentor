@@ -274,6 +274,7 @@ function NewGSTFilingContent() {
                       placeholder="22AAAAA0000A1Z5"
                       maxLength={15}
                       required
+                      className={styles.input}
                     />
                     <p className={styles.fieldHint}>15-digit GST Identification Number</p>
                   </div>
@@ -288,6 +289,7 @@ function NewGSTFilingContent() {
                       value={formData.tradeName}
                       onChange={handleChange}
                       placeholder="Your business name"
+                      className={styles.input}
                     />
                   </div>
 
@@ -357,6 +359,7 @@ function NewGSTFilingContent() {
                         placeholder="0"
                         min="0"
                         step="0.01"
+                        className={styles.input}
                       />
                     </div>
 
@@ -372,6 +375,7 @@ function NewGSTFilingContent() {
                         placeholder="0"
                         min="0"
                         step="0.01"
+                        className={styles.input}
                       />
                     </div>
 
@@ -387,6 +391,7 @@ function NewGSTFilingContent() {
                         placeholder="0"
                         min="0"
                         step="0.01"
+                        className={styles.input}
                       />
                     </div>
 
@@ -402,6 +407,7 @@ function NewGSTFilingContent() {
                         placeholder="0"
                         min="0"
                         step="0.01"
+                        className={styles.input}
                       />
                     </div>
                   </div>
@@ -422,6 +428,7 @@ function NewGSTFilingContent() {
                         placeholder="0"
                         min="0"
                         step="0.01"
+                        className={styles.input}
                       />
                     </div>
 
@@ -437,6 +444,7 @@ function NewGSTFilingContent() {
                         placeholder="0"
                         min="0"
                         step="0.01"
+                        className={styles.input}
                       />
                     </div>
                   </div>
@@ -457,6 +465,7 @@ function NewGSTFilingContent() {
                         placeholder="0"
                         min="0"
                         step="0.01"
+                        className={styles.input}
                       />
                     </div>
 
@@ -472,6 +481,7 @@ function NewGSTFilingContent() {
                         placeholder="0"
                         min="0"
                         step="0.01"
+                        className={styles.input}
                       />
                     </div>
 
@@ -487,6 +497,7 @@ function NewGSTFilingContent() {
                         placeholder="0"
                         min="0"
                         step="0.01"
+                        className={styles.input}
                       />
                     </div>
 
@@ -502,6 +513,7 @@ function NewGSTFilingContent() {
                         placeholder="0"
                         min="0"
                         step="0.01"
+                        className={styles.input}
                       />
                     </div>
                   </div>

@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { ChevronDown, ChevronUp, Search, HelpCircle, FileText, Receipt, Calculator, Building2 } from 'lucide-react'
 import { Card } from '@/components/ui'
+import styles from './page.module.css'
 
 const faqCategories = [
   { id: 'itr', name: 'Income Tax Return', icon: FileText },
@@ -238,27 +239,27 @@ export default function FAQPage() {
   })
 
   return (
-    <div className="min-h-screen">
+    <div className={styles.container}>
       {/* Hero Section */}
-      <section className="relative bg-[linear-gradient(to_bottom_right,#1E3A8A,#3B82F6)] py-20">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center text-white">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">
+      <section className={styles.heroSection}>
+        <div className={styles.heroContainer}>
+          <div className={styles.heroContent}>
+            <h1 className={styles.heroTitle}>
               Frequently Asked Questions
             </h1>
-            <p className="text-xl text-blue-100 mb-8">
+            <p className={styles.heroSubtitle}>
               Find answers to common questions about tax filing, GST, and business compliance.
             </p>
             
             {/* Search */}
-            <div className="relative max-w-lg mx-auto">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+            <div className={styles.searchContainer}>
+              <Search className={styles.searchIcon} />
               <input
                 type="text"
                 placeholder="Search for answers..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 rounded-lg bg-white text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-white/50"
+                className={styles.searchInput}
               />
             </div>
           </div>
@@ -266,22 +267,18 @@ export default function FAQPage() {
       </section>
 
       {/* Category Tabs */}
-      <section className="bg-white border-b sticky top-0 z-10">
-        <div className="container mx-auto px-4">
-          <div className="flex overflow-x-auto gap-2 py-4">
+      <section className={styles.categoriesSection}>
+        <div className={styles.categoriesContainer}>
+          <div className={styles.categoriesList}>
             {faqCategories.map((category) => {
               const Icon = category.icon
               return (
                 <button
                   key={category.id}
                   onClick={() => setActiveCategory(category.id)}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-full whitespace-nowrap transition-colors ${
-                    activeCategory === category.id
-                      ? 'bg-[#1E3A8A] text-white'
-                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                  }`}
+                  className={`${styles.categoryButton} ${activeCategory === category.id ? styles.categoryButtonActive : ''}`}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon className={styles.categoryIcon} />
                   {category.name}
                 </button>
               )
@@ -291,32 +288,32 @@ export default function FAQPage() {
       </section>
 
       {/* FAQs */}
-      <section className="py-12">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto space-y-4">
+      <section className={styles.faqsSection}>
+        <div className={styles.faqsContainer}>
+          <div className={styles.faqsList}>
             {filteredFAQs.length === 0 ? (
-              <div className="text-center py-12">
-                <HelpCircle className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">No results found</h3>
-                <p className="text-gray-600">Try adjusting your search or browse different categories</p>
+              <div className={styles.emptyState}>
+                <HelpCircle className={styles.emptyStateIcon} />
+                <h3 className={styles.emptyStateTitle}>No results found</h3>
+                <p className={styles.emptyStateDescription}>Try adjusting your search or browse different categories</p>
               </div>
             ) : (
               filteredFAQs.map((faq, idx) => (
-                <Card key={idx} className="overflow-hidden">
+                <Card key={idx} className={styles.faqCard}>
                   <button
                     onClick={() => setOpenFAQ(openFAQ === `${faq.category}-${idx}` ? null : `${faq.category}-${idx}`)}
-                    className="w-full p-6 text-left flex items-start justify-between gap-4 hover:bg-gray-50 transition-colors"
+                    className={styles.faqQuestionButton}
                   >
-                    <h3 className="font-semibold text-gray-900">{faq.question}</h3>
+                    <h3 className={styles.faqQuestion}>{faq.question}</h3>
                     {openFAQ === `${faq.category}-${idx}` ? (
-                      <ChevronUp className="w-5 h-5 text-gray-400 shrink-0" />
+                      <ChevronUp className={styles.faqToggleIcon} />
                     ) : (
-                      <ChevronDown className="w-5 h-5 text-gray-400 shrink-0" />
+                      <ChevronDown className={styles.faqToggleIcon} />
                     )}
                   </button>
                   {openFAQ === `${faq.category}-${idx}` && (
-                    <div className="px-6 pb-6">
-                      <div className="pt-4 border-t text-gray-600 whitespace-pre-line">
+                    <div className={styles.faqAnswerContainer}>
+                      <div className={styles.faqAnswer}>
                         {faq.answer}
                       </div>
                     </div>
@@ -329,24 +326,24 @@ export default function FAQPage() {
       </section>
 
       {/* Still Have Questions */}
-      <section className="py-16 bg-gray-50">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">
+      <section className={styles.ctaSection}>
+        <div className={styles.ctaContainer}>
+          <h2 className={styles.ctaTitle}>
             Still Have Questions?
           </h2>
-          <p className="text-gray-600 mb-8">
+          <p className={styles.ctaDescription}>
             Can&apos;t find what you&apos;re looking for? Our team is here to help.
           </p>
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className={styles.ctaButtons}>
             <a
               href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#1E3A8A] text-white rounded-lg hover:bg-[#1E3A8A]/90 transition-colors"
+              className={`${styles.ctaButton} ${styles.primaryButton}`}
             >
               Contact Support
             </a>
             <a
               href="tel:+918012345678"
-              className="inline-flex items-center gap-2 px-6 py-3 border border-gray-200 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors"
+              className={`${styles.ctaButton} ${styles.secondaryButton}`}
             >
               Call Us
             </a>

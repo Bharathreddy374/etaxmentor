@@ -268,9 +268,9 @@ function NewITRFilingContent() {
                         <SelectTrigger className={styles.selectTrigger}>
                           <SelectValue placeholder="Select ITR Type" />
                         </SelectTrigger>
-                        <SelectContent>
+                        <SelectContent className={styles.selectContent}>
                           {itrTypes.map((type) => (
-                            <SelectItem key={type.value} value={type.value}>
+                            <SelectItem key={type.value} value={type.value} className={styles.selectItem}>
                               {type.label} - {type.desc}
                             </SelectItem>
                           ))}
@@ -286,9 +286,9 @@ function NewITRFilingContent() {
                         <SelectTrigger className={styles.selectTrigger}>
                           <SelectValue placeholder="Select Assessment Year" />
                         </SelectTrigger>
-                        <SelectContent>
+                        <SelectContent className={styles.selectContent}>
                           {assessmentYears.map((year) => (
-                            <SelectItem key={year} value={year}>
+                            <SelectItem key={year} value={year} className={styles.selectItem}>
                               {year}
                             </SelectItem>
                           ))}
@@ -308,6 +308,7 @@ function NewITRFilingContent() {
                         placeholder="ABCDE1234F"
                         maxLength={10}
                         required
+                        className={styles.input}
                       />
                       <p className={styles.fieldHint}>Format: 5 letters, 4 digits, 1 letter (e.g., ABCDE1234F)</p>
                     </div>
@@ -323,6 +324,7 @@ function NewITRFilingContent() {
                         onChange={handleChange}
                         placeholder="1234 5678 9012"
                         maxLength={12}
+                        className={styles.input}
                       />
                     </div>
                   </div>
@@ -356,6 +358,7 @@ function NewITRFilingContent() {
                         onChange={handleChange}
                         placeholder="0"
                         min="0"
+                        className={styles.input}
                       />
                     </div>
 
@@ -369,6 +372,7 @@ function NewITRFilingContent() {
                         value={formData.housePropertyIncome}
                         onChange={handleChange}
                         placeholder="0"
+                        className={styles.input}
                       />
                     </div>
 
@@ -382,6 +386,7 @@ function NewITRFilingContent() {
                         value={formData.capitalGains}
                         onChange={handleChange}
                         placeholder="0"
+                        className={styles.input}
                       />
                     </div>
 
@@ -395,6 +400,7 @@ function NewITRFilingContent() {
                         value={formData.businessIncome}
                         onChange={handleChange}
                         placeholder="0"
+                        className={styles.input}
                       />
                     </div>
 
@@ -408,6 +414,7 @@ function NewITRFilingContent() {
                         value={formData.otherIncome}
                         onChange={handleChange}
                         placeholder="0"
+                        className={styles.input}
                       />
                     </div>
                   </div>
@@ -428,6 +435,7 @@ function NewITRFilingContent() {
                         placeholder="0"
                         min="0"
                         max="150000"
+                        className={styles.input}
                       />
                     </div>
 
@@ -443,6 +451,7 @@ function NewITRFilingContent() {
                         placeholder="0"
                         min="0"
                         max="100000"
+                        className={styles.input}
                       />
                     </div>
 
@@ -457,6 +466,7 @@ function NewITRFilingContent() {
                         onChange={handleChange}
                         placeholder="0"
                         min="0"
+                        className={styles.input}
                       />
                     </div>
 
@@ -471,6 +481,7 @@ function NewITRFilingContent() {
                         onChange={handleChange}
                         placeholder="0"
                         min="0"
+                        className={styles.input}
                       />
                     </div>
                   </div>

@@ -208,8 +208,8 @@
 /* GST Rate Buttons */
 .rateGrid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.5rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) 1.5fr;
+  gap: 0.75rem;
 }
 
 .rateButton {

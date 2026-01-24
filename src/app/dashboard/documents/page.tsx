@@ -296,40 +296,40 @@ export default function DocumentsPage() {
               </div>
               
               <Select value={statusFilter} onValueChange={setStatusFilter}>
-                <SelectTrigger>
+                <SelectTrigger className={styles.selectTrigger}>
                   <SelectValue placeholder="Filter by status" />
                 </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Status</SelectItem>
-                  <SelectItem value="UPLOADED">Uploaded</SelectItem>
-                  <SelectItem value="PROCESSING">Processing</SelectItem>
-                  <SelectItem value="VERIFIED">Verified</SelectItem>
-                  <SelectItem value="REJECTED">Rejected</SelectItem>
+                <SelectContent className={styles.selectContent}>
+                  <SelectItem value="all" className={styles.selectItem}>All Status</SelectItem>
+                  <SelectItem value="UPLOADED" className={styles.selectItem}>Uploaded</SelectItem>
+                  <SelectItem value="PROCESSING" className={styles.selectItem}>Processing</SelectItem>
+                  <SelectItem value="VERIFIED" className={styles.selectItem}>Verified</SelectItem>
+                  <SelectItem value="REJECTED" className={styles.selectItem}>Rejected</SelectItem>
                 </SelectContent>
               </Select>
 
               <Select value={typeFilter} onValueChange={setTypeFilter}>
-                <SelectTrigger>
+                <SelectTrigger className={styles.selectTrigger}>
                   <SelectValue placeholder="Filter by type" />
                 </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Types</SelectItem>
+                <SelectContent className={styles.selectContent}>
+                  <SelectItem value="all" className={styles.selectItem}>All Types</SelectItem>
                   {Object.entries(documentTypeLabels).map(([key, label]) => (
-                    <SelectItem key={key} value={key}>{label}</SelectItem>
+                    <SelectItem key={key} value={key} className={styles.selectItem}>{label}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
 
               <Select value={yearFilter} onValueChange={setYearFilter}>
-                <SelectTrigger>
+                <SelectTrigger className={styles.selectTrigger}>
                   <SelectValue placeholder="Filter by year" />
                 </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Years</SelectItem>
-                  <SelectItem value="2024-25">FY 2024-25</SelectItem>
-                  <SelectItem value="2023-24">FY 2023-24</SelectItem>
-                  <SelectItem value="2022-23">FY 2022-23</SelectItem>
-                  <SelectItem value="2021-22">FY 2021-22</SelectItem>
+                <SelectContent className={styles.selectContent}>
+                  <SelectItem value="all" className={styles.selectItem}>All Years</SelectItem>
+                  <SelectItem value="2024-25" className={styles.selectItem}>FY 2024-25</SelectItem>
+                  <SelectItem value="2023-24" className={styles.selectItem}>FY 2023-24</SelectItem>
+                  <SelectItem value="2022-23" className={styles.selectItem}>FY 2022-23</SelectItem>
+                  <SelectItem value="2021-22" className={styles.selectItem}>FY 2021-22</SelectItem>
                 </SelectContent>
               </Select>
             </div>

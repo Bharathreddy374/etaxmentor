@@ -203,6 +203,7 @@ export default function TicketsPage() {
                   onChange={(e) => setNewTicket({ ...newTicket, subject: e.target.value })}
                   placeholder="Brief description of your issue"
                   required
+                  className={styles.inputField}
                 />
 
                 <div className={styles.formGrid}>

@@ -129,20 +129,38 @@
 
 .searchContainer {
   position: relative;
+  display: flex;
+  align-items: center;
 }
 
 .searchIcon {
   position: absolute;
   left: 0.75rem;
-  top: 50%;
-  transform: translateY(-50%);
   width: 1rem;
   height: 1rem;
   color: #9ca3af;
+  z-index: 10;
 }
 
 .searchInput {
-  padding-left: 2.5rem;
+  width: 100%;
+  height: 2.813rem;
+  padding: 0.625rem 1rem 0.625rem 2.5rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  background-color: white;
+  transition: all 0.2s;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+.searchInput:hover {
+  border-color: #d1d5db;
 }
 
 .emptyCard {
@@ -446,4 +464,45 @@
   to {
     transform: rotate(360deg);
   }
+}
+
+/* Select Component Styles */
+.selectTrigger {
+  width: 100%;
+  height: 2.813rem;
+  padding: 0.625rem 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  background-color: white;
+  transition: all 0.2s;
+}
+
+.selectTrigger:focus {
+  outline: none;
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+.selectContent {
+  border-radius: 0.5rem;
+  border: 1px solid #e5e7eb;
+  background-color: white;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.selectItem {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.selectItem:hover {
+  background-color: #f3f4f6;
+}
+
+.selectItem:focus {
+  background-color: #f5f3ff;
+  color: #7c3aed;
 }
