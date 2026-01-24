@@ -241,6 +241,26 @@ export const TARGET_AUDIENCE = [
     description: 'Complex tax structures and audits',
     icon: 'Building2',
   },
+  {
+    title: 'NRI',
+    description: 'Income and tax filing for non-resident Indians',
+    icon: 'Users',
+  },
+  {
+    title: 'Industries',
+    description: 'Corporate tax and compliance management',
+    icon: 'Cpu',
+  },
+  {
+    title: 'Mine',
+    description: 'Specialized tax for mining and resource industries',
+    icon: 'ShieldCheck',
+  },
+  {
+    title: 'FEMA',
+    description: 'Foreign Exchange Management Act compliance',
+    icon: 'Calculator',
+  },
 ]
 
 // Testimonials

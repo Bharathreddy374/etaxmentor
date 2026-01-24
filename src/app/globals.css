@@ -6,27 +6,27 @@
   --primary: #1E3A8A;
   --primary-light: #3B82F6;
   --primary-dark: #1E40AF;
-  
-    /* Primary Colors as greens */
+
+  /* Primary Colors as greens */
   /* --primary: #10B981;
   --primary-light: #34D399;
   --primary-dark: #059669; */
-  
-  
- /* Secondary Colors as greens */
-   --secondary: #10B981;
+
+
+  /* Secondary Colors as greens */
+  --secondary: #10B981;
   --secondary-light: #34D399;
-  --secondary-dark: #059669; 
+  --secondary-dark: #059669;
 
   /* Secondary Colors as blues */
   /* --secondary: #3B82F6;
   --secondary-light: #60A5FA;
   --secondary-dark: #2563EB; */
-  
+
   /* Accent Colors */
   --accent-orange: #F97316;
   --accent-yellow: #FBBF24;
-  
+
   /* Neutral Colors */
   --background: #ffffff;
   --foreground: #1F2937;
@@ -35,25 +35,25 @@
   --border: #E5E7EB;
   --card: #ffffff;
   --card-foreground: #1F2937;
-  
+
   /* Status Colors */
   --success: #10B981;
   --warning: #F59E0B;
   --error: #EF4444;
   --info: #3B82F6;
-  
+
   /* Shadows */
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  
+
   /* Border Radius */
   --radius: 0.5rem;
   --radius-sm: 0.25rem;
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
-  
+
   /* Color mappings */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -62,7 +62,7 @@
   --color-secondary: var(--secondary);
   --color-muted: var(--muted);
   --color-border: var(--border);
-  
+
   /* Font families */
   --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono), monospace;
@@ -89,7 +89,12 @@ body {
 }
 
 /* Typography */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-weight: 700;
   line-height: 1.2;
   color: var(--foreground);
@@ -273,6 +278,7 @@ a:hover {
     opacity: 0;
     transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -302,3 +308,16 @@ a:hover {
   background: var(--primary);
 }
 
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
