@@ -59,6 +59,7 @@ export async function GET(request: Request) {
     const avgRating = 4.7
 
     return NextResponse.json({
+      success: true,
       caExperts,
       stats: {
         total: totalCAs,

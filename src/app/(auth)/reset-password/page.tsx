@@ -251,7 +251,7 @@ function ResetPasswordContent() {
                 type={showPassword ? 'text' : 'password'}
                 placeholder="Enter your new password"
                 value={formData.password}
-                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({ ...formData, password: e.target.value })}
                 error={errors.password}
                 required
               />
@@ -292,7 +292,7 @@ function ResetPasswordContent() {
                 type={showConfirmPassword ? 'text' : 'password'}
                 placeholder="Confirm your new password"
                 value={formData.confirmPassword}
-                onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({ ...formData, confirmPassword: e.target.value })}
                 error={errors.confirmPassword}
                 required
               />

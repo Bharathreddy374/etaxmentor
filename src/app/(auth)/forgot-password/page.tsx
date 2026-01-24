@@ -146,7 +146,7 @@ export default function ForgotPasswordPage() {
                 type="email"
                 placeholder="Enter your registered email"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
                 required
               />
               <Mail className="absolute right-3 top-9 w-5 h-5 text-gray-400" />

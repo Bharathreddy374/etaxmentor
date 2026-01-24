@@ -44,8 +44,9 @@ export async function verifyRequestToken(request: Request) {
     const authHeader = request.headers.get('authorization')
     let token = authHeader?.replace('Bearer ', '')
     
-    // If not in header, try to get from cookies
-    if (!token) {
+    // If token is empty, null string, or undefined, try to get from cookies
+    if (!token || token === 'null' || token === 'undefined') {
+      token = undefined
       const cookieHeader = request.headers.get('cookie')
       if (cookieHeader) {
         const cookies = cookieHeader.split(';').reduce((acc, cookie) => {

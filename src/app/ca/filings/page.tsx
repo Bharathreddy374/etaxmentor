@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import { FileText, Clock, CheckCircle, AlertCircle, Download, Eye } from 'lucide-react'
 import { Card, CardContent, Button } from '@/components/ui'
 
@@ -16,6 +17,7 @@ interface Filing {
 }
 
 export default function FilingsPage() {
+  const router = useRouter()
   const [statusFilter, setStatusFilter] = useState('ALL')
   const [filings, setFilings] = useState<Filing[]>([])
   const [loading, setLoading] = useState(true)
@@ -149,7 +151,7 @@ export default function FilingsPage() {
                       </td>
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-2">
-                          <Button variant="outline" size="sm">
+                          <Button variant="outline" size="sm" onClick={() => router.push(`/ca/filings/${filing.id}`)}>
                             <Eye className="w-4 h-4" />
                           </Button>
                           {filing.status === 'FILED' && (

@@ -136,7 +136,7 @@ export default function RegisterPage() {
                 type="text"
                 placeholder="Enter your full name"
                 value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({ ...formData, name: e.target.value })}
                 error={errors.name}
                 required
               />
@@ -149,7 +149,7 @@ export default function RegisterPage() {
                 type="email"
                 placeholder="Enter your email"
                 value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({ ...formData, email: e.target.value })}
                 error={errors.email}
                 required
               />
@@ -162,7 +162,7 @@ export default function RegisterPage() {
                 type="tel"
                 placeholder="Enter your phone number"
                 value={formData.phone}
-                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({ ...formData, phone: e.target.value })}
                 error={errors.phone}
                 required
               />
@@ -175,7 +175,7 @@ export default function RegisterPage() {
                 type={showPassword ? 'text' : 'password'}
                 placeholder="Create a password"
                 value={formData.password}
-                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({ ...formData, password: e.target.value })}
                 error={errors.password}
                 helperText="Must be at least 8 characters"
                 required
@@ -195,7 +195,7 @@ export default function RegisterPage() {
                 type={showPassword ? 'text' : 'password'}
                 placeholder="Confirm your password"
                 value={formData.confirmPassword}
-                onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({ ...formData, confirmPassword: e.target.value })}
                 error={errors.confirmPassword}
                 required
               />
@@ -207,7 +207,7 @@ export default function RegisterPage() {
                 <input
                   type="checkbox"
                   checked={formData.agreeTerms}
-                  onChange={(e) => setFormData({ ...formData, agreeTerms: e.target.checked })}
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({ ...formData, agreeTerms: e.target.checked })}
                   className="w-4 h-4 mt-1 rounded border-gray-300 text-[#1E3A8A] focus:ring-[#1E3A8A]"
                 />
                 <span className="text-sm text-gray-600">

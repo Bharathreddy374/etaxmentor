@@ -60,8 +60,17 @@ export async function GET(request: NextRequest) {
 
     // Add client info to appointments
     const appointmentsWithClients = appointments.map(apt => ({
-      ...apt,
-      client: clientMap.get(apt.clientId) || null,
+      id: apt.id,
+      clientId: apt.clientId,
+      clientName: clientMap.get(apt.clientId)?.name || 'Unknown',
+      clientEmail: clientMap.get(apt.clientId)?.email || '',
+      scheduledAt: apt.scheduledAt,
+      duration: apt.duration,
+      purpose: apt.purpose,
+      meetingType: apt.meetingLink ? 'VIDEO' : 'OFFICE',
+      meetingLink: apt.meetingLink,
+      notes: apt.notes,
+      status: apt.status,
     }))
 
     // Get filing deadlines for calendar

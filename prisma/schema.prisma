@@ -56,6 +56,10 @@ model User {
   tickets           Ticket[]
   notifications     Notification[]
   caProfile         CAProfile?
+  bankDetails       BankDetails?
+  idDocuments       IdDocument[]
+  documentRequests        DocumentRequest[] @relation("UserDocumentRequests")
+  caDocumentRequests      DocumentRequest[] @relation("CADocumentRequests")
   
   createdAt         DateTime    @default(now())
   updatedAt         DateTime    @updatedAt
@@ -63,6 +67,83 @@ model User {
   @@index([email])
   @@index([phone])
   @@index([role])
+}
+
+// ==================== BANK DETAILS ====================
+
+model BankDetails {
+  id              String    @id @default(cuid())
+  userId          String    @unique
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  bankName        String
+  accountNumber   String
+  ifscCode        String
+  accountType     String    @default("SAVINGS") // SAVINGS, CURRENT
+  accountHolder   String
+  branchName      String?
+  upiId           String?
+  
+  // Verification status
+  isVerified      Boolean   @default(false)
+  verifiedAt      DateTime?
+  
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  
+  @@index([userId])
+}
+
+// ==================== ID DOCUMENTS ====================
+
+enum IdDocumentType {
+  PAN_CARD
+  AADHAAR_CARD
+  PASSPORT
+  DRIVING_LICENSE
+  VOTER_ID
+  GST_CERTIFICATE
+  BUSINESS_REGISTRATION
+  FORM_16
+  TAN_CARD
+  EMPLOYEE_ID_CARD
+}
+
+enum IdDocumentStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+model IdDocument {
+  id              String            @id @default(cuid())
+  userId          String
+  user            User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  type            IdDocumentType
+  documentNumber  String?           // PAN number, Aadhaar number, etc.
+  fileName        String
+  originalName    String
+  mimeType        String
+  size            Int
+  path            String
+  
+  // Validity dates
+  issueDate       DateTime?
+  expiryDate      DateTime?
+  
+  // Verification
+  status          IdDocumentStatus  @default(PENDING)
+  verifiedBy      String?
+  verifiedAt      DateTime?
+  rejectionReason String?
+  
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  
+  @@index([userId])
+  @@index([type])
+  @@unique([userId, type])
 }
 
 model Password {
@@ -312,6 +393,7 @@ model ITRFiling {
   
   // Filing details
   itrType           ITRType
+  filingType        String?       @default("ITR")  // For CA display purposes
   financialYear     String
   assessmentYear    String
   status            FilingStatus  @default(DRAFT)
@@ -321,20 +403,28 @@ model ITRFiling {
   aadhaar           String?
   
   // Income details
+  totalIncome       Decimal?      @db.Decimal(15, 2)
   grossIncome       Decimal?      @db.Decimal(15, 2)
   taxableIncome     Decimal?      @db.Decimal(15, 2)
   totalDeductions   Decimal?      @db.Decimal(15, 2)
   taxPayable        Decimal?      @db.Decimal(15, 2)
+  taxPaid           Decimal?      @db.Decimal(15, 2)  // TDS + Advance Tax
   tdsDeducted       Decimal?      @db.Decimal(15, 2)
   refundDue         Decimal?      @db.Decimal(15, 2)
   
   // Filing acknowledgment
   acknowledgmentNo  String?
+  acknowledgementNumber String?   // Alternative field name for CA
+  submittedAt       DateTime?     // When client submitted for review
   filedAt           DateTime?
   
   // CA assignment
   assignedCAId      String?
   assignedAt        DateTime?
+  
+  // CA Notes
+  caNotes           String?       @db.Text  // Notes visible to client
+  internalNotes     String?       @db.Text  // Private CA notes
   
   // Form data (JSON for flexibility)
   formData          Json?
@@ -346,6 +436,7 @@ model ITRFiling {
   @@index([userId])
   @@index([financialYear])
   @@index([status])
+  @@index([assignedCAId])
 }
 
 // ==================== GST FILING ====================
@@ -755,6 +846,43 @@ model CAEarning {
   updatedAt     DateTime      @updatedAt
   
   @@index([caId])
+  @@index([status])
+}
+
+// ==================== DOCUMENT REQUESTS ====================
+
+enum DocumentRequestStatus {
+  PENDING
+  UPLOADED
+  CANCELLED
+}
+
+model DocumentRequest {
+  id            String                @id @default(cuid())
+  
+  // The client who needs to upload the document
+  userId        String
+  user          User                  @relation("UserDocumentRequests", fields: [userId], references: [id], onDelete: Cascade)
+  
+  // The CA who requested the document
+  requestedById String
+  requestedBy   User                  @relation("CADocumentRequests", fields: [requestedById], references: [id], onDelete: Cascade)
+  
+  // Document details
+  documentType  String
+  message       String?               @db.Text
+  
+  status        DocumentRequestStatus @default(PENDING)
+  
+  // When uploaded
+  documentId    String?               // Link to uploaded document
+  uploadedAt    DateTime?
+  
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
+  
+  @@index([userId])
+  @@index([requestedById])
   @@index([status])
 }
 

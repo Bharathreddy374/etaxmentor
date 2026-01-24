@@ -5,6 +5,9 @@ export { Badge } from './Badge'
 export { Label } from './Label'
 export { Progress } from './Progress'
 export { Alert, AlertTitle, AlertDescription } from './Alert'
+export { Textarea } from './Textarea'
+export { Checkbox } from './Checkbox'
+export { Tabs, TabsList, TabsTrigger, TabsContent } from './Tabs'
 export { 
   Select, 
   SelectTrigger, 
