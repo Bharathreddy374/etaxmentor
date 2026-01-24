@@ -221,69 +221,85 @@ export default function CFOServicesPage() {
           </div>
 
           <div style={{ height: '1cm' }}></div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-            {cfoServices.map((service) => {
+          <div className="max-w-7xl mx-auto">
+            <div className="flex flex-wrap justify-center gap-8">
+            {[
+              {
+                ...cfoServices[0],
+                lightBg: 'bg-[#f0f7ff]',
+                iconBox: 'bg-[#1e40af]',
+                btnText: 'Manage AR & AP'
+              },
+              {
+                ...cfoServices[1],
+                lightBg: 'bg-[#f0fdf4]',
+                iconBox: 'bg-[#15803d]',
+                btnText: 'Strategic Budgeting'
+              },
+              {
+                ...cfoServices[2],
+                lightBg: 'bg-[#fffbeb]',
+                iconBox: 'bg-[#b45309]',
+                btnText: 'Optimize Costs'
+              },
+              {
+                ...cfoServices[3],
+                lightBg: 'bg-[#faf5ff]',
+                iconBox: 'bg-[#7e22ce]',
+                btnText: 'Financial Analysis'
+              },
+              {
+                ...cfoServices[4],
+                lightBg: 'bg-[#f5f3ff]',
+                iconBox: 'bg-[#4338ca]',
+                btnText: 'Setup Payroll'
+              }
+            ].map((service) => {
               const Icon = service.icon
-              return service.href ? (
-                <Link key={service.id} href={service.href} className="block h-full">
-                  <Card className="flex flex-col h-full hover:shadow-xl transition-all">
-                    <CardContent className="p-10 flex flex-col h-full">
-                      <div className={`w-14 h-14 ${service.color} rounded-xl flex items-center justify-center mb-4`}>
-                        <Icon className="w-7 h-7 text-white" />
+              return (
+                <Link key={service.id} href={service.href} className="block group w-full sm:w-[280px]">
+                  <div className={`relative ${service.lightBg} p-8 rounded-[2rem] aspect-square flex flex-col items-center justify-between text-center transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 border border-transparent hover:border-blue-100 overflow-hidden`}>
+                    
+                    {/* Top Section: Icon */}
+                    <div className="pt-2">
+                      <div className={`w-16 h-16 ${service.iconBox} rounded-2xl flex items-center justify-center shadow-xl mb-4 transition-all duration-500 group-hover:rotate-6 group-hover:scale-110`}>
+                        <Icon className="w-8 h-8 text-white" />
                       </div>
-                      <h3 className="text-xl font-bold text-gray-900 mb-2">
+                    </div>
+
+                    {/* Middle Section: Text Content */}
+                    <div className="flex-1 flex flex-col items-center justify-center px-2">
+                      <h3 className="text-xl font-extrabold text-gray-900 mb-3 leading-tight tracking-tight">
                         {service.title}
                       </h3>
-                      <p className="text-gray-600 text-sm mb-4">
+                      <p className="text-gray-500 text-sm leading-relaxed line-clamp-3">
                         {service.description}
                       </p>
-                      <ul className="space-y-2 mb-4 flex-1">
-                        {service.features.map((feature, idx) => (
-                          <li key={idx} className="flex items-center gap-2 text-sm text-gray-600">
-                            <CheckCircle className="w-4 h-4 text-[#0D9488] shrink-0" />
-                            {feature}
-                          </li>
-                        ))}
-                      </ul>
-                      <div className="pt-4 border-t border-gray-100 mt-auto">
-                        <p className="text-[#0D9488] font-semibold">{service.price}</p>
-                      </div>
-                    </CardContent>
-                  </Card>
+                    </div>
+
+                    {/* Bottom Section: Action Button */}
+                    <div className="w-full pt-6">
+                      <Button className="w-full bg-[#1e40af] hover:bg-[#1e3a8a] text-white font-bold rounded-full py-6 flex items-center justify-center gap-2 shadow-lg transition-all active:scale-95 text-xs uppercase tracking-widest overflow-hidden relative group/btn">
+                        <span className="relative z-10 flex items-center gap-2">
+                          {service.btnText}
+                          <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
+                        </span>
+                        {/* Subtle gloss effect on the button */}
+                        <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover/btn:translate-x-full transition-transform duration-1000" />
+                      </Button>
+                    </div>
+
+                  </div>
                 </Link>
-              ) : (
-                <Card key={service.id} className="flex flex-col h-full hover:shadow-xl transition-all">
-                  <CardContent className="p-10 flex flex-col h-full">
-                    <div className={`w-14 h-14 ${service.color} rounded-xl flex items-center justify-center mb-4`}>
-                      <Icon className="w-7 h-7 text-white" />
-                    </div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-2">
-                      {service.title}
-                    </h3>
-                    <p className="text-gray-600 text-sm mb-4">
-                      {service.description}
-                    </p>
-                    <ul className="space-y-2 mb-4 flex-1">
-                      {service.features.map((feature, idx) => (
-                        <li key={idx} className="flex items-center gap-2 text-sm text-gray-600">
-                          <CheckCircle className="w-4 h-4 text-[#0D9488] shrink-0" />
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="pt-4 border-t border-gray-100 mt-auto">
-                      <p className="text-[#0D9488] font-semibold">{service.price}</p>
-                    </div>
-                  </CardContent>
-                </Card>
               )
             })}
+            </div>
           </div>
         </div>
       </section>
 
       {/* Pricing Packages */}
-      <div style={{ height: '1.5cm' }}></div>
+      {/* <div style={{ height: '1.5cm' }}></div>
       <section className="py-20 bg-gray-50 my-32">
         <div className="container mx-auto px-4 items-center">
           <div className="flex flex-col items-center justify-center text-center mb-16">
@@ -357,10 +373,10 @@ export default function CFOServicesPage() {
           </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Why Choose Us */}
-      <div  style={{height:'1.5cm'}}></div>
+      {/* <div  style={{height:'1.5cm'}}></div>
       <section className="py-20 bg-[linear-gradient(to_bottom_right,#0D9488/5,#0F766E/5)] my-32">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -424,10 +440,10 @@ export default function CFOServicesPage() {
             </Card>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* CTA */}
-      <div style={{height:'1.5cm'}}></div>
+      {/* <div style={{height:'1.5cm'}}></div>
       <section className="py-20 bg-[linear-gradient(to_right,#1E3A8A,#3B82F6)]">
         <div className="container mx-auto px-4 flex flex-col items-center justify-center text-center">
           <br/>
@@ -453,7 +469,7 @@ export default function CFOServicesPage() {
           </div>
           <br/>
         </div>
-      </section>
+      </section> */}
     </div>
   )
 }

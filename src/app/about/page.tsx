@@ -85,7 +85,7 @@ const milestones = [
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-white">
       {/* Hero Section */}
       <section className="relative bg-linear-to-br from-[#1E3A8A] via-[#1E40AF] to-[#3B82F6] py-20 md:py-32 min-h-[450px] flex flex-col items-center justify-center text-center">
         <div className="container mx-auto px-4 flex flex-col items-center justify-center text-white relative z-10">
@@ -219,7 +219,7 @@ export default function AboutPage() {
             {team.map((member, idx) => (
               <div 
                 key={idx} 
-                className="relative bg-[#effcf6] p-8 min-h-[350px] flex flex-col items-center justify-center text-center rounded-2xl transition-all duration-300 hover:shadow-md group"
+                className="relative bg-[] p-8 min-h-[350px] flex flex-col items-center justify-center text-center rounded-2xl transition-all duration-300 hover:shadow-lg group"
               >
                 {member.linkedin && (
                   <a 

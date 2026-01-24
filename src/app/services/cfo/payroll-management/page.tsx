@@ -12,7 +12,7 @@ import { Button } from '@/components/ui'
 
 export default function PayrollManagementPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-gray-100">
       {/* Breadcrumb */}
       {/* <div className="container mx-auto px-4 pt-8">
         <nav className="flex items-center gap-2 text-sm text-gray-500">
@@ -49,7 +49,7 @@ export default function PayrollManagementPage() {
               <br></br>
               <div className="pt-4">
                 <Link href="/contact">
-                  <Button className="bg-[] hover:bg-[#002d5a] text-white font-bold rounded-full px-8 py-6 text-base shadow-lg transition-transform hover:scale-105">
+                  <Button className="bg-[#003973] hover:bg-[#002d5a] text-white font-bold rounded-full px-8 py-6 text-base shadow-lg transition-transform hover:scale-105">
                     Book a Free Payroll Consultation Today
                   </Button>
                 </Link>
@@ -75,13 +75,14 @@ export default function PayrollManagementPage() {
       <div style={{'height': '80px'}}></div>
 
       {/* Services Section */}
-      <section className="py-20 bg-white">
+      <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
             <div className="space-y-4">
-              <span className="bg-[] text-black px-4 py-2 rounded-full text-sm  font-semibold">
+              <span className="bg-[] text-black px-4 py-2 rounded-full text-lg font-semibold">
                 Services We Offer
               </span>
+              <br />
               <br />
               <h2 className="text-4xl font-bold text-[#374151]">
                 Payroll Management
@@ -119,14 +120,14 @@ export default function PayrollManagementPage() {
             ].map((item, idx) => {
               const Icon = item.icon
               return (
-                <div key={idx} className="bg-[#effcf6] p-8 min-h-[300px] flex flex-col justify-center items-center text-center rounded-2xl hover:shadow-md transition-all">
+                <div key={idx} className="bg-linear-65 from-[#E5E5BE] to-[#003973] p-8 min-h-[300px] flex flex-col justify-center items-center text-center rounded-2xl hover:shadow-md transition-all">
                   <div className="mb-6">
-                    <Icon className="w-10 h-10 text-[#0f766e] stroke-[1.5]" />
+                    <Icon className="w-10 h-10 text-[#003973] stroke-[1.5]" />
                   </div>
-                  <h3 className="text-xl font-bold text-[#111827] mb-4 leading-snug">
+                  <h3 className="text-xl font-bold text-gray-900 mb-4 leading-snug">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">
+                  <p className="text-sm text-gray-700 leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
@@ -137,7 +138,7 @@ export default function PayrollManagementPage() {
 <div style={{'height': '20px'}}></div>
           <div className="flex justify-center mt-12">
             <Link href="/contact">
-              <Button className="bg-[] hover:bg-[#f59e0b] text-gray-900 font-bold rounded-full px-8 py-3 text-lg shadow-none">
+              <Button className="bg-[#fbbf24] hover:bg-[#f59e0b] text-gray-900 font-bold rounded-full px-8 py-3 text-lg shadow-none">
                 Ensure 100% Payroll Compliance – Speak to an Expert!
               </Button>
             </Link>
@@ -148,9 +149,9 @@ export default function PayrollManagementPage() {
       <div style={{'height': '80px'}}></div>
 
       {/* Why Choose Section */}
-      <section className="py-20 bg-[#f0fdfa]">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col lg:flex-row items-center gap-16">
+      <section className="container mx-auto px-4">
+        <div className="bg-linear-65 from-blue-100 to-indigo-100 rounded-3xl py-12 px-8 shadow-xl relative overflow-hidden">
+          <div className="flex flex-col lg:flex-row items-center gap-16 relative z-10">
             <div className="lg:w-1/2 space-y-8">
               <h2 className="text-4xl font-bold text-[#374151]">
                 Why Choose eTaxMentor?
@@ -178,7 +179,7 @@ export default function PayrollManagementPage() {
 <br></br>
               <div className="pt-6">
                 <Link href="/contact">
-                  <Button className="bg-[] hover:bg-[#f59e0b] text-gray-900 font-bold rounded-full px-8 py-6 text-base shadow-lg transition-transform hover:scale-105">
+                  <Button className="bg-[#fbbf24] hover:bg-[#f59e0b] text-gray-900 font-bold rounded-full px-8 py-6 text-base shadow-lg transition-transform hover:scale-105">
                     Streamline Your Payroll — Talk to Our Team Now!
                   </Button>
                 </Link>

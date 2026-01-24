@@ -12,7 +12,7 @@ import { Button } from '@/components/ui'
 
 export default function CostControlOptimizationPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-gray-100">
       {/* Breadcrumb */}
       {/* <div className="container mx-auto px-4 pt-8">
         <nav className="flex items-center gap-2 text-sm text-gray-500">
@@ -42,9 +42,11 @@ export default function CostControlOptimizationPage() {
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
                 Reduce Business Costs Without Compromising Growth
               </h1>
+              <br></br>
               <p className="text-lg text-blue-50 leading-relaxed">
                 Want to maximize profits and control expenses? eTaxMentor offers Cost Control & Expense Optimization services to help businesses identify waste, streamline spending, and boost profitability.
               </p>
+              <br></br>
               <div className="pt-4">
                 <Link href="/contact">
                   <Button className="bg-white text-[#1E3A8A] hover:bg-gray-100 font-bold rounded-full px-8 py-6 text-base shadow-lg transition-transform hover:scale-105">
@@ -73,23 +75,26 @@ export default function CostControlOptimizationPage() {
       <div style={{'height': '80px'}}></div>
 
       {/* Services Section */}
-      <section className="py-20 bg-white">
+      <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
             <div className="space-y-4">
-              <span className="bg-[#0f766e] text-white px-4 py-2 rounded-full text-sm font-semibold">
+              <span className="bg-[] text-black px-4 py-2 rounded-full text-lg font-semibold">
                 Services We Offer
               </span>
+              <br />
               <br />
               <h2 className="text-4xl font-bold text-[#374151]">
                 Cost Control & Expense Optimization
               </h2>
+              <br></br>
             </div>
             
             <p className="max-w-md text-gray-600 text-left text-sm leading-relaxed">
               Comprehensive and customized solutions to manage your business finances, compliance, taxation, and growth strategies — all under one expert roof.
             </p>
           </div>
+          <br></br>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
@@ -116,24 +121,27 @@ export default function CostControlOptimizationPage() {
             ].map((item, idx) => {
               const Icon = item.icon
               return (
-                <div key={idx} className="bg-[#effcf6] p-8 min-h-[300px] flex flex-col justify-center items-center text-center rounded-2xl hover:shadow-md transition-all">
+                <div key={idx} className="bg-linear-65 from-green-500 to-blue-400 p-8 min-h-[300px] flex flex-col justify-center items-center text-center rounded-2xl hover:shadow-md transition-all">
                   <div className="mb-6">
-                    <Icon className="w-10 h-10 text-[#0f766e] stroke-[1.5]" />
+                    <Icon className="w-10 h-10 text-white stroke-[1.5]" />
                   </div>
-                  <h3 className="text-xl font-bold text-[#111827] mb-4 leading-snug">
+                  <br></br>
+                  <h3 className="text-xl font-bold text-white mb-4 leading-snug">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">
+                  <br></br>
+                  <p className="text-sm text-white leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
               )
             })}
           </div>
-
+          <br></br>
           <div className="flex justify-center mt-12">
+            <br></br>
             <Link href="/contact">
-              <Button className="bg-[#fbbf24] hover:bg-[#f59e0b] text-gray-900 font-bold rounded-full px-8 py-3 text-sm shadow-none">
+              <Button className="bg-[] hover:bg-[#f59e0b] text-gray-900 font-bold rounded-full px-8 py-3 text-lg shadow-none">
                 Cut Costs & Increase Profits - Talk to an Expert!
               </Button>
             </Link>
@@ -144,16 +152,18 @@ export default function CostControlOptimizationPage() {
       <div style={{'height': '80px'}}></div>
 
       {/* Why Choose Section */}
-      <section className="py-20 bg-[#f0fdfa]">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col lg:flex-row items-center gap-16">
+      <section className="container mx-auto px-4">
+        <div className="bg-linear-65 from-green-100 to-blue-100 rounded-3xl py-12 px-8 shadow-xl relative overflow-hidden">
+          <div className="flex flex-col lg:flex-row items-center gap-16 relative z-10">
             <div className="lg:w-1/2 space-y-8">
               <h2 className="text-4xl font-bold text-[#374151]">
                 Why Choose eTaxMentor?
               </h2>
+              <br></br>
               <p className="text-gray-600 text-lg">
                 Trusted experts delivering AI-powered, tailored, and end-to-end financial, tax, and compliance solutions for startups, SMEs, NRIs, and large enterprises.
               </p>
+              <br></br>
               
               <div className="space-y-4">
                 {[
@@ -173,7 +183,7 @@ export default function CostControlOptimizationPage() {
 
               <div className="pt-6">
                 <Link href="/contact">
-                  <Button className="bg-[#fbbf24] hover:bg-[#f59e0b] text-gray-900 font-bold rounded-full px-8 py-6 text-base shadow-lg transition-transform hover:scale-105">
+                  <Button className="bg-[#] hover:bg-[#f59e0b] text-gray-900 font-bold rounded-full px-8 py-6 text-base shadow-lg transition-transform hover:scale-105">
                     Start Saving — Connect with Cost Control Experts Now!
                   </Button>
                 </Link>
@@ -198,7 +208,7 @@ export default function CostControlOptimizationPage() {
       <div style={{'height': '80px'}}></div>
 
       {/* CTA Section */}
-      <section className="bg-[#115e59] py-16 md:py-24 overflow-hidden relative text-white">
+      {/* <section className="bg-[#115e59] py-16 md:py-24 overflow-hidden relative text-white">
         <div className="container mx-auto px-4 relative z-10">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
             <div className="lg:w-1/2 space-y-6">
@@ -216,7 +226,7 @@ export default function CostControlOptimizationPage() {
               
               <div className="pt-4">
                 <Link href="/contact">
-                  <Button className="bg-[#fbbf24] hover:bg-[#f59e0b] text-gray-900 font-bold rounded-full px-8 py-6 text-base shadow-lg transition-transform hover:scale-105 flex items-center gap-2">
+                  <Button className="bg-[#] hover:bg-[#f59e0b] text-gray-900 font-bold rounded-full px-8 py-6 text-base shadow-lg transition-transform hover:scale-105 flex items-center gap-2">
                     Contact Us for a Free Cost Audit Today!
                     <ArrowRight className="w-5 h-5" />
                   </Button>
@@ -237,7 +247,7 @@ export default function CostControlOptimizationPage() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
     </div>
   )
 }

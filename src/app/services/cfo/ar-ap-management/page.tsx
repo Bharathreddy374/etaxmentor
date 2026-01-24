@@ -122,11 +122,9 @@ export default function ArApManagementPage() {
                   <div className="mb-6">
                     <Icon className="w-10 h-10 text-white stroke-[1.5]" />
                   </div>
-                  <br></br>
                   <h3 className="text-xl font-bold text-white mb-4 leading-snug">
                     {item.title}
                   </h3>
-                  <br></br>
                   <p className="text-sm text-white leading-relaxed">
                     {item.desc}
                   </p>
@@ -137,7 +135,7 @@ export default function ArApManagementPage() {
 <div style={{'height': '40px'}}></div>
           <div className="flex justify-center mt-12">
             <Link href="/contact">
-              <Button className="bg-[] hover:bg-[#f59e0b] text-gray-900 font-bold rounded-full px-8 py-3 text-lg shadow-none">
+              <Button className="bg-[] hover:bg-[#f59e0b] text-gray-900 font-bold rounded-full px-8 py-3 text-sm shadow-none">
                 Reduce Payment Delays – Talk to an AR & AP Specialist!
               </Button>
             </Link>
@@ -146,15 +144,15 @@ export default function ArApManagementPage() {
       </section>
 <div style={{'height': '80px'}}></div>
       {/* Why Choose Section */}
-      <section className="py-16 flex justify-center">
-        <div className=" max-w-6xl w-full  ">
-          <div className="flex flex-col lg:flex-row items-center gap-16">
+      <section className="container mx-auto px-4">
+        <div className="bg-linear-65 from-purple-100 to-pink-100 rounded-3xl  border-[#1E3A8A] py-12 px-8 shadow-xl relative overflow-hidden">
+          <div className="flex flex-col lg:flex-row items-center gap-16 relative z-10">
             <div className="lg:w-1/2 space-y-8">
-              <h2 className="text-4xl font-bold text-[#1E3A8A]">
+              <h2 className="text-4xl font-bold text-white">
                 Why Choose eTaxMentor?
               </h2>
               <br></br>
-              <p className="text-gray-700 text-lg">
+              <p className="text-gray-600 text-lg">
                 Need expert business feasibility studies & financial forecasting? eTaxMentor provides AI-driven insights to ensure your business is set up for long-term success.
               </p>
               <br></br>
@@ -177,7 +175,7 @@ export default function ArApManagementPage() {
               <div className="pt-6">
                 <br></br>
                 <Link href="/contact">
-                  <Button className="bg-[#1E3A8A] hover:bg-[#1e40af] text-white font-bold rounded-full px-8 py-6 text-base shadow-lg transition-transform hover:scale-105">
+                  <Button className="bg-[] hover:bg-[#f59e0b] text-gray-900 font-bold rounded-full px-8 py-6 text-base shadow-lg transition-transform hover:scale-105">
                     Connect with Our AR & AP Experts Now!
                   </Button>
                 </Link>

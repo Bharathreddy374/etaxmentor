@@ -148,9 +148,9 @@ export default function BudgetingForecastingPage() {
       <div style={{'height': '80px'}}></div>
 
       {/* Why Choose Section */}
-      <section className=" mr-50 py-50 bg-gray-100 h-100 ">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col lg:flex-row items-center ">
+      <section className="container mx-auto px-4">
+        <div className="bg-white rounded-3xl py-12 px-8 shadow-xl relative overflow-hidden">
+          <div className="flex flex-col lg:flex-row items-center gap-16 relative z-10">
             <div className="lg:w-1/2 space-y-8">
               <h2 className="text-4xl font-bold text-[#374151]">
                 Why Choose eTaxMentor?

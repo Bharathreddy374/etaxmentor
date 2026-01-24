@@ -12,7 +12,7 @@ import { Button } from '@/components/ui'
 
 export default function FinancialReportingPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-gray-100">
       {/* Breadcrumb */}
       {/* <div className="container mx-auto px-4 pt-8">
         <nav className="flex items-center gap-2 text-sm text-gray-500">
@@ -42,9 +42,11 @@ export default function FinancialReportingPage() {
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
                 Gain Clarity on Business Finances with Expert Reporting
               </h1>
+              <br></br>
               <p className="text-lg text-gray-700 leading-relaxed">
                 Confused by financial numbers? eTaxMentor provides accurate, insightful Financial Reporting & Analysis Services that drive better business decisions and transparency.
               </p>
+              <br></br>
               <div className="pt-4">
                 <Link href="/contact">
                   <Button className="bg-[#EF3B36] hover:bg-[#d6342f] text-white font-bold rounded-full px-8 py-6 text-base shadow-lg transition-transform hover:scale-105">
@@ -73,13 +75,14 @@ export default function FinancialReportingPage() {
       <div style={{'height': '80px'}}></div>
 
       {/* Services Section */}
-      <section className="py-20 bg-white">
+      <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
             <div className="space-y-4">
-              <span className="bg-[#0f766e] text-white px-4 py-2 rounded-full text-sm font-semibold">
+              <span className="bg-[] text-black px-4 py-2 rounded-full text-lg font-semibold">
                 Services We Offer
               </span>
+              <br />
               <br />
               <h2 className="text-4xl font-bold text-[#374151]">
                 Financial Reporting & Analysis
@@ -116,24 +119,24 @@ export default function FinancialReportingPage() {
             ].map((item, idx) => {
               const Icon = item.icon
               return (
-                <div key={idx} className="bg-[#effcf6] p-8 min-h-[300px] flex flex-col justify-center items-center text-center rounded-2xl hover:shadow-md transition-all">
+                <div key={idx} className="bg-linear-65 from-red-500 to-orange-300 p-8 min-h-[300px] flex flex-col justify-center items-center text-center rounded-2xl hover:shadow-md transition-all">
                   <div className="mb-6">
-                    <Icon className="w-10 h-10 text-[#0f766e] stroke-[1.5]" />
+                    <Icon className="w-10 h-10 text-white stroke-[1.5]" />
                   </div>
-                  <h3 className="text-xl font-bold text-[#111827] mb-4 leading-snug">
+                  <h3 className="text-xl font-bold text-white mb-4 leading-snug">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">
+                  <p className="text-sm text-white leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
               )
             })}
           </div>
-
+          <br></br>
           <div className="flex justify-center mt-12">
             <Link href="/contact">
-              <Button className="bg-[#fbbf24] hover:bg-[#f59e0b] text-gray-900 font-bold rounded-full px-8 py-3 text-sm shadow-none">
+              <Button className="bg-[#fbbf24] hover:bg-[#f59e0b] text-gray-900 font-bold rounded-full px-8 py-3 text-lg shadow-none">
                 Unlock Accurate Financial Insights – Speak to Our Experts!
               </Button>
             </Link>
@@ -144,16 +147,18 @@ export default function FinancialReportingPage() {
       <div style={{'height': '80px'}}></div>
 
       {/* Why Choose Section */}
-      <section className="py-20 bg-[#f0fdfa]">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col lg:flex-row items-center gap-16">
+      <section className="container mx-auto px-4">
+        <div className="bg-linear-65 from-red-100 to-orange-100 rounded-3xl py-12 px-8 shadow-xl relative overflow-hidden">
+          <div className="flex flex-col lg:flex-row items-center gap-16 relative z-10">
             <div className="lg:w-1/2 space-y-8">
               <h2 className="text-4xl font-bold text-[#374151]">
                 Why Choose eTaxMentor?
               </h2>
+              <br></br>
               <p className="text-gray-600 text-lg">
                 Trusted experts delivering AI-powered, tailored, and end-to-end financial, tax, and compliance solutions for startups, SMEs, NRIs, and large enterprises.
               </p>
+              <br></br>
               
               <div className="space-y-4">
                 {[
