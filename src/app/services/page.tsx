@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { 
   FileText, Calculator, Building2, Shield, Clock, Users, 
   ArrowRight, CheckCircle, FileSearch, Receipt, BadgeCheck,
-  TrendingUp, Briefcase, Scale
+  TrendingUp, Briefcase, Scale, Lightbulb
 } from 'lucide-react'
 import { Button, Card, CardContent } from '@/components/ui'
 
@@ -152,6 +152,24 @@ const services = [
     pricing: 'Custom Quote',
     color: 'bg-pink-500',
     href: '/services',
+  },
+  {
+    id: 'tax-advisory',
+    icon: Lightbulb,
+    title: 'Business Advisory',
+    shortDesc: 'Strategic business & tax advisory',
+    description: 'Comprehensive business advisory services including feasibility analysis, compliance guidance, exit strategy, and investment advisory.',
+    features: [
+      'Business Feasibility Analysis',
+      'Compliance & Due Diligence',
+      'Exit & Business Strategy',
+      'FEMA & International Business',
+      'Fundraising Strategies',
+      'Investment Advisory',
+    ],
+    pricing: 'Starting at ₹2,999',
+    color: 'bg-yellow-500',
+    href: '/services/advisory',
   },
 ]
 

@@ -85,7 +85,7 @@ export default function UanEpfoPage() {
                     <div className="h-4"></div> {/* Added space */}
                     <div className="w-16 h-16 flex items-center justify-center">
   <img
-  src="/images/epfologo.png"
+  src="https://cdn.brandfetch.io/idPHdHXT4Y/w/751/h/751/theme/dark/logo.png?c=1bxid64Mup7aczewSAYMX&t=1740641531793"
   alt="EPFO Logo"
   className="w-full h-full rounded-full object-cover border-2"
  />
@@ -674,11 +674,14 @@ style={{ padding: "10px 10px" }}
     </div>
 
     {/* RIGHT CONTENT */}
-    <div>
-      <h2 className="text-5xl text-white">
-        Step 6:<br /><br /><br />
-        UAN Generation & PF Card
-      </h2>
+   <div>
+  
+   <h2 className="text-5xl font-extrabold !text-white mb-4">
+      Step 6:<br /><br />
+    UAN Generation & PF Card
+    </h2>
+
+
 <div className="h-4"></div> {/* Added space */}
       
         <p className="text-xl text-white">
