@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { 
   Target, Eye, Award, Users, CheckCircle, ArrowRight,
-  Shield, Clock, ThumbsUp, Headphones, TrendingUp, Heart
+  Shield, Clock, ThumbsUp, Headphones, TrendingUp, Heart, Linkedin
 } from 'lucide-react'
 import { Button, Card, CardContent } from '@/components/ui'
 import { AboutTimeline } from '@/components/AboutTimeline'
@@ -46,13 +46,15 @@ const team = [
     experience: '20+ years',
     expertise: 'Direct Taxation, Corporate Law',
     image: '/Leadership/nagarajusir.jpeg',
+    linkedin: 'https://www.linkedin.com/in/psnagaraju/',
   },
   {
     name: 'CA Siva Pavan Kumar Ambati',
-    role: 'Founder & Practicing Chartered Accountant',
+    role: 'Chartered Accountant',
     experience: '9+ years',
-    expertise: 'Taxation, Financial Advisory, FP&A, Business Consulting, Budgeting & Forecasting, Financial Controllership',
+    expertise: 'Financial Advisory, Business Consulting',
     image: '/Leadership/siva pavan kumar.png',
+    linkedin: 'https://www.linkedin.com/in/ca-siva-pavan-kumar-ambati-16226a18/',
   },
   {
     name: 'Pasupula Subramanyam',
@@ -60,13 +62,15 @@ const team = [
     experience: '15+ years',
     expertise: 'Operations Management, Strategic Execution',
     image: '/Leadership/subramanyamsir.jpg.jpeg',
+    linkedin: 'https://www.linkedin.com/in/pasupula-subramanyam-9016384a/',
   },
   {
     name: 'Jaya Sree Gutti',
     role: 'Manager – Accounts',
     experience: '18+ years',
-    expertise: 'Accounting Operations, Financial Records Management, Compliance Support, Internal Coordination',
+    expertise: 'Accounting Operations',
     image: '/Leadership/jayasrimam.png',
+    linkedin: 'https://www.linkedin.com/in/jayasree-gutti-61aa1590/',
   },
 ]
 
@@ -213,33 +217,55 @@ export default function AboutPage() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {team.map((member, idx) => (
-              <Card key={idx} className="text-center overflow-hidden group hover:shadow-xl transition-all duration-300">
-                <CardContent className="p-6 flex flex-col items-center">
-                  {/* Member Image */}
-                  <div className="w-32 h-32 rounded-full overflow-hidden mb-4 border-4 border-blue-50 shadow-md group-hover:border-blue-100 transition-colors">
-                    {member.image ? (
-                      <div className="relative w-full h-full">
-                        <Image
-                          src={member.image}
-                          alt={member.name}
-                          fill
-                          className="object-cover group-hover:scale-110 transition-transform duration-500"
-                        />
-                      </div>
-                    ) : (
-                      <div className="w-full h-full bg-linear-to-br from-[#1E3A8A] to-[#3B82F6] flex items-center justify-center">
-                        <span className="text-3xl font-bold text-white">
-                          {member.name.split(' ').map(n => n[0]).join('')}
-                        </span>
-                      </div>
-                    )}
-                  </div>
-                  <h3 className="text-lg font-bold text-gray-900 group-hover:text-[#1E3A8A] transition-colors">{member.name}</h3>
-                  <p className="text-[#1E3A8A] text-sm font-semibold mb-2">{member.role}</p>
-                  <p className="text-gray-500 text-sm mb-1">{member.experience} experience</p>
-                  <p className="text-gray-500 text-xs leading-tight">{member.expertise}</p>
-                </CardContent>
-              </Card>
+              <div 
+                key={idx} 
+                className="relative bg-[#effcf6] p-8 min-h-[350px] flex flex-col items-center justify-center text-center rounded-2xl transition-all duration-300 hover:shadow-md group"
+              >
+                {member.linkedin && (
+                  <a 
+                    href={member.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="absolute top-4 right-4 z-20 p-2 bg-white/80 backdrop-blur-sm border border-[#0077b5]/20 text-[#0077b5] rounded-full hover:bg-[#0077b5] hover:text-white transition-all duration-300 shadow-sm"
+                    title="LinkedIn Profile"
+                  >
+                    <svg 
+                      className="w-4 h-4 fill-current" 
+                      viewBox="0 0 24 24" 
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451c.981 0 1.778-.775 1.778-1.729V1.73C24 .774 23.206 0 22.225 0z" />
+                    </svg>
+                  </a>
+                )}
+                
+                {/* Member Image */}
+                <div className="w-28 h-28 rounded-full overflow-hidden mb-6 border-4 border-white shadow-sm transition-transform duration-300 group-hover:scale-105">
+                  {member.image ? (
+                    <div className="relative w-full h-full">
+                      <Image
+                        src={member.image}
+                        alt={member.name}
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                  ) : (
+                    <div className="w-full h-full bg-[#1E3A8A] flex items-center justify-center">
+                      <span className="text-2xl font-bold text-white">
+                        {member.name.split(' ').map(n => n[0]).join('')}
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                <h3 className="text-xl font-bold text-gray-900 mb-2">{member.name}</h3>
+                <p className="text-[#0f766e] text-sm font-bold mb-3">{member.role}</p>
+                <p className="text-gray-500 text-sm mb-1">{member.experience} Experience</p>
+                <p className="text-gray-600 text-xs leading-relaxed max-w-[200px]">
+                  {member.expertise}
+                </p>
+              </div>
             ))}
           </div>
         </div>

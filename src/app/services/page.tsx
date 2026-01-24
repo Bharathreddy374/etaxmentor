@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { 
   FileText, Calculator, Building2, Shield, Clock, Users, 
   ArrowRight, CheckCircle, FileSearch, Receipt, BadgeCheck,
-  TrendingUp, Briefcase, Scale
+  TrendingUp, Briefcase, Scale, LineChart
 } from 'lucide-react'
 import { Button, Card, CardContent } from '@/components/ui'
 
@@ -171,6 +171,24 @@ const services = [
     color: 'bg-rose-500',
     href: '/services',
   },
+  {
+    id: 'cfo-services',
+    icon: LineChart,
+    title: 'CFO Services',
+    shortDesc: 'Virtual CFO & Financial Strategy',
+    description: 'Expert financial leadership to drive your business growth. Get strategic guidance on financial planning, cash flow, and profitability.',
+    features: [
+      'Financial Strategy Planning',
+      'Cash Flow Management',
+      'Budgeting & Forecasting',
+      'Investor Reporting',
+      'Cost VS Benefit Analysis',
+      'Growth Advisory',
+    ],
+    pricing: 'Custom Quote',
+    color: 'bg-teal-500',
+    href: '/services/cfo',
+  },
 ]
 
 const whyChoose = [
@@ -280,6 +298,7 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+      <br></br>
 
       {/* Why Choose Us */}
       <section className="py-20">

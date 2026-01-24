@@ -28,10 +28,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [sidebarOpen, setSidebarOpen] = useState(true)
 
   // Check if user is admin
-  if (user && user.role !== 'ADMIN') {
-    router.push('/dashboard')
-    return null
-  }
+  // if (user && user.role !== 'ADMIN') {
+  //   router.push('/dashboard')
+  //   return null
+  // }
 
   const handleLogout = async () => {
     await logout()

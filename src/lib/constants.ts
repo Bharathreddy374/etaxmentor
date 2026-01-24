@@ -36,6 +36,7 @@ export const NAV_LINKS = {
     { name: 'Form 16 Services', href: '/services' },
     { name: 'Tax Services', href: '/services/tax' },
     { name: 'Structuring services', href: '/services/structuring' },
+    { name: 'CFO Services', href: '/services/cfo' },
   ],
   footer: {
     information: [
