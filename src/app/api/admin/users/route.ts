@@ -72,6 +72,7 @@ export async function GET(request: Request) {
     })
 
     return NextResponse.json({
+      success: true,
       users,
       stats: {
         total: totalUsers,

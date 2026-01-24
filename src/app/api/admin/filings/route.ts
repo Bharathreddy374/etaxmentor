@@ -107,6 +107,7 @@ export async function GET(request: Request) {
     })
 
     return NextResponse.json({
+      success: true,
       filings: allFilings,
       stats: {
         total: totalITR + totalGST,

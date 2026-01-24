@@ -35,6 +35,20 @@ interface DashboardStats {
   }
 }
 
+interface RecentUser {
+  id: string
+  name: string
+  email: string
+  createdAt: string
+}
+
+interface PendingCA {
+  id: string
+  name: string
+  email: string
+  createdAt: string
+}
+
 export default function AdminDashboard() {
   const [loading, setLoading] = useState(true)
   const [stats, setStats] = useState<DashboardStats>({
@@ -43,11 +57,15 @@ export default function AdminDashboard() {
     filings: { total: 0, pending: 0, completed: 0, today: 0 },
     revenue: { total: 0, thisMonth: 0, growth: 0, pending: 0 },
   })
+  const [recentUsers, setRecentUsers] = useState<RecentUser[]>([])
+  const [pendingCAs, setPendingCAs] = useState<PendingCA[]>([])
 
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const response = await fetch('/api/admin/stats')
+        const response = await fetch('/api/admin/stats', {
+          credentials: 'include',
+        })
         if (response.ok) {
           const data = await response.json()
           setStats({
@@ -82,8 +100,42 @@ export default function AdminDashboard() {
         setLoading(false)
       }
     }
+
+    const fetchRecentUsers = async () => {
+      try {
+        const response = await fetch('/api/admin/users?limit=5', {
+          credentials: 'include',
+        })
+        if (response.ok) {
+          const data = await response.json()
+          if (data.success && data.users) {
+            setRecentUsers(data.users.slice(0, 5))
+          }
+        }
+      } catch (error) {
+        console.error('Error fetching recent users:', error)
+      }
+    }
+
+    const fetchPendingCAs = async () => {
+      try {
+        const response = await fetch('/api/admin/ca-experts?status=PENDING_VERIFICATION', {
+          credentials: 'include',
+        })
+        if (response.ok) {
+          const data = await response.json()
+          if (data.success && data.caExperts) {
+            setPendingCAs(data.caExperts.slice(0, 5))
+          }
+        }
+      } catch (error) {
+        console.error('Error fetching pending CAs:', error)
+      }
+    }
     
     fetchStats()
+    fetchRecentUsers()
+    fetchPendingCAs()
   }, [])
 
   const formatCurrency = (amount: number) => {
@@ -244,20 +296,26 @@ export default function AdminDashboard() {
           <CardContent className="p-6">
             <h3 className="text-lg font-semibold text-gray-900 mb-4">Recent Users</h3>
             <div className="space-y-3">
-              {[1, 2, 3, 4, 5].map((i) => (
-                <div key={i} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-semibold">
-                      U{i}
+              {recentUsers.length > 0 ? (
+                recentUsers.map((user) => (
+                  <div key={user.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-semibold">
+                        {user.name?.charAt(0).toUpperCase() || 'U'}
+                      </div>
+                      <div>
+                        <p className="font-medium text-gray-900">{user.name || 'Unknown'}</p>
+                        <p className="text-xs text-gray-500">{user.email}</p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="font-medium text-gray-900">User Name {i}</p>
-                      <p className="text-xs text-gray-500">user{i}@example.com</p>
-                    </div>
+                    <span className="text-xs text-gray-500">
+                      {new Date(user.createdAt).toLocaleDateString()}
+                    </span>
                   </div>
-                  <span className="text-xs text-gray-500">2h ago</span>
-                </div>
-              ))}
+                ))
+              ) : (
+                <p className="text-gray-500 text-center py-4">No recent users</p>
+              )}
             </div>
             <Link href="/admin/users" className="block mt-4 text-center text-sm text-red-600 hover:underline">
               View All Users →
@@ -267,24 +325,28 @@ export default function AdminDashboard() {
 
         <Card>
           <CardContent className="p-6">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">Pending Approvals</h3>
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">Pending CA Approvals</h3>
             <div className="space-y-3">
-              {[1, 2, 3].map((i) => (
-                <div key={i} className="flex items-center justify-between p-3 bg-yellow-50 rounded-lg border border-yellow-200">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center text-white font-semibold">
-                      CA
+              {pendingCAs.length > 0 ? (
+                pendingCAs.map((ca) => (
+                  <div key={ca.id} className="flex items-center justify-between p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center text-white font-semibold">
+                        {ca.name?.charAt(0).toUpperCase() || 'CA'}
+                      </div>
+                      <div>
+                        <p className="font-medium text-gray-900">{ca.name || 'CA Application'}</p>
+                        <p className="text-xs text-gray-500">{ca.email}</p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="font-medium text-gray-900">CA Application #{i}</p>
-                      <p className="text-xs text-gray-500">Waiting for review</p>
-                    </div>
+                    <span className="px-2 py-1 bg-yellow-100 text-yellow-700 text-xs rounded-full">
+                      Pending
+                    </span>
                   </div>
-                  <span className="px-2 py-1 bg-yellow-100 text-yellow-700 text-xs rounded-full">
-                    Pending
-                  </span>
-                </div>
-              ))}
+                ))
+              ) : (
+                <p className="text-gray-500 text-center py-4">No pending approvals</p>
+              )}
             </div>
             <Link href="/admin/ca-experts" className="block mt-4 text-center text-sm text-red-600 hover:underline">
               Review Applications →

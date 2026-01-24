@@ -19,10 +19,19 @@ interface AuthContextType {
   user: User | null
   isLoading: boolean
   isAuthenticated: boolean
-  login: (email: string, password: string) => Promise<{ success: boolean; error?: string }>
+  login: (email: string, password: string, captchaToken?: string) => Promise<{ 
+    success: boolean
+    error?: string
+    user?: User
+    requires2FA?: boolean
+    userId?: string
+    sessionId?: string
+    phoneHint?: string
+  }>
   register: (data: RegisterData) => Promise<{ success: boolean; error?: string }>
   logout: () => Promise<void>
   refreshUser: () => Promise<void>
+  setUser: (user: User | null) => void
 }
 
 interface RegisterData {
@@ -31,6 +40,7 @@ interface RegisterData {
   password: string
   confirmPassword: string
   phone?: string
+  captchaToken?: string
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
@@ -61,12 +71,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  const login = async (email: string, password: string) => {
+  const login = async (email: string, password: string, captchaToken?: string) => {
     try {
       const res = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email, password, captchaToken }),
       })
 
       const data = await res.json()
@@ -75,8 +85,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return { success: false, error: data.error || 'Login failed' }
       }
 
+      // Check if 2FA is required
+      if (data.requires2FA) {
+        return {
+          success: false,
+          requires2FA: true,
+          userId: data.userId,
+          sessionId: data.sessionId,
+          phoneHint: data.phoneHint
+        }
+      }
+
       setUser(data.user)
-      return { success: true }
+      return { success: true, user: data.user }
     } catch {
       return { success: false, error: 'Network error. Please try again.' }
     }
@@ -132,6 +153,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         register,
         logout,
         refreshUser,
+        setUser,
       }}
     >
       {children}

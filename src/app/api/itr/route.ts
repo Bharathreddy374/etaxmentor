@@ -65,20 +65,31 @@ export async function POST(request: NextRequest) {
     }
     
     const data = validatedData.data
+    const formDataFields = data.formData as {
+      salaryIncome?: number
+      housePropertyIncome?: number
+      capitalGains?: number
+      businessIncome?: number
+      otherIncome?: number
+      section80C?: number
+      section80D?: number
+      section80G?: number
+      homeLoanInterest?: number
+    } | undefined
     
     // Calculate total income and tax (simplified)
     const totalIncome = 
-      (data.salaryIncome || 0) +
-      (data.housePropertyIncome || 0) +
-      (data.capitalGains || 0) +
-      (data.businessIncome || 0) +
-      (data.otherIncome || 0)
+      (formDataFields?.salaryIncome || 0) +
+      (formDataFields?.housePropertyIncome || 0) +
+      (formDataFields?.capitalGains || 0) +
+      (formDataFields?.businessIncome || 0) +
+      (formDataFields?.otherIncome || 0)
     
     const totalDeductions = 
-      (data.section80C || 0) +
-      (data.section80D || 0) +
-      (data.section80G || 0) +
-      (data.homeLoanInterest || 0)
+      (formDataFields?.section80C || 0) +
+      (formDataFields?.section80D || 0) +
+      (formDataFields?.section80G || 0) +
+      (formDataFields?.homeLoanInterest || 0)
     
     const taxableIncome = Math.max(0, totalIncome - totalDeductions)
     
@@ -98,14 +109,16 @@ export async function POST(request: NextRequest) {
         userId: user.id,
         financialYear: data.assessmentYear.split('-')[0] + '-' + (parseInt(data.assessmentYear.split('-')[0]) + 1).toString().slice(-2),
         assessmentYear: data.assessmentYear,
-        itrType: data.itrType,
-        pan: data.panNumber,
-        grossIncome: totalIncome.toString(),
-        totalDeductions: totalDeductions.toString(),
-        taxableIncome: taxableIncome.toString(),
-        taxPayable: taxAmount.toString(),
-        formData: data as any,
-        status: body.status || 'DRAFT',
+        itrType: data.itrType as any,
+        pan: data.pan,
+        aadhaar: data.aadhaar,
+        grossIncome: totalIncome,
+        totalDeductions: totalDeductions,
+        taxableIncome: taxableIncome,
+        taxPayable: taxAmount,
+        formData: formDataFields as any,
+        remarks: data.remarks,
+        status: (data.status as any) || 'DRAFT',
       },
     })
     

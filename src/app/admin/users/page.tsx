@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import { 
   Search, Filter, UserPlus, MoreVertical, Mail, Phone,
   Shield, Ban, CheckCircle, XCircle, Eye, Edit, Trash2
@@ -19,6 +20,7 @@ interface User {
 }
 
 export default function UsersPage() {
+  const router = useRouter()
   const [users, setUsers] = useState<User[]>([])
   const [loading, setLoading] = useState(true)
   const [stats, setStats] = useState({ total: 0, active: 0, pending: 0 })
@@ -34,7 +36,9 @@ export default function UsersPage() {
         if (statusFilter !== 'ALL') params.append('status', statusFilter)
         if (searchTerm) params.append('search', searchTerm)
 
-        const response = await fetch(`/api/admin/users?${params}`)
+        const response = await fetch(`/api/admin/users?${params}`, {
+          credentials: 'include',
+        })
         if (response.ok) {
           const data = await response.json()
           setUsers(data.users)
@@ -232,12 +236,14 @@ export default function UsersPage() {
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-2">
                         <button
+                          onClick={() => router.push(`/admin/users/${user.id}`)}
                           className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg"
                           title="View Details"
                         >
                           <Eye className="w-4 h-4" />
                         </button>
                         <button
+                          onClick={() => router.push(`/admin/users/${user.id}`)}
                           className="p-2 text-gray-600 hover:bg-gray-100 rounded-lg"
                           title="Edit User"
                         >

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import { 
   Search, UserCheck, CheckCircle, XCircle, Clock, 
   Award, Star, Eye, Mail, Phone, FileText, Download
@@ -18,6 +19,7 @@ interface CAExpert {
 }
 
 export default function CAExpertsPage() {
+  const router = useRouter()
   const [experts, setExperts] = useState<CAExpert[]>([])
   const [loading, setLoading] = useState(true)
   const [stats, setStats] = useState({
@@ -38,7 +40,9 @@ export default function CAExpertsPage() {
         if (filter !== 'ALL') params.append('status', filter)
         if (searchTerm) params.append('search', searchTerm)
 
-        const response = await fetch(`/api/admin/ca-experts?${params}`)
+        const response = await fetch(`/api/admin/ca-experts?${params}`, {
+          credentials: 'include',
+        })
         const data = await response.json()
         
         if (data.success) {
@@ -188,17 +192,13 @@ export default function CAExpertsPage() {
                   <div className="flex flex-col gap-2">
                     {!expert.emailVerified && (
                       <>
-                        <Button size="sm" className="bg-green-600 hover:bg-green-700">
+                        <Button size="sm" className="bg-green-600 hover:bg-green-700" onClick={() => router.push(`/admin/ca-experts/${expert.id}`)}>
                           <CheckCircle className="w-4 h-4 mr-2" />
-                          Approve
-                        </Button>
-                        <Button variant="outline" size="sm" className="border-red-600 text-red-600 hover:bg-red-50">
-                          <XCircle className="w-4 h-4 mr-2" />
-                          Reject
+                          Review
                         </Button>
                       </>
                     )}
-                    <Button variant="outline" size="sm">
+                    <Button variant="outline" size="sm" onClick={() => router.push(`/admin/ca-experts/${expert.id}`)}>
                       <Eye className="w-4 h-4 mr-2" />
                       View Details
                     </Button>

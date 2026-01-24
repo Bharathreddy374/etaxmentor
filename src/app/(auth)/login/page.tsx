@@ -1,16 +1,24 @@
 'use client'
 
-import { useState, useEffect, Suspense } from 'react'
+import { useState, useEffect, Suspense, useRef } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { Eye, EyeOff, Mail, Lock, ArrowRight, CheckCircle } from 'lucide-react'
+import { Eye, EyeOff, Mail, Lock, ArrowRight, CheckCircle, Smartphone, RefreshCw } from 'lucide-react'
 import { Button, Input } from '@/components/ui'
 import { useAuth } from '@/contexts'
+import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile'
+
+interface TwoFAState {
+  required: boolean
+  userId: string
+  sessionId: string
+  phoneHint: string
+}
 
 function LoginForm() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const { login, isAuthenticated, isLoading: authLoading } = useAuth()
+  const { login, isAuthenticated, isLoading: authLoading, user, setUser } = useAuth()
   const [showPassword, setShowPassword] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [successMessage, setSuccessMessage] = useState(
@@ -24,13 +32,34 @@ function LoginForm() {
     rememberMe: false,
   })
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null)
+  const turnstileRef = useRef<TurnstileInstance>(null)
+  
+  // 2FA state
+  const [twoFA, setTwoFA] = useState<TwoFAState | null>(null)
+  const [otp, setOtp] = useState('')
+  const [resendCooldown, setResendCooldown] = useState(0)
 
-  // Redirect if already authenticated
+  // Redirect if already authenticated based on role
   useEffect(() => {
-    if (!authLoading && isAuthenticated) {
-      router.push('/dashboard')
+    if (!authLoading && isAuthenticated && user) {
+      if (user.role === 'ADMIN') {
+        router.push('/admin')
+      } else if (user.role === 'CA_EXPERT') {
+        router.push('/ca')
+      } else {
+        router.push('/dashboard')
+      }
     }
-  }, [isAuthenticated, authLoading, router])
+  }, [isAuthenticated, authLoading, router, user])
+
+  // Resend cooldown timer
+  useEffect(() => {
+    if (resendCooldown > 0) {
+      const timer = setTimeout(() => setResendCooldown(resendCooldown - 1), 1000)
+      return () => clearTimeout(timer)
+    }
+  }, [resendCooldown])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -42,6 +71,9 @@ function LoginForm() {
     const newErrors: Record<string, string> = {}
     if (!formData.email) newErrors.email = 'Email is required'
     if (!formData.password) newErrors.password = 'Password is required'
+    if (!captchaToken && process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) {
+      newErrors.captcha = 'Please complete the CAPTCHA'
+    }
     
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors)
@@ -49,15 +81,227 @@ function LoginForm() {
       return
     }
 
-    const result = await login(formData.email, formData.password)
+    const result = await login(formData.email, formData.password, captchaToken || undefined)
     
-    if (result.success) {
-      router.push('/dashboard')
+    // Reset captcha on failure
+    if (!result.success && !result.requires2FA) {
+      turnstileRef.current?.reset()
+      setCaptchaToken(null)
+    }
+
+    // Check if 2FA is required
+    if (result.requires2FA) {
+      setTwoFA({
+        required: true,
+        userId: result.userId!,
+        sessionId: result.sessionId!,
+        phoneHint: result.phoneHint!
+      })
+      setResendCooldown(60) // 60 second cooldown before resend
+      setIsLoading(false)
+      return
+    }
+    
+    if (result.success && result.user) {
+      // Role-based redirect
+      const role = result.user.role
+      if (role === 'ADMIN') {
+        router.push('/admin')
+      } else if (role === 'CA_EXPERT') {
+        router.push('/ca')
+      } else {
+        router.push('/dashboard')
+      }
     } else {
       setErrors({ general: result.error || 'Login failed' })
     }
     
     setIsLoading(false)
+  }
+
+  const handleVerifyOTP = async (e: React.FormEvent) => {
+    e.preventDefault()
+    
+    if (!twoFA || !otp) {
+      setErrors({ otp: 'Please enter the OTP' })
+      return
+    }
+
+    if (otp.length !== 6) {
+      setErrors({ otp: 'OTP must be 6 digits' })
+      return
+    }
+
+    setIsLoading(true)
+    setErrors({})
+
+    try {
+      const response = await fetch('/api/auth/verify-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          sessionId: twoFA.sessionId,
+          otp,
+          userId: twoFA.userId,
+          action: 'login'
+        })
+      })
+
+      const data = await response.json()
+
+      if (data.success && data.user) {
+        // Update auth context with user
+        setUser(data.user)
+        
+        // Role-based redirect
+        const role = data.user.role
+        if (role === 'ADMIN') {
+          router.push('/admin')
+        } else if (role === 'CA_EXPERT') {
+          router.push('/ca')
+        } else {
+          router.push('/dashboard')
+        }
+      } else {
+        setErrors({ otp: data.error || 'Invalid OTP' })
+      }
+    } catch (error) {
+      console.error('OTP verification error:', error)
+      setErrors({ otp: 'Failed to verify OTP. Please try again.' })
+    }
+
+    setIsLoading(false)
+  }
+
+  const handleResendOTP = async () => {
+    if (resendCooldown > 0 || !twoFA) return
+
+    setIsLoading(true)
+    try {
+      const response = await fetch('/api/auth/send-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          phoneNumber: formData.email, // We'll need user's phone - use stored userId
+          userId: twoFA.userId
+        })
+      })
+
+      const data = await response.json()
+      
+      if (data.success) {
+        setTwoFA({ ...twoFA, sessionId: data.sessionId })
+        setResendCooldown(60)
+        setSuccessMessage('OTP sent successfully!')
+      } else {
+        setErrors({ otp: data.error || 'Failed to resend OTP' })
+      }
+    } catch (error) {
+      console.error('Resend OTP error:', error)
+      setErrors({ otp: 'Failed to resend OTP' })
+    }
+    setIsLoading(false)
+  }
+
+  // 2FA OTP Verification Step
+  if (twoFA?.required) {
+    return (
+      <div className="min-h-screen flex">
+        <div className="flex-1 flex items-center justify-center p-8">
+          <div className="w-full max-w-md">
+            <div className="text-center mb-8">
+              <Link href="/" className="inline-flex items-center gap-2 mb-6">
+                <div className="w-10 h-10 bg-linear-to-br from-[#1E3A8A] to-[#3B82F6] rounded-lg flex items-center justify-center">
+                  <span className="text-white font-bold text-lg">eT</span>
+                </div>
+                <span className="text-2xl font-bold text-[#1E3A8A]">eTaxMentor</span>
+              </Link>
+              <div className="w-16 h-16 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center">
+                <Smartphone className="w-8 h-8 text-[#1E3A8A]" />
+              </div>
+              <h1 className="text-3xl font-bold text-gray-900 mb-2">Verify Your Identity</h1>
+              <p className="text-gray-600">
+                Enter the 6-digit code sent to <span className="font-medium">{twoFA.phoneHint}</span>
+              </p>
+            </div>
+
+            {successMessage && (
+              <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg text-green-600 text-sm flex items-center gap-2">
+                <CheckCircle className="w-5 h-5" />
+                {successMessage}
+              </div>
+            )}
+
+            {errors.otp && (
+              <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm">
+                {errors.otp}
+              </div>
+            )}
+
+            <form onSubmit={handleVerifyOTP} className="space-y-5">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Enter OTP
+                </label>
+                <input
+                  type="text"
+                  maxLength={6}
+                  placeholder="000000"
+                  value={otp}
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                  className="w-full px-4 py-3 text-center text-2xl tracking-widest border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1E3A8A] focus:border-transparent"
+                  autoFocus
+                />
+              </div>
+
+              <Button type="submit" className="w-full" size="lg" isLoading={isLoading}>
+                Verify & Sign In
+                <ArrowRight className="w-5 h-5" />
+              </Button>
+            </form>
+
+            <div className="mt-6 text-center">
+              <p className="text-gray-600 text-sm mb-2">Didn&apos;t receive the code?</p>
+              <button
+                onClick={handleResendOTP}
+                disabled={resendCooldown > 0 || isLoading}
+                className="inline-flex items-center gap-2 text-[#1E3A8A] font-semibold hover:underline disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
+                {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : 'Resend OTP'}
+              </button>
+            </div>
+
+            <div className="mt-4 text-center">
+              <button
+                onClick={() => {
+                  setTwoFA(null)
+                  setOtp('')
+                  setErrors({})
+                }}
+                className="text-gray-500 text-sm hover:text-gray-700"
+              >
+                ← Back to login
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Side - Illustration */}
+        <div className="hidden lg:flex flex-1 bg-linear-to-br from-[#1E3A8A] to-[#3B82F6] items-center justify-center p-12">
+          <div className="max-w-lg text-white text-center">
+            <div className="w-64 h-64 mx-auto mb-8 bg-white/10 rounded-full flex items-center justify-center">
+              <Smartphone className="w-32 h-32 text-white/80" />
+            </div>
+            <h2 className="text-3xl font-bold mb-4">Two-Factor Authentication</h2>
+            <p className="text-blue-100 text-lg">
+              We&apos;ve sent a verification code to your phone. 
+              This extra step helps keep your account secure.
+            </p>
+          </div>
+        </div>
+      </div>
+    )
   }
 
   return (
@@ -99,7 +343,7 @@ function LoginForm() {
                   type="email"
                   placeholder="Enter your email"
                   value={formData.email}
-                  onChange={(e) =>
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                     setFormData({ ...formData, email: e.target.value })
                   }
                   required
@@ -121,7 +365,7 @@ function LoginForm() {
                   type={showPassword ? 'text' : 'password'}
                   placeholder="Enter your password"
                   value={formData.password}
-                  onChange={(e) =>
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                     setFormData({ ...formData, password: e.target.value })
                   }
                   required
@@ -148,7 +392,7 @@ function LoginForm() {
                 <input
                   type="checkbox"
                   checked={formData.rememberMe}
-                  onChange={(e) => setFormData({ ...formData, rememberMe: e.target.checked })}
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({ ...formData, rememberMe: e.target.checked })}
                   className="w-4 h-4 rounded border-gray-300 text-[#1E3A8A] focus:ring-[#1E3A8A]"
                 />
                 <span className="text-sm text-gray-600">Remember me</span>
@@ -157,6 +401,29 @@ function LoginForm() {
                 Forgot Password?
               </Link>
             </div>
+
+            {/* CAPTCHA */}
+            {process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && (
+              <div className="flex flex-col items-center">
+                <Turnstile
+                  ref={turnstileRef}
+                  siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
+                  onSuccess={(token) => setCaptchaToken(token)}
+                  onError={() => {
+                    setCaptchaToken(null)
+                    setErrors(prev => ({ ...prev, captcha: 'CAPTCHA failed. Please try again.' }))
+                  }}
+                  onExpire={() => {
+                    setCaptchaToken(null)
+                    setErrors(prev => ({ ...prev, captcha: 'CAPTCHA expired. Please verify again.' }))
+                  }}
+                  options={{ theme: 'light', size: 'normal' }}
+                />
+                {errors.captcha && (
+                  <p className="text-red-500 text-sm mt-1">{errors.captcha}</p>
+                )}
+              </div>
+            )}
 
             <Button type="submit" className="w-full" size="lg" isLoading={isLoading}>
               Sign In

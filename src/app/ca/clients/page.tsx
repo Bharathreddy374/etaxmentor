@@ -1,7 +1,8 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Search, Phone, Mail, FileText, Calendar, MoreVertical, Loader2 } from 'lucide-react'
+import { useRouter } from 'next/navigation'
+import { Search, Phone, Mail, FileText, Calendar, MoreVertical, Loader2, Eye } from 'lucide-react'
 import { Card, CardContent, Button, Input } from '@/components/ui'
 
 interface Client {
@@ -21,6 +22,7 @@ interface ClientStats {
 }
 
 export default function ClientsPage() {
+  const router = useRouter()
   const [searchQuery, setSearchQuery] = useState('')
   const [clients, setClients] = useState<Client[]>([])
   const [stats, setStats] = useState<ClientStats | null>(null)
@@ -173,7 +175,8 @@ export default function ClientsPage() {
                     <p className="text-lg font-semibold text-green-600">{completedFilings}</p>
                     <p className="text-xs text-gray-600">Completed</p>
                   </div>
-                  <Button variant="outline" size="sm">
+                  <Button variant="outline" size="sm" onClick={() => router.push(`/ca/clients/${client.id}`)}>
+                    <Eye className="w-4 h-4 mr-1" />
                     View Details
                   </Button>
                 </div>

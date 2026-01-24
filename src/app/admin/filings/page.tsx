@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import { FileText, Search, Filter, Eye, Download, Clock, CheckCircle, XCircle } from 'lucide-react'
 import { Button, Card, CardContent } from '@/components/ui'
 
@@ -17,6 +18,7 @@ interface Filing {
 }
 
 export default function FilingsPage() {
+  const router = useRouter()
   const [filings, setFilings] = useState<Filing[]>([])
   const [loading, setLoading] = useState(true)
   const [stats, setStats] = useState({
@@ -37,7 +39,9 @@ export default function FilingsPage() {
         if (typeFilter !== 'ALL') params.append('type', typeFilter)
         if (statusFilter !== 'ALL') params.append('status', statusFilter)
 
-        const response = await fetch(`/api/admin/filings?${params}`)
+        const response = await fetch(`/api/admin/filings?${params}`, {
+          credentials: 'include',
+        })
         const data = await response.json()
         
         if (data.success) {
@@ -176,7 +180,10 @@ export default function FilingsPage() {
                       </td>
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-2">
-                          <button className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg">
+                          <button 
+                            className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg"
+                            onClick={() => router.push(`/admin/filings/${filing.id}?type=${filing.type}`)}
+                          >
                             <Eye className="w-4 h-4" />
                           </button>
                           <button className="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">

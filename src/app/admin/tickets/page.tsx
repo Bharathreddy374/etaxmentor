@@ -1,44 +1,102 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { MessageSquare, Clock, CheckCircle, Eye, Loader2, User } from 'lucide-react'
-import { Card, CardContent, Button } from '@/components/ui'
+import { useRouter } from 'next/navigation'
+import { MessageSquare, Clock, CheckCircle, Eye, Loader2, User, RefreshCw, Filter } from 'lucide-react'
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  Button,
+  Badge,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui'
 
 interface Ticket {
   id: string
+  ticketNumber: string
   subject: string
   category: string
   status: string
   priority: string
   createdAt: string
   user?: {
+    id: string
     name: string
     email: string
   }
-  assignedTo?: {
-    name: string
+}
+
+interface TicketStats {
+  total: number
+  open: number
+  inProgress: number
+  resolved: number
+  closed: number
+}
+
+const getPriorityColor = (priority: string) => {
+  switch (priority?.toUpperCase()) {
+    case 'HIGH':
+    case 'URGENT':
+      return 'bg-red-100 text-red-800'
+    case 'MEDIUM':
+      return 'bg-yellow-100 text-yellow-800'
+    case 'LOW':
+      return 'bg-green-100 text-green-800'
+    default:
+      return 'bg-gray-100 text-gray-800'
   }
-  _count?: {
-    messages: number
+}
+
+const getStatusColor = (status: string) => {
+  switch (status?.toUpperCase()) {
+    case 'OPEN':
+      return 'bg-blue-100 text-blue-800'
+    case 'IN_PROGRESS':
+      return 'bg-yellow-100 text-yellow-800'
+    case 'RESOLVED':
+      return 'bg-green-100 text-green-800'
+    case 'CLOSED':
+      return 'bg-gray-100 text-gray-800'
+    default:
+      return 'bg-gray-100 text-gray-800'
   }
 }
 
 export default function TicketsPage() {
+  const router = useRouter()
   const [tickets, setTickets] = useState<Ticket[]>([])
+  const [stats, setStats] = useState<TicketStats | null>(null)
   const [loading, setLoading] = useState(true)
-  const [selectedTicket, setSelectedTicket] = useState<Ticket | null>(null)
+  const [statusFilter, setStatusFilter] = useState('ALL')
+  const [priorityFilter, setPriorityFilter] = useState('ALL')
 
   useEffect(() => {
     fetchTickets()
-  }, [])
+  }, [statusFilter, priorityFilter])
 
   const fetchTickets = async () => {
     try {
       setLoading(true)
-      const response = await fetch('/api/tickets')
+      const token = localStorage.getItem('token')
+      const params = new URLSearchParams()
+      if (statusFilter !== 'ALL') params.append('status', statusFilter)
+      if (priorityFilter !== 'ALL') params.append('priority', priorityFilter)
+      
+      const response = await fetch(`/api/admin/tickets?${params}`, {
+        headers: { Authorization: `Bearer ${token}` },
+        credentials: 'include',
+      })
       if (!response.ok) throw new Error('Failed to fetch tickets')
       const data = await response.json()
       setTickets(data.tickets || [])
+      setStats(data.stats || null)
     } catch (error) {
       console.error('Error fetching tickets:', error)
     } finally {
@@ -46,117 +104,185 @@ export default function TicketsPage() {
     }
   }
 
-  const updateTicketStatus = async (ticketId: string, status: string) => {
-    try {
-      const response = await fetch(`/api/tickets/${ticketId}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status }),
-      })
-      if (!response.ok) throw new Error('Failed to update ticket')
-      await fetchTickets()
-    } catch (error) {
-      console.error('Error updating ticket:', error)
-    }
-  }
-
-  if (loading) {
+  if (loading && tickets.length === 0) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-[#1E3A8A]" />
+        <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
       </div>
     )
   }
 
   return (
     <div className="p-6 space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Support Tickets</h1>
+      <div className="flex justify-between items-center">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">Support Tickets</h1>
+          <p className="text-gray-600">Manage customer support requests</p>
+        </div>
+        <Button variant="outline" onClick={fetchTickets} disabled={loading}>
+          <RefreshCw className={`w-4 h-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
+          Refresh
+        </Button>
+      </div>
       
-      <div className="grid md:grid-cols-4 gap-4">
-        <Card><CardContent className="p-4"><p className="text-sm text-gray-600">Total</p><p className="text-2xl font-bold text-gray-900">{tickets.length}</p></CardContent></Card>
-        <Card><CardContent className="p-4"><p className="text-sm text-gray-600">Open</p><p className="text-2xl font-bold text-yellow-600">{tickets.filter(t => t.status === 'OPEN').length}</p></CardContent></Card>
-        <Card><CardContent className="p-4"><p className="text-sm text-gray-600">In Progress</p><p className="text-2xl font-bold text-blue-600">{tickets.filter(t => t.status === 'IN_PROGRESS').length}</p></CardContent></Card>
-        <Card><CardContent className="p-4"><p className="text-sm text-gray-600">Resolved</p><p className="text-2xl font-bold text-green-600">{tickets.filter(t => t.status === 'RESOLVED' || t.status === 'CLOSED').length}</p></CardContent></Card>
+      {/* Stats */}
+      <div className="grid md:grid-cols-5 gap-4">
+        <Card>
+          <CardContent className="p-4">
+            <p className="text-sm text-gray-600">Total</p>
+            <p className="text-2xl font-bold text-gray-900">{stats?.total || 0}</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="p-4">
+            <p className="text-sm text-gray-600">Open</p>
+            <p className="text-2xl font-bold text-blue-600">{stats?.open || 0}</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="p-4">
+            <p className="text-sm text-gray-600">In Progress</p>
+            <p className="text-2xl font-bold text-yellow-600">{stats?.inProgress || 0}</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="p-4">
+            <p className="text-sm text-gray-600">Resolved</p>
+            <p className="text-2xl font-bold text-green-600">{stats?.resolved || 0}</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="p-4">
+            <p className="text-sm text-gray-600">Closed</p>
+            <p className="text-2xl font-bold text-gray-600">{stats?.closed || 0}</p>
+          </CardContent>
+        </Card>
       </div>
 
+      {/* Filters */}
+      <Card>
+        <CardContent className="p-4">
+          <div className="flex flex-wrap gap-4 items-center">
+            <div className="flex items-center gap-2">
+              <Filter className="w-4 h-4 text-gray-500" />
+              <span className="text-sm font-medium">Filters:</span>
+            </div>
+            <Select value={statusFilter} onValueChange={setStatusFilter}>
+              <SelectTrigger className="w-[150px]">
+                <SelectValue placeholder="Status" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="ALL">All Status</SelectItem>
+                <SelectItem value="OPEN">Open</SelectItem>
+                <SelectItem value="IN_PROGRESS">In Progress</SelectItem>
+                <SelectItem value="RESOLVED">Resolved</SelectItem>
+                <SelectItem value="CLOSED">Closed</SelectItem>
+              </SelectContent>
+            </Select>
+            <Select value={priorityFilter} onValueChange={setPriorityFilter}>
+              <SelectTrigger className="w-[150px]">
+                <SelectValue placeholder="Priority" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="ALL">All Priority</SelectItem>
+                <SelectItem value="LOW">Low</SelectItem>
+                <SelectItem value="MEDIUM">Medium</SelectItem>
+                <SelectItem value="HIGH">High</SelectItem>
+                <SelectItem value="URGENT">Urgent</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Tickets List */}
       {tickets.length === 0 ? (
         <Card>
           <CardContent className="p-12 text-center">
             <MessageSquare className="w-12 h-12 mx-auto text-gray-400 mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 mb-2">No tickets yet</h3>
-            <p className="text-gray-600">Support tickets will appear here when users submit them.</p>
+            <h3 className="text-lg font-medium text-gray-900 mb-2">No tickets found</h3>
+            <p className="text-gray-600">
+              {statusFilter !== 'ALL' || priorityFilter !== 'ALL'
+                ? 'Try changing the filters to see more results.'
+                : 'Support tickets will appear here when users submit them.'}
+            </p>
           </CardContent>
         </Card>
       ) : (
-        <div className="space-y-4">
-          {tickets.map((ticket) => (
-            <Card key={ticket.id} className="hover:shadow-md transition-shadow">
-              <CardContent className="p-6">
-                <div className="flex items-start justify-between">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-3 mb-2">
-                      <h3 className="text-lg font-semibold text-gray-900">{ticket.subject}</h3>
-                      <span className={`px-2.5 py-1 text-xs rounded-full ${
-                        ticket.status === 'OPEN' ? 'bg-yellow-100 text-yellow-700' :
-                        ticket.status === 'IN_PROGRESS' ? 'bg-blue-100 text-blue-700' :
-                        'bg-green-100 text-green-700'
-                      }`}>
-                        {ticket.status.replace('_', ' ')}
-                      </span>
-                      <span className={`px-2.5 py-1 text-xs rounded-full ${
-                        ticket.priority === 'HIGH' || ticket.priority === 'URGENT' ? 'bg-red-100 text-red-700' :
-                        ticket.priority === 'MEDIUM' ? 'bg-orange-100 text-orange-700' :
-                        'bg-gray-100 text-gray-700'
-                      }`}>
-                        {ticket.priority}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-4 text-sm text-gray-600">
-                      <span className="flex items-center gap-1">
-                        <User className="w-4 h-4" />
-                        {ticket.user?.name || 'Unknown'}
-                      </span>
-                      <span>•</span>
-                      <span>{ticket.category}</span>
-                      <span>•</span>
-                      <span>{new Date(ticket.createdAt).toLocaleString('en-IN')}</span>
-                      {ticket._count?.messages && (
-                        <>
-                          <span>•</span>
-                          <span>{ticket._count.messages} messages</span>
-                        </>
-                      )}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    {ticket.status === 'OPEN' && (
-                      <Button 
-                        variant="outline" 
-                        size="sm"
-                        onClick={() => updateTicketStatus(ticket.id, 'IN_PROGRESS')}
-                      >
-                        Start Working
-                      </Button>
-                    )}
-                    {ticket.status === 'IN_PROGRESS' && (
-                      <Button 
-                        variant="outline" 
-                        size="sm"
-                        onClick={() => updateTicketStatus(ticket.id, 'RESOLVED')}
-                      >
-                        Mark Resolved
-                      </Button>
-                    )}
-                    <Button variant="outline" size="sm">
-                      <Eye className="w-4 h-4 mr-2" />
-                      View
-                    </Button>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+        <Card>
+          <CardHeader>
+            <CardTitle>All Tickets</CardTitle>
+          </CardHeader>
+          <CardContent className="p-0">
+            <div className="overflow-x-auto">
+              <table className="w-full">
+                <thead className="bg-gray-50 border-b">
+                  <tr>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase">
+                      Ticket
+                    </th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase">
+                      User
+                    </th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase">
+                      Category
+                    </th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase">
+                      Priority
+                    </th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase">
+                      Status
+                    </th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase">
+                      Created
+                    </th>
+                    <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase">
+                      Actions
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-200">
+                  {tickets.map((ticket) => (
+                    <tr key={ticket.id} className="hover:bg-gray-50">
+                      <td className="px-6 py-4">
+                        <p className="font-medium text-gray-900">#{ticket.ticketNumber}</p>
+                        <p className="text-sm text-gray-500 truncate max-w-xs">{ticket.subject}</p>
+                      </td>
+                      <td className="px-6 py-4">
+                        <p className="font-medium text-gray-900">{ticket.user?.name || 'Unknown'}</p>
+                        <p className="text-sm text-gray-500">{ticket.user?.email || ''}</p>
+                      </td>
+                      <td className="px-6 py-4 text-gray-600">{ticket.category}</td>
+                      <td className="px-6 py-4">
+                        <Badge className={getPriorityColor(ticket.priority)}>
+                          {ticket.priority}
+                        </Badge>
+                      </td>
+                      <td className="px-6 py-4">
+                        <Badge className={getStatusColor(ticket.status)}>
+                          {ticket.status.replace('_', ' ')}
+                        </Badge>
+                      </td>
+                      <td className="px-6 py-4 text-sm text-gray-600">
+                        {new Date(ticket.createdAt).toLocaleDateString('en-IN')}
+                      </td>
+                      <td className="px-6 py-4">
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => router.push(`/admin/tickets/${ticket.id}`)}
+                        >
+                          <Eye className="w-4 h-4 mr-2" />
+                          View
+                        </Button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </CardContent>
+        </Card>
       )}
     </div>
   )

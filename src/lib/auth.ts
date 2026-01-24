@@ -44,8 +44,9 @@ export async function verifyRequestToken(request: Request) {
     const authHeader = request.headers.get('authorization')
     let token = authHeader?.replace('Bearer ', '')
     
-    // If not in header, try to get from cookies
-    if (!token) {
+    // If token is empty, null string, or undefined, try to get from cookies
+    if (!token || token === 'null' || token === 'undefined') {
+      token = undefined
       const cookieHeader = request.headers.get('cookie')
       if (cookieHeader) {
         const cookies = cookieHeader.split(';').reduce((acc, cookie) => {
@@ -180,6 +181,40 @@ export async function registerUser(data: {
   })
 
   return user
+}
+
+// Validate credentials without creating session (for 2FA flow)
+export async function validateCredentials(email: string, password: string) {
+  const user = await prisma.user.findUnique({
+    where: { email },
+    include: { password: true },
+  })
+
+  if (!user || !user.password) {
+    throw new Error('Invalid email or password')
+  }
+
+  if (user.status === 'SUSPENDED') {
+    throw new Error('Your account has been suspended')
+  }
+
+  const isValid = await verifyPassword(password, user.password.hash)
+
+  if (!isValid) {
+    throw new Error('Invalid email or password')
+  }
+
+  return {
+    user: {
+      id: user.id,
+      email: user.email,
+      name: user.name,
+      role: user.role,
+      status: user.status,
+      phone: user.phone,
+      twoFactorEnabled: user.twoFactorEnabled,
+    }
+  }
 }
 
 // Login user

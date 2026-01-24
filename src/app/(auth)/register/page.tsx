@@ -1,11 +1,12 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Eye, EyeOff, Mail, Lock, User, Phone, ArrowRight, CheckCircle } from 'lucide-react'
 import { Button, Input } from '@/components/ui'
 import { useAuth } from '@/contexts'
+import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile'
 
 export default function RegisterPage() {
   const router = useRouter()
@@ -21,6 +22,8 @@ export default function RegisterPage() {
     agreeTerms: false,
   })
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null)
+  const turnstileRef = useRef<TurnstileInstance>(null)
 
   // Redirect if already authenticated
   useEffect(() => {
@@ -49,6 +52,9 @@ export default function RegisterPage() {
       newErrors.confirmPassword = 'Passwords do not match'
     }
     if (!formData.agreeTerms) newErrors.agreeTerms = 'You must agree to the terms'
+    if (!captchaToken && process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) {
+      newErrors.captcha = 'Please complete the CAPTCHA'
+    }
     
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors)
@@ -62,11 +68,15 @@ export default function RegisterPage() {
       password: formData.password,
       confirmPassword: formData.confirmPassword,
       phone: formData.phone,
+      captchaToken: captchaToken || undefined,
     })
 
     if (result.success) {
       router.push('/login?registered=true')
     } else {
+      // Reset captcha on failure
+      turnstileRef.current?.reset()
+      setCaptchaToken(null)
       setErrors({ general: result.error || 'Registration failed' })
     }
     
@@ -130,7 +140,7 @@ export default function RegisterPage() {
                   type="text"
                   placeholder="Enter your full name"
                   value={formData.name}
-                  onChange={(e) =>
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                     setFormData({ ...formData, name: e.target.value })
                   }
                   required
@@ -150,7 +160,7 @@ export default function RegisterPage() {
                   type="email"
                   placeholder="Enter your email"
                   value={formData.email}
-                  onChange={(e) =>
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                     setFormData({ ...formData, email: e.target.value })
                   }
                   required
@@ -170,7 +180,7 @@ export default function RegisterPage() {
                   type="tel"
                   placeholder="Enter your phone number"
                   value={formData.phone}
-                  onChange={(e) =>
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                     setFormData({ ...formData, phone: e.target.value })
                   }
                   required
@@ -191,7 +201,7 @@ export default function RegisterPage() {
                   type={showPassword ? 'text' : 'password'}
                   placeholder="Create a password"
                   value={formData.password}
-                  onChange={(e) =>
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                     setFormData({ ...formData, password: e.target.value })
                   }
                   required
@@ -222,7 +232,7 @@ export default function RegisterPage() {
                   type={showPassword ? 'text' : 'password'}
                   placeholder="Confirm your password"
                   value={formData.confirmPassword}
-                  onChange={(e) =>
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                     setFormData({ ...formData, confirmPassword: e.target.value })
                   }
                   required
@@ -239,7 +249,7 @@ export default function RegisterPage() {
                 <input
                   type="checkbox"
                   checked={formData.agreeTerms}
-                  onChange={(e) => setFormData({ ...formData, agreeTerms: e.target.checked })}
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({ ...formData, agreeTerms: e.target.checked })}
                   className="w-4 h-4 mt-1 rounded border-gray-300 text-[#1E3A8A] focus:ring-[#1E3A8A]"
                 />
                 <span className="text-sm text-gray-600">
@@ -253,6 +263,29 @@ export default function RegisterPage() {
                 <p className="mt-1 text-sm text-red-500">{errors.agreeTerms}</p>
               )}
             </div>
+
+            {/* CAPTCHA */}
+            {process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && (
+              <div className="flex flex-col items-center">
+                <Turnstile
+                  ref={turnstileRef}
+                  siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
+                  onSuccess={(token) => setCaptchaToken(token)}
+                  onError={() => {
+                    setCaptchaToken(null)
+                    setErrors(prev => ({ ...prev, captcha: 'CAPTCHA failed. Please try again.' }))
+                  }}
+                  onExpire={() => {
+                    setCaptchaToken(null)
+                    setErrors(prev => ({ ...prev, captcha: 'CAPTCHA expired. Please verify again.' }))
+                  }}
+                  options={{ theme: 'light', size: 'normal' }}
+                />
+                {errors.captcha && (
+                  <p className="text-red-500 text-sm mt-1">{errors.captcha}</p>
+                )}
+              </div>
+            )}
 
             <Button type="submit" className="w-full" size="lg" variant="secondary" isLoading={isLoading}>
               Create Account

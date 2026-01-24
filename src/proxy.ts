@@ -38,6 +38,8 @@ const publicApiRoutes = [
   '/api/auth/reset-password',
   '/api/auth/verify-email',
   '/api/auth/resend-verification',
+  '/api/auth/send-otp',
+  '/api/auth/verify-otp',
   '/api/contact',
 ]
 
