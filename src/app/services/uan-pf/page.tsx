@@ -675,25 +675,15 @@ style={{ padding: "10px 10px" }}
 
     {/* RIGHT CONTENT */}
     <div>
-      <h2>
-        <div className="h-4"></div> {/* Added space */}
-        <div className="h-4"></div> {/* Added space */}
-        <div className="h-4"></div> {/* Added space */}
-        <p className="text-5xl text-white">
-        Step 6: 
-        <div className="h-4"></div> {/* Added space */}
-        
-        <div className="h-4"></div> {/* Added space */}
-        <div className="h-4"></div> {/* Added space */}
+      <h2 className="text-5xl text-white">
+        Step 6:<br /><br /><br />
         UAN Generation & PF Card
-        </p>
       </h2>
 <div className="h-4"></div> {/* Added space */}
       
         <p className="text-xl text-white">
           
-          Upon successful eKYC and face verification, your UAN will be generated.
-          <div className="h-4"></div> {/* Added space */}
+          Upon successful eKYC and face verification, your UAN will be generated.<br />
           A digital PF Card will appear on-screen.
         </p>
         <div className="h-4"></div> {/* Added space */}
