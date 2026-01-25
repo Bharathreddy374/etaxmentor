@@ -850,58 +850,76 @@ export default function HomePage() {
         <>
           <div className="maring-allign h-10"></div>
         </>
+
         <div className="relative left-1/2 -translate-x-1/2 w-full max-w-6xl text-center flex flex-col items-center gap-16 px-4">
 
           {/* Heading */}
-
-
           <div className="text-center mb-16 mt-16">
-            <div className='mt-10'>
+            <div className="mt-10">
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
                 Hear From Our <span className="text-[#1E3A8A]">Clients</span>
               </h2>
             </div>
           </div>
 
-          {/* Testimonials Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10 w-full">
+          {/* Animated Testimonials */}
+          <div className="relative w-full overflow-hidden">
 
-            {TESTIMONIALS.slice(0, 6).map((testimonial, idx) => (
-              <div
-                key={idx}
-                className="bg-white rounded-2xl p-7 pl-8 shadow-sm hover:shadow-lg transition-shadow border border-gray-100 gap-15"
-              >
 
-                <>
-                  <div className="maring-allign h-3"></div>
-                </>
-                <div className="pl-6">
+            <div className="flex gap-10 animate-marquee">
 
-                  <div className="flex items-center gap-1 mb-4">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 text-yellow-400 fill-yellow-400" />
-                    ))}
-                  </div>
+
+              {TESTIMONIALS.concat(TESTIMONIALS).slice(0, 12).map((testimonial, idx) => (
+                <div
+                  key={idx}
+                  className="min-w-[390px] bg-white rounded-2xl p-7 pl-8 shadow-sm hover:shadow-lg transition-shadow border border-gray-100"
+                >
                   <>
                     <div className="maring-allign h-3"></div>
                   </>
-                  <p className="text-gray-600 mb-5 italic leading-relaxed">&quot;{testimonial.text}&quot;</p>
-                  <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 bg-[#1E3A8A] rounded-full flex items-center justify-center text-white font-semibold flex-shrink-0">
-                      {testimonial.name.charAt(0)}
-                    </div>
-                    <div>
-                      <div className="font-semibold text-gray-900">{testimonial.name}</div>
-                      <div className="text-xs text-gray-500">{testimonial.source}</div>
-                    </div>
-                  </div>
-                  <>
-                    <div className="maring-allign h-4"></div>
-                  </>
-                </div>
-              </div>
+                  <div className="">
 
-            ))}
+                    <div className="flex items-center gap-2 mb-4">
+                      {[...Array(testimonial.rating)].map((_, i) => (
+                        <Star
+                          key={i}
+                          className="w-4 h-4 text-yellow-400 fill-yellow-400"
+                        />
+                      ))}
+                    </div>
+
+                    <>
+                      <div className="maring-allign h-3"></div>
+                    </>
+
+                    <p className="text-gray-600 mb-5 italic leading-relaxed">
+                      &quot;{testimonial.text}&quot;
+                    </p>
+
+                    <div className="flex items-center gap-3">
+                      <div className="w-11 h-11 bg-[#1E3A8A] rounded-full flex items-center justify-center text-white font-semibold flex-shrink-0">
+                        {testimonial.name.charAt(0)}
+                      </div>
+                      <div>
+                        <div className="font-semibold text-gray-900">
+                          {testimonial.name}
+                        </div>
+                        <div className="text-xs text-gray-500">
+                          {testimonial.source}
+                        </div>
+                      </div>
+                    </div>
+
+                    <>
+                      <div className="maring-allign h-4"></div>
+                    </>
+                  </div>
+
+                </div>
+              ))}
+
+            </div>
+
           </div>
 
           {/* CTA Button */}
@@ -917,7 +935,9 @@ export default function HomePage() {
               </Button>
             </a>
           </div>
+
         </div>
+
         <>
           <div className="maring-allign h-10"></div>
         </>
@@ -959,7 +979,7 @@ export default function HomePage() {
       "
               >
                 Contact Us Today
-                <ArrowRight className="w-5 h-5 ml-1" />
+                <ArrowRight className="w-6 h-5 ml-1" />
               </Button>
             </Link>
 
