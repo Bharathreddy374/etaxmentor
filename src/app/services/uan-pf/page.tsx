@@ -709,76 +709,78 @@ style={{ padding: "10px 10px" }}
 
 {/* Important Instructions */}
 <section className="mb-16">
-  <h2 className="text-5xl text-center font-bold mb-12 text-gray-800">
+  <h2 className="text-5xl text-center font-bold text-gray-800">
     Important Instructions
   </h2>
   <div className="h-4"></div> {/* Added space */}
   <div className="h-4"></div> {/* Added space */}
   <div className="h-4"></div> {/* Added space */}
   <div className="h-4"></div> {/* Added space */}
-
-  <div className="flex flex-col gap-8 max-w-6xl mx-auto">
-
-  <div className="flex flex-col gap-8 max-w-6xl mx-auto">
-{/* Item 1 */}
-<div className="flex justify-center">
-  <div className="flex items-center gap-6 bg-[#3B4E73] text-white rounded-lg px-12 py-12 shadow-lg w-full max-w-4xl">
-    <div className="w-14 h-14 flex items-center justify-center bg-[#E9EEF6] rounded-2xl shrink-0">
-      <span className="text-[#3B4E73] text-2xl font-bold">✔</span>
-    </div>
-    <p className="text-xl font-semibold leading-snug">
-      All personal details must match your Aadhaar exactly
-    </p>
-  </div>
-</div>
-
-{/* Item 2 */}
-<div className="flex justify-center">
-  <div className="flex items-center gap-6 bg-[#3B4E73] text-white rounded-lg px-12 py-12 shadow-lg w-full max-w-4xl">
-    <div className="w-14 h-14 flex items-center justify-center bg-[#E9EEF6] rounded-2xl shrink-0">
-      <span className="text-[#3B4E73] text-2xl font-bold">!</span>
-    </div>
-    <p className="text-xl font-semibold leading-snug">
-      Any mismatch will result in failure of authentication
-    </p>
-  </div>
-</div>
-
-{/* Item 3 */}
-<div className="flex justify-center">
-  <div className="flex items-center gap-6 bg-[#3B4E73] text-white rounded-lg px-12 py-12 shadow-lg w-full max-w-4xl">
-    <div className="w-14 h-14 flex items-center justify-center bg-[#E9EEF6] rounded-2xl shrink-0">
-      <span className="text-[#3B4E73] text-2xl">📅</span>
-    </div>
-    <p className="text-xl font-semibold leading-snug">
-      This process is mandatory for all new EPF members from August 2025
-    </p>
-  </div>
-</div>
-{/* Clickable link below the card */}
-<div className="flex justify-center mt-4">
-  <a
-    href="https://www.epfindia.gov.in/site_en/index.php"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="text-white underline text-lg font-medium flex items-center gap-2"
-  >
-    <span className="text-3xl font-extra-bold"></span>
-    <span>Click here to visit EPFO official website</span>
-  </a>
-</div>
-
-
   
+  {/* Unified spacing instead of multiple empty divs */}
+  <div className="flex flex-col gap-6 max-w-5xl mx-auto mt-20">
+    
+    {/* Item 1 */}
+    <div className="flex justify-center">
+      <div className="flex items-center gap-6 bg-[#3B4E73] text-white rounded-[2rem] px-8 py-6 shadow-xl w-full max-w-4xl pl-8">
+        <div className="w-16 h-16 flex items-center justify-center bg-[#D1D9E6] rounded-2xl">
+          <svg className="w-8 h-8 text-[#3B4E73]" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <p className="text-2xl font-semibold flex-1 text-left">
+          All personal details must match your Aadhaar exactly
+        </p>
+      </div>
+    </div>
+    <div className="h-4"></div> {/* Added space */}
 
-  
+    {/* Item 2 */}
+    <div className="flex justify-center">
+      <div className="flex items-center gap-6 bg-[#3B4E73] text-white rounded-[2rem] px-8 py-6 shadow-xl w-full max-w-4xl pl-8">
+        <div className="w-16 h-16 flex items-center justify-center bg-[#D1D9E6] rounded-2xl">
+          <svg className="w-8 h-8 text-[#3B4E73]" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+        </div>
+        <p className="text-2xl font-semibold flex-1 text-left">
+          Any mismatch will result in failure of authentication
+        </p>
+      </div>
+    </div>
+    <div className="h-4"></div> {/* Added space */}
 
+    {/* Item 3 */}
+    <div className="flex justify-center">
+      <div className="flex items-center gap-6 bg-[#3B4E73] text-white rounded-[2rem] px-8 py-6 shadow-xl w-full max-w-4xl pl-8">
+        <div className="w-16 h-16 flex items-center justify-center bg-[#D1D9E6] rounded-2xl">
+          <svg className="w-8 h-8 text-[#3B4E73]" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+        </div>
+        <p className="text-2xl font-semibold flex-1 text-left">
+          This process is mandatory for all new EPF members from <strong>August 2025</strong>
+        </p>
+      </div>
+    </div>
 
-
-
-</div>
-</div>
-
+    {/* Clickable link below the cards */}
+    <div className="flex justify-center mt-6">
+      <a
+        href="https://www.epfindia.gov.in/site_en/index.php"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-[#3B4E73] hover:text-blue-800 underline text-xl font-bold flex items-center gap-2 transition-colors"
+      >
+        Click here to visit EPFO official website
+      </a>
+    </div>
+  </div>
 </section>
 
 <div className="h-4"></div> {/* Added space */}
