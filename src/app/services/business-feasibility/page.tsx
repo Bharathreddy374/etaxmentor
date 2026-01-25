@@ -71,18 +71,27 @@ const BusinessFeasibility = () => {
             text-align: left; /* Text aligns to left */
         }
 
-        .hero-content {
-            flex: 1;
-            max-width: 600px;
+        .hero-container {
+            max-width: 1400px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
         }
 
-        .hero-image {
+        .hero-text {
+            flex: 1;
+            text-align: left;
+        }
+
+        .hero-image-container {
             flex: 1;
             display: flex;
-            justify-content: center;
+            justify-content: flex-end;
         }
 
-        .hero-image img {
+        .hero-image-container img {
             max-width: 50%; /* Reduced image size */
             height: auto;
             border-radius: 12px;
@@ -242,6 +251,9 @@ const BusinessFeasibility = () => {
             margin-right: 0.5rem;
         }
 
+        .cta-button { display: inline-block; background: white; color: #1e3c72; padding: 1.1rem 2.5rem; border-radius: 8px; text-decoration: none; font-weight: 700; transition: 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        .cta-button:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+
         /* Experience Section */
         .experience-section {
             background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
@@ -356,13 +368,15 @@ const BusinessFeasibility = () => {
 
       {/* Hero Section with Image on Right */}
       <section className="hero">
-        <div className="hero-content">
+        <div className="hero-container">
+          <div className="hero-text">
             <h1>Validate Your Idea Before You Invest!</h1>
             <p>Planning to launch a startup, expand an existing business, or explore new investment opportunities? At eTaxMentor, we offer professional Business Feasibility Study Services to help you assess market viability, financial projections, risks, and regulatory readiness — all in one comprehensive report.</p>
-            <a href="#contact" className="cta-button">Get Started Now</a>
-         </div>
-        <div className="hero-image">
+            <a href="#contact" className="cta-button">Get Your Free Consultation Today</a>
+          </div>
+          <div className="hero-image-container">
             <img src="/advser/img.png" alt="Business Advisory" />
+          </div>
         </div>
       </section>
 

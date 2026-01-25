@@ -223,6 +223,7 @@ const ExitStrategy = () => {
           <div className="experience-text">
             <h2>Maximize Your Business Value</h2>
             <p>The best time to plan your exit is today. Let us help you build a strategic roadmap.</p>
+           <div className="h-4"></div> {/* Added space */}
             <a href="#contact" className="cta-button">Schedule Your Consultation</a>
           </div>
           <div className="experience-image">
