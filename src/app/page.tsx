@@ -226,7 +226,7 @@ export default function HomePage() {
               </div>
 
               <h3 className="text-lg font-bold text-gray-900 mb-4">
-                Access Form 16 Easily
+                 Form 16/16A
               </h3>
 
               <p className="text-gray-600 leading-snug mb-6 text-sm grow">
@@ -236,7 +236,7 @@ export default function HomePage() {
               </p>
 
               <Link
-                href="/dashboard/itr/new"
+                href="/form-16"
                 className="
     inline-flex items-center justify-center gap-2
     min-w-[290px] h-7 px-8

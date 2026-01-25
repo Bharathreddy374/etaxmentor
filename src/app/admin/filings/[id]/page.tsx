@@ -744,7 +744,7 @@ export default function AdminFilingDetailPage({ params }: { params: Promise<{ id
                       {ca.caProfile?.specializations && ca.caProfile.specializations.length > 0 && (
                         <div className="flex flex-wrap gap-1 mt-2">
                           {ca.caProfile.specializations.slice(0, 3).map((spec, i) => (
-                            <Badge key={i} variant="secondary" className="text-xs">
+                            <Badge key={i} variant="info" className="text-xs">
                               {spec}
                             </Badge>
                           ))}

@@ -30,12 +30,11 @@ export const NAV_LINKS = {
     { name: 'Contact', href: '/contact' },
   ],
   services: [
-    { name: 'ITR Filing', href: '/services/itr-filing', description: 'File your income tax returns with expert CA assistance' },
-    { name: 'GST Filing', href: '/services/gst', description: 'GST registration and compliance services' },
-    { name: 'Tax Advisory', href: '/services', description: 'Expert tax consultation and planning' },
-    { name: 'Business Setup', href: '/services', description: 'Company incorporation and registration' },
-    { name: 'Accounting', href: '/services', description: 'Bookkeeping and financial management' },
-    { name: 'Compliance', href: '/services', description: 'ROC filings and statutory compliance' },
+    { name: 'ITR Filing', href: '/services/itr-filing', description: 'Income Tax Return filing for all types' },
+    { name: 'GST Services', href: '/services/gst', description: 'Complete GST compliance solutions' },
+    { name: 'UAN & PF Services', href: '/services/uan-pf', description: 'EPF & UAN assistance' },
+    { name: 'Advisory Services', href: '/services/advisory', description: 'Business & tax advisory' },
+    { name: 'All Services', href: '/services', description: 'View all our services' },
   ],
   footer: {
     information: [
@@ -47,6 +46,10 @@ export const NAV_LINKS = {
     services: [
       { name: 'ITR Filing', href: '/services/itr-filing' },
       { name: 'GST Filing', href: '/services/gst' },
+      { name: 'ITR Filing', href: '/services/itr-filing' },
+      { name: 'GST Filing', href: '/services/gst' },
+      { name: 'Form 16', href: '/services/form-16' },
+      { name: 'UAN-PF', href: '/services/uan-pf' },
       { name: 'All Services', href: '/services' },
     ],
     legal: [

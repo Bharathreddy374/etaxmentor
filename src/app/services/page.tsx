@@ -4,7 +4,8 @@ import Link from 'next/link'
 import { 
   FileText, Calculator, Building2, Shield, Clock, Users, 
   ArrowRight, CheckCircle, FileSearch, Receipt, BadgeCheck,
-  TrendingUp, Briefcase, Scale
+  TrendingUp, Briefcase, Scale, Lightbulb, Wallet, Globe,
+  LineChart, LogOut, FileCheck, DollarSign
 } from 'lucide-react'
 import { Button, Card, CardContent } from '@/components/ui'
 
@@ -44,6 +45,24 @@ const services = [
     pricing: 'Starting at ₹999/month',
     color: 'bg-green-500',
     href: '/services/gst',
+  },
+  {
+    id: 'uan-pf',
+    icon: Wallet,
+    title: 'UAN/PF Services',
+    shortDesc: 'Complete PF & ESI compliance',
+    description: 'End-to-end Provident Fund services including registration, monthly returns, withdrawals, and compliance support.',
+    features: [
+      'PF Registration',
+      'Monthly PF Returns (ECR)',
+      'PF Withdrawal Claims',
+      'UAN Activation',
+      'PF Transfer',
+      'ESI Compliance',
+    ],
+    pricing: 'Starting at ₹499/month',
+    color: 'bg-teal-500',
+    href: '/services/uan-pf',
   },
   {
     id: 'tds-services',
@@ -133,7 +152,7 @@ const services = [
     ],
     pricing: 'Starting at ₹5,999/year',
     color: 'bg-indigo-500',
-    href: '/services',
+    href: '/services/compliance-advisory',
   },
   {
     id: 'legal-services',
@@ -152,6 +171,76 @@ const services = [
     pricing: 'Custom Quote',
     color: 'bg-pink-500',
     href: '/services',
+  },
+  {
+    id: 'tax-advisory',
+    icon: Lightbulb,
+    title: 'Business Advisory',
+    shortDesc: 'Strategic business & tax advisory',
+    description: 'Comprehensive business advisory services including feasibility analysis, compliance guidance, exit strategy, and investment advisory.',
+    features: [
+      'Business Feasibility Analysis',
+      'Compliance & Due Diligence',
+      'Exit & Business Strategy',
+      'FEMA & International Business',
+      'Fundraising Strategies',
+      'Investment Advisory',
+    ],
+    pricing: 'Starting at ₹2,999',
+    color: 'bg-yellow-500',
+    href: '/services/advisory',
+  },
+]
+
+// Advisory sub-services for quick navigation
+const advisoryServices = [
+  {
+    id: 'advisory',
+    icon: Lightbulb,
+    title: 'Advisory Overview',
+    description: 'All business advisory services',
+    href: '/services/advisory',
+    color: 'bg-yellow-500',
+  },
+  {
+    id: 'business-feasibility',
+    icon: LineChart,
+    title: 'Business Feasibility',
+    description: 'Market research & viability analysis',
+    href: '/services/business-feasibility',
+    color: 'bg-blue-500',
+  },
+  {
+    id: 'compliance-advisory',
+    icon: FileCheck,
+    title: 'Compliance Advisory',
+    description: 'Regulatory compliance & risk assessment',
+    href: '/services/compliance-advisory',
+    color: 'bg-green-500',
+  },
+  {
+    id: 'exit-strategy',
+    icon: LogOut,
+    title: 'Exit Strategy',
+    description: 'Business valuation & succession planning',
+    href: '/services/exit-strategy',
+    color: 'bg-purple-500',
+  },
+  {
+    id: 'fema-advisory',
+    icon: Globe,
+    title: 'FEMA Advisory',
+    description: 'Foreign exchange & NRI investments',
+    href: '/services/fema-advisory',
+    color: 'bg-cyan-500',
+  },
+  {
+    id: 'fundraising-advisory',
+    icon: DollarSign,
+    title: 'Fundraising Advisory',
+    description: 'Investor pitch & funding structure',
+    href: '/services/fundraising-advisory',
+    color: 'bg-orange-500',
   },
 ]
 
@@ -281,6 +370,47 @@ export default function ServicesPage() {
                   <h3 className="text-lg font-bold text-gray-900 mb-2">{item.title}</h3>
                   <p className="text-gray-600 text-sm">{item.description}</p>
                 </div>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Advisory Services Quick Links */}
+      <section className="py-16 bg-gray-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <span className="text-[#F59E0B] font-semibold text-sm uppercase tracking-wider">
+              Business Advisory
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-4">
+              Strategic Advisory Services
+            </h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Expert guidance for business decisions, compliance, and growth strategies.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {advisoryServices.map((service) => {
+              const Icon = service.icon
+              return (
+                <Link key={service.id} href={service.href}>
+                  <Card className="group hover:shadow-lg hover:border-[#F59E0B] transition-all duration-300 cursor-pointer h-full">
+                    <CardContent className="p-6 flex items-start gap-4">
+                      <div className={`w-12 h-12 ${service.color} rounded-lg flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform`}>
+                        <Icon className="w-6 h-6 text-white" />
+                      </div>
+                      <div>
+                        <h3 className="text-lg font-bold text-gray-900 mb-1 group-hover:text-[#F59E0B] transition-colors">
+                          {service.title}
+                        </h3>
+                        <p className="text-gray-600 text-sm">{service.description}</p>
+                      </div>
+                      <ArrowRight className="w-5 h-5 text-gray-400 group-hover:text-[#F59E0B] group-hover:translate-x-1 transition-all ml-auto shrink-0" />
+                    </CardContent>
+                  </Card>
+                </Link>
               )
             })}
           </div>
