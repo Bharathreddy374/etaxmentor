@@ -1,0 +1,913 @@
+// This is your Prisma schema file
+// https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../node_modules/.prisma/client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ==================== USER MANAGEMENT ====================
+
+enum UserRole {
+  ADMIN
+  USER
+  CA_EXPERT
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+  PENDING_VERIFICATION
+}
+
+model User {
+  id                String      @id @default(cuid())
+  email             String      @unique
+  phone             String?     @unique
+  name              String
+  role              UserRole    @default(USER)
+  status            UserStatus  @default(PENDING_VERIFICATION)
+  emailVerified     DateTime?
+  phoneVerified     DateTime?
+  image             String?
+  
+  // Two-factor authentication
+  twoFactorEnabled  Boolean     @default(false)
+  twoFactorSecret   String?
+  
+  // Relationships
+  password          Password?
+  sessions          Session[]
+  documents         Document[]
+  transactions      Transaction[]
+  logs              ActivityLog[]
+  itrFilings        ITRFiling[]
+  gstFilings        GSTFiling[]
+  
+  // Section-wise access
+  accessPermissions AccessPermission[]
+  
+  // New relationships
+  tickets           Ticket[]
+  notifications     Notification[]
+  caProfile         CAProfile?
+  bankDetails       BankDetails?
+  idDocuments       IdDocument[]
+  documentRequests        DocumentRequest[] @relation("UserDocumentRequests")
+  caDocumentRequests      DocumentRequest[] @relation("CADocumentRequests")
+  
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+  
+  @@index([email])
+  @@index([phone])
+  @@index([role])
+}
+
+// ==================== BANK DETAILS ====================
+
+model BankDetails {
+  id              String    @id @default(cuid())
+  userId          String    @unique
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  bankName        String
+  accountNumber   String
+  ifscCode        String
+  accountType     String    @default("SAVINGS") // SAVINGS, CURRENT
+  accountHolder   String
+  branchName      String?
+  upiId           String?
+  
+  // Verification status
+  isVerified      Boolean   @default(false)
+  verifiedAt      DateTime?
+  
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  
+  @@index([userId])
+}
+
+// ==================== ID DOCUMENTS ====================
+
+enum IdDocumentType {
+  PAN_CARD
+  AADHAAR_CARD
+  PASSPORT
+  DRIVING_LICENSE
+  VOTER_ID
+  GST_CERTIFICATE
+  BUSINESS_REGISTRATION
+  FORM_16
+  TAN_CARD
+  EMPLOYEE_ID_CARD
+}
+
+enum IdDocumentStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+model IdDocument {
+  id              String            @id @default(cuid())
+  userId          String
+  user            User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  type            IdDocumentType
+  documentNumber  String?           // PAN number, Aadhaar number, etc.
+  fileName        String
+  originalName    String
+  mimeType        String
+  size            Int
+  path            String
+  
+  // Validity dates
+  issueDate       DateTime?
+  expiryDate      DateTime?
+  
+  // Verification
+  status          IdDocumentStatus  @default(PENDING)
+  verifiedBy      String?
+  verifiedAt      DateTime?
+  rejectionReason String?
+  
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  
+  @@index([userId])
+  @@index([type])
+  @@unique([userId, type])
+}
+
+model Password {
+  id              String    @id @default(cuid())
+  hash            String
+  userId          String    @unique
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Password history for security
+  previousHashes  String[]
+  lastChanged     DateTime  @default(now())
+  mustChange      Boolean   @default(false)
+  
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model Session {
+  id            String   @id @default(cuid())
+  sessionToken  String   @unique
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expires       DateTime
+  ipAddress     String?
+  userAgent     String?
+  
+  createdAt     DateTime @default(now())
+  
+  @@index([userId])
+}
+// ...existing code...
+
+model ContactSubmission {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String?
+  message   String   @db.Text
+  status    String   @default("PENDING") // PENDING, REVIEWED, RESOLVED
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("contact_submissions")
+}
+
+// ...existing code...
+model VerificationToken {
+  id         String   @id @default(cuid())
+  identifier String   // email or phone
+  token      String   @unique
+  type       String   // EMAIL_VERIFY, PHONE_VERIFY, PASSWORD_RESET, TWO_FACTOR
+  expires    DateTime
+  
+  createdAt  DateTime @default(now())
+  
+  @@unique([identifier, token])
+}
+
+// ==================== ACCESS CONTROL ====================
+
+enum SectionType {
+  ITR_FILING
+  GST_FILING
+  FORM_16
+  UAN_EPFO
+  TAX_NOTICE
+  ADVANCE_TAX
+  ADMIN_PANEL
+  USER_MANAGEMENT
+  REPORTS
+  DOCUMENTS
+}
+
+model AccessPermission {
+  id          String      @id @default(cuid())
+  userId      String
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  section     SectionType
+  canView     Boolean     @default(false)
+  canCreate   Boolean     @default(false)
+  canEdit     Boolean     @default(false)
+  canDelete   Boolean     @default(false)
+  
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  
+  @@unique([userId, section])
+  @@index([userId])
+}
+
+// ==================== DOCUMENTS ====================
+
+enum DocumentType {
+  PAN_CARD
+  AADHAAR
+  FORM_16
+  FORM_26AS
+  AIS_TIS
+  BANK_STATEMENT
+  INVESTMENT_PROOF
+  SALARY_SLIP
+  CAPITAL_GAINS
+  RENTAL_AGREEMENT
+  LOAN_CERTIFICATE
+  GST_CERTIFICATE
+  OTHER
+}
+
+enum DocumentStatus {
+  UPLOADED
+  VERIFIED
+  REJECTED
+  PROCESSING
+}
+
+model Document {
+  id            String          @id @default(cuid())
+  userId        String
+  user          User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  fileName      String
+  originalName  String
+  mimeType      String
+  size          Int
+  path          String
+  type          DocumentType
+  status        DocumentStatus  @default(UPLOADED)
+  
+  // For financial year tracking
+  financialYear String?
+  assessmentYear String?
+  
+  // Verification
+  verifiedBy    String?
+  verifiedAt    DateTime?
+  rejectionReason String?
+  
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  
+  @@index([userId])
+  @@index([type])
+  @@index([financialYear])
+}
+
+// ==================== TRANSACTIONS ====================
+
+enum TransactionStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+  REFUNDED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  RAZORPAY
+  UPI
+  NET_BANKING
+  CARD
+  WALLET
+}
+
+enum ServiceType {
+  ITR_BASIC
+  ITR_STANDARD
+  ITR_PREMIUM
+  ITR_ENTERPRISE
+  GST_FILING
+  GST_RETURN
+  FORM_16_GENERATION
+  TAX_CONSULTATION
+  CA_ASSISTANCE
+  OTHER
+}
+
+model Transaction {
+  id              String            @id @default(cuid())
+  userId          String
+  user            User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Payment details
+  amount          Decimal           @db.Decimal(10, 2)
+  currency        String            @default("INR")
+  status          TransactionStatus @default(PENDING)
+  paymentMethod   PaymentMethod?
+  
+  // Service details
+  serviceType     ServiceType
+  serviceName     String
+  description     String?
+  
+  // Gateway details
+  gatewayId       String?           @unique
+  gatewayResponse Json?
+  
+  // Invoice
+  invoiceNumber   String?           @unique
+  invoiceUrl      String?
+  
+  // Refund info
+  refundAmount    Decimal?          @db.Decimal(10, 2)
+  refundReason    String?
+  refundedAt      DateTime?
+  
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  completedAt     DateTime?
+  
+  @@index([userId])
+  @@index([status])
+  @@index([serviceType])
+}
+
+// ==================== ITR FILING ====================
+
+enum ITRType {
+  ITR1
+  ITR2
+  ITR3
+  ITR4
+  ITR5
+  ITR6
+  ITR7
+}
+
+enum FilingStatus {
+  DRAFT
+  DOCUMENTS_PENDING
+  UNDER_REVIEW
+  CA_ASSIGNED
+  PROCESSING
+  VERIFICATION_PENDING
+  FILED
+  ACKNOWLEDGED
+  REFUND_INITIATED
+  COMPLETED
+  REJECTED
+}
+
+model ITRFiling {
+  id                String        @id @default(cuid())
+  userId            String
+  user              User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Filing details
+  itrType           ITRType
+  filingType        String?       @default("ITR")  // For CA display purposes
+  financialYear     String
+  assessmentYear    String
+  status            FilingStatus  @default(DRAFT)
+  
+  // Personal details
+  pan               String?
+  aadhaar           String?
+  
+  // Income details
+  totalIncome       Decimal?      @db.Decimal(15, 2)
+  grossIncome       Decimal?      @db.Decimal(15, 2)
+  taxableIncome     Decimal?      @db.Decimal(15, 2)
+  totalDeductions   Decimal?      @db.Decimal(15, 2)
+  taxPayable        Decimal?      @db.Decimal(15, 2)
+  taxPaid           Decimal?      @db.Decimal(15, 2)  // TDS + Advance Tax
+  tdsDeducted       Decimal?      @db.Decimal(15, 2)
+  refundDue         Decimal?      @db.Decimal(15, 2)
+  
+  // Filing acknowledgment
+  acknowledgmentNo  String?
+  acknowledgementNumber String?   // Alternative field name for CA
+  submittedAt       DateTime?     // When client submitted for review
+  filedAt           DateTime?
+  
+  // CA assignment
+  assignedCAId      String?
+  assignedAt        DateTime?
+  
+  // CA Notes
+  caNotes           String?       @db.Text  // Notes visible to client
+  internalNotes     String?       @db.Text  // Private CA notes
+  
+  // Form data (JSON for flexibility)
+  formData          Json?
+  remarks           String?
+  
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  
+  @@index([userId])
+  @@index([financialYear])
+  @@index([status])
+  @@index([assignedCAId])
+}
+
+// ==================== GST FILING ====================
+
+enum GSTReturnType {
+  GSTR1
+  GSTR3B
+  GSTR4
+  GSTR9
+  GSTR9C
+}
+
+model GSTFiling {
+  id              String          @id @default(cuid())
+  userId          String
+  user            User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  gstin           String
+  tradeName       String?
+  returnType      GSTReturnType
+  period          String          // e.g., "Jan-2026", "Q1-2026"
+  financialYear   String
+  status          FilingStatus    @default(DRAFT)
+  
+  // Amounts
+  totalSales      Decimal?        @db.Decimal(15, 2)
+  totalPurchases  Decimal?        @db.Decimal(15, 2)
+  igst            Decimal?        @db.Decimal(15, 2)
+  cgst            Decimal?        @db.Decimal(15, 2)
+  sgst            Decimal?        @db.Decimal(15, 2)
+  itcClaimed      Decimal?        @db.Decimal(15, 2)
+  taxPayable      Decimal?        @db.Decimal(15, 2)
+  
+  // Filing details
+  acknowledgmentNo String?
+  filedAt         DateTime?
+  
+  // CA assignment (matching ITRFiling fields)
+  assignedCAId    String?
+  assignedAt      DateTime?
+  submittedAt     DateTime?       // When client submitted for review
+  
+  // CA Notes
+  caNotes         String?         @db.Text  // Notes visible to client
+  internalNotes   String?         @db.Text  // Private CA notes
+  
+  // Form data
+  formData        Json?
+  remarks         String?
+  
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  
+  @@index([userId])
+  @@index([gstin])
+  @@index([period])
+  @@index([assignedCAId])
+}
+
+// ==================== ACTIVITY LOGS ====================
+
+enum LogAction {
+  LOGIN
+  LOGOUT
+  LOGIN_FAILED
+  PASSWORD_CHANGE
+  PROFILE_UPDATE
+  DOCUMENT_UPLOAD
+  DOCUMENT_DELETE
+  ITR_CREATE
+  ITR_SUBMIT
+  GST_CREATE
+  GST_SUBMIT
+  PAYMENT_INITIATED
+  PAYMENT_COMPLETED
+  PAYMENT_FAILED
+  ADMIN_ACTION
+  PERMISSION_CHANGE
+  TWO_FACTOR_ENABLED
+  TWO_FACTOR_DISABLED
+}
+
+model ActivityLog {
+  id          String    @id @default(cuid())
+  userId      String?
+  user        User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  
+  action      LogAction
+  description String
+  metadata    Json?
+  
+  ipAddress   String?
+  userAgent   String?
+  
+  createdAt   DateTime  @default(now())
+  
+  @@index([userId])
+  @@index([action])
+  @@index([createdAt])
+}
+
+// ==================== CONTACT & INQUIRIES ====================
+
+enum InquiryStatus {
+  NEW
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+model ContactInquiry {
+  id          String        @id @default(cuid())
+  name        String
+  email       String
+  phone       String?
+  subject     String
+  message     String        
+  status      InquiryStatus @default(NEW)
+  
+  assignedTo  String?
+  resolvedAt  DateTime?
+  response    String?       
+  
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  
+  @@index([email])
+  @@index([status])
+}
+
+// ==================== NEWSLETTER ====================
+
+model NewsletterSubscriber {
+  id          String    @id @default(cuid())
+  email       String    @unique
+  isActive    Boolean   @default(true)
+  
+  subscribedAt DateTime @default(now())
+  unsubscribedAt DateTime?
+}
+
+// ==================== PRICING PLANS ====================
+
+model PricingPlan {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String?
+  price       Decimal  @db.Decimal(10, 2)
+  originalPrice Decimal? @db.Decimal(10, 2)
+  currency    String   @default("INR")
+  features    String[]
+  serviceType ServiceType
+  isActive    Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ==================== BLOG ====================
+
+model BlogPost {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  excerpt     String?
+  content     String
+  coverImage  String?
+  author      String
+  tags        String[]
+  isPublished Boolean  @default(false)
+  publishedAt DateTime?
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@index([slug])
+  @@index([isPublished])
+}
+
+// ==================== FAQ ====================
+
+model FAQ {
+  id          String   @id @default(cuid())
+  question    String
+  answer      String
+  category    String?
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ==================== SUPPORT TICKETS ====================
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  WAITING_FOR_CUSTOMER
+  RESOLVED
+  CLOSED
+}
+
+enum TicketPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum TicketCategory {
+  GENERAL
+  TECHNICAL
+  BILLING
+  ITR_FILING
+  GST_FILING
+  DOCUMENT
+  REFUND
+  OTHER
+}
+
+model Ticket {
+  id          String          @id @default(cuid())
+  ticketNo    String          @unique @default(cuid())
+  userId      String
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  subject     String
+  description String          @db.Text
+  category    TicketCategory  @default(GENERAL)
+  priority    TicketPriority  @default(MEDIUM)
+  status      TicketStatus    @default(OPEN)
+  
+  // Assignment
+  assignedTo  String?
+  
+  // Resolution
+  resolvedAt  DateTime?
+  resolution  String?         @db.Text
+  
+  // Relationships
+  messages    TicketMessage[]
+  
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  
+  @@index([userId])
+  @@index([status])
+  @@index([ticketNo])
+}
+
+model TicketMessage {
+  id          String   @id @default(cuid())
+  ticketId    String
+  ticket      Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  
+  senderId    String
+  senderType  String   // USER, ADMIN, CA_EXPERT, SYSTEM
+  message     String   @db.Text
+  attachments String[]
+  
+  createdAt   DateTime @default(now())
+  
+  @@index([ticketId])
+}
+
+// ==================== NOTIFICATIONS ====================
+
+enum NotificationType {
+  INFO
+  SUCCESS
+  WARNING
+  ERROR
+  FILING_UPDATE
+  PAYMENT
+  DOCUMENT
+  TICKET
+  SYSTEM
+}
+
+model Notification {
+  id          String           @id @default(cuid())
+  userId      String
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  title       String
+  message     String           @db.Text
+  type        NotificationType @default(INFO)
+  
+  // Link to related entity
+  entityType  String?          // FILING, PAYMENT, TICKET, DOCUMENT
+  entityId    String?
+  actionUrl   String?
+  
+  isRead      Boolean          @default(false)
+  readAt      DateTime?
+  
+  createdAt   DateTime         @default(now())
+  
+  @@index([userId])
+  @@index([isRead])
+}
+
+// ==================== CA EXPERT PROFILE ====================
+
+model CAProfile {
+  id                String   @id @default(cuid())
+  userId            String   @unique
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Professional Info
+  membershipNumber  String?  @unique  // ICAI Membership Number
+  qualification     String?
+  experience        Int      @default(0)  // Years of experience
+  specializations   String[]
+  bio               String?  @db.Text
+  
+  // Practice Details
+  firmName          String?
+  firmAddress       String?
+  
+  // Ratings & Reviews
+  rating            Float    @default(0)
+  totalReviews      Int      @default(0)
+  totalClients      Int      @default(0)
+  completedFilings  Int      @default(0)
+  
+  // Availability
+  isAvailable       Boolean  @default(true)
+  maxActiveClients  Int      @default(50)
+  
+  // Commission Settings
+  commissionRate    Float    @default(70)  // Percentage CA earns
+  
+  // Verification
+  isVerified        Boolean  @default(false)
+  verifiedAt        DateTime?
+  verifiedBy        String?
+  
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+// ==================== CA APPOINTMENTS ====================
+
+enum AppointmentStatus {
+  SCHEDULED
+  CONFIRMED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+model Appointment {
+  id            String            @id @default(cuid())
+  
+  // Participants
+  caId          String
+  clientId      String
+  
+  // Schedule
+  scheduledAt   DateTime
+  duration      Int               @default(30)  // Minutes
+  
+  // Details
+  purpose       String
+  notes         String?           @db.Text
+  meetingLink   String?           // For video calls
+  
+  status        AppointmentStatus @default(SCHEDULED)
+  
+  // Completion
+  completedAt   DateTime?
+  summary       String?           @db.Text
+  
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  
+  @@index([caId])
+  @@index([clientId])
+  @@index([scheduledAt])
+}
+
+// ==================== CA EARNINGS ====================
+
+enum EarningStatus {
+  PENDING
+  APPROVED
+  PAID
+  CANCELLED
+}
+
+model CAEarning {
+  id            String        @id @default(cuid())
+  caId          String
+  
+  // Source
+  filingType    String        // ITR, GST
+  filingId      String
+  clientId      String
+  
+  // Amounts
+  serviceAmount Float         // Total service charge
+  commission    Float         // CA's share
+  platformFee   Float         // Platform's share
+  
+  status        EarningStatus @default(PENDING)
+  
+  // Payment
+  paidAt        DateTime?
+  paymentRef    String?
+  
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  
+  @@index([caId])
+  @@index([status])
+}
+
+// ==================== DOCUMENT REQUESTS ====================
+
+enum DocumentRequestStatus {
+  PENDING
+  UPLOADED
+  CANCELLED
+}
+
+model DocumentRequest {
+  id            String                @id @default(cuid())
+  
+  // The client who needs to upload the document
+  userId        String
+  user          User                  @relation("UserDocumentRequests", fields: [userId], references: [id], onDelete: Cascade)
+  
+  // The CA who requested the document
+  requestedById String
+  requestedBy   User                  @relation("CADocumentRequests", fields: [requestedById], references: [id], onDelete: Cascade)
+  
+  // Document details
+  documentType  String
+  message       String?               @db.Text
+  
+  status        DocumentRequestStatus @default(PENDING)
+  
+  // When uploaded
+  documentId    String?               // Link to uploaded document
+  uploadedAt    DateTime?
+  
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
+  
+  @@index([userId])
+  @@index([requestedById])
+  @@index([status])
+}
+
+// ==================== PLATFORM SETTINGS ====================
+
+model PlatformSetting {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  value       String   @db.Text
+  type        String   @default("string")  // string, number, boolean, json
+  category    String   @default("general")
+  description String?
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@index([category])
+}
