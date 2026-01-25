@@ -1,8 +1,50 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 
 const FundraisingAdvisory = () => {
+  const [fileName, setFileName] = useState('');
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      setFileName(e.target.files[0].name);
+    } else {
+      setFileName('');
+    }
+  };
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    setIsSubmitted(true);
+    
+    setTimeout(() => {
+      setIsSubmitted(false);
+      setFileName('');
+      form.reset();
+    }, 5000);
+  };
+
+  if (isSubmitted) {
+    return (
+      <div style={{
+        position: 'fixed', top: 0, left: 0, width: '100%', height: '100%',
+        backgroundColor: 'rgba(0, 0, 0, 0.7)', display: 'flex',
+        justifyContent: 'center', alignItems: 'center', zIndex: 9999
+      }}>
+        <div style={{
+          backgroundColor: 'white', padding: '2rem', borderRadius: '8px',
+          textAlign: 'center', maxWidth: '500px', width: '90%'
+        }}>
+          <h2 style={{ color: '#1e3c72', marginBottom: '1rem' }}>Thank You for Your Message!</h2>
+          <p>We've received your inquiry and will get back to you shortly.</p>
+          <p style={{ marginTop: '1rem', fontSize: '0.9rem', color: '#666' }}>Redirecting...</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <>
       <style>{`
@@ -18,152 +60,63 @@ const FundraisingAdvisory = () => {
             line-height: 1.6;
         }
 
-        /* Header Styles */
-        header {
-            background: white;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        nav {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 3rem;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-        }
-
-        .logo-icon {
-            background: #1e3c72;
-            color: white;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 1.2rem;
-        }
-
-        .logo-text h1 {
-            color: #1e3c72;
-            font-size: 1.5rem;
-        }
-
-        .logo-text p {
-            color: #666;
-            font-size: 0.85rem;
-        }
-
-        .nav-menu {
-            display: flex;
-            list-style: none;
-            gap: 2.5rem;
-            align-items: center;
-        }
-
-        .nav-menu > li {
-            position: relative;
-        }
-
-        .nav-menu > li > a {
-            text-decoration: none;
-            color: #333;
-            font-weight: 500;
-            font-size: 1rem;
-            padding: 0.5rem 0;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            transition: color 0.3s;
-        }
-
-        .nav-menu > li > a:hover {
-            color: #1e3c72;
-        }
-
-        .arrow {
-            font-size: 0.7rem;
-            transition: transform 0.3s;
-        }
-
-        .dropdown {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            background: white;
-            min-width: 300px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-            border-radius: 8px;
-            padding: 1rem 0;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(-10px);
-            transition: all 0.3s ease;
-            margin-top: 0.5rem;
-            list-style: none;
-        }
-
-        .nav-menu > li:hover .dropdown {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-
-        .nav-menu > li:hover .arrow {
-            transform: rotate(180deg);
-        }
-
-        .dropdown li a {
-            display: block;
-            padding: 0.75rem 1.5rem;
-            color: #333;
-            text-decoration: none;
-            transition: all 0.3s;
-            border-left: 3px solid transparent;
-        }
-
-        .dropdown li a:hover {
-            background: #f5f7fa;
-            border-left-color: #1e3c72;
-            color: #1e3c72;
-        }
-
-        /* Hero Section */
+        /* --- UPDATED HERO SECTION --- */
         .hero {
             background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
             color: white;
-            padding: 6rem 2rem 4rem;
-            text-align: center;
+            padding: 6rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 600px;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .hero-content {
+            flex: 1.2;
+            text-align: left;
         }
 
         .hero h1 {
             font-size: 3rem;
             margin-bottom: 1.5rem;
             font-weight: 700;
+            line-height: 1.2;
             color: white;
         }
 
         .hero p {
-            font-size: 1.25rem;
-            max-width: 900px;
-            margin: 0 auto 2.5rem;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin-bottom: 2.5rem;
             line-height: 1.8;
             opacity: 0.95;
             color: white;
         }
 
+        .hero-image-wrapper {
+            flex: 0.8;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        /* --- REST OF THE STYLES --- */
         .cta-button {
             display: inline-block;
             background: white;
@@ -182,419 +135,182 @@ const FundraisingAdvisory = () => {
             box-shadow: 0 6px 20px rgba(0,0,0,0.3);
         }
 
-        /* Services Overview */
-        .services-overview {
-            background: #f8f9fa;
-            padding: 4rem 2rem;
-            text-align: center;
-        }
+        .services-overview { background: #f8f9fa; padding: 4rem 2rem; text-align: center; }
+        .services-overview h2 { font-size: 2.5rem; color: #1e3c72; margin-bottom: 1rem; }
 
-        .services-overview h2 {
-            font-size: 2.5rem;
-            color: #1e3c72;
-            margin-bottom: 1rem;
-        }
+        .why-section { max-width: 1400px; margin: 0 auto; padding: 5rem 2rem; }
+        .why-section h2 { font-size: 2.5rem; color: #1e3c72; margin-bottom: 1.5rem; text-align: center; }
+        .why-section > p { font-size: 1.1rem; text-align: center; max-width: 900px; margin: 0 auto 4rem; color: #555; line-height: 1.8; }
 
-        /* Why Section */
-        .why-section {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 5rem 2rem;
-        }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; margin-top: 3rem; }
+        .service-card { background: white; padding: 2.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: all 0.3s; border-top: 4px solid #1e3c72; }
+        .service-card:hover { transform: translateY(-8px); box-shadow: 0 8px 30px rgba(0,0,0,0.15); }
+        .service-card h3 { color: #1e3c72; font-size: 1.5rem; margin-bottom: 1rem; }
+        .service-card p { color: #666; line-height: 1.8; }
 
-        .why-section h2 {
-            font-size: 2.5rem;
-            color: #1e3c72;
-            margin-bottom: 1.5rem;
-            text-align: center;
-        }
+        .why-choose { max-width: 1400px; margin: 0 auto; padding: 5rem 2rem; }
+        .why-choose h2 { font-size: 2.5rem; color: #1e3c72; margin-bottom: 1.5rem; text-align: center; }
+        .why-choose-container { display: flex; align-items: center; justify-content: space-between; gap: 50px; }
+        .why-choose-text { flex: 1; }
+        .why-choose-image { flex: 1; display: flex; justify-content: flex-end; }
+        .why-choose-image img { max-width: 70%; height: auto; border-radius: 12px; }
+        .features-list { max-width: 800px; margin: 0 auto; }
+        .features-list ul { list-style: none; padding: 0; }
+        .features-list li { background: white; padding: 1.5rem; margin-bottom: 1rem; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-left: 4px solid #1e3c72; font-size: 1.05rem; color: #555; }
 
-        .why-section > p {
-            font-size: 1.1rem;
-            text-align: center;
-            max-width: 900px;
-            margin: 0 auto 4rem;
-            color: #555;
-            line-height: 1.8;
-        }
+        .experience-section { background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%); color: white; padding: 5rem 2rem; }
+        .experience-container { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 50px; }
+        .experience-text { flex: 1; text-align: left; }
+        .experience-image { flex: 1; display: flex; justify-content: flex-end; }
+        .experience-image img { max-width: 70%; height: auto; border-radius: 12px; }
+        .experience-section h2 { font-size: 2.5rem; margin-bottom: 1.5rem; color: white; }
+        .text-3xl-white { font-size: 3rem !important; color: white !important; margin-bottom: 1.5rem; }
 
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2.5rem;
-            margin-top: 3rem;
-        }
-
-        .service-card {
-            background: white;
-            padding: 2.5rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            transition: all 0.3s;
-            border-top: 4px solid #1e3c72;
-        }
-
-        .service-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
-        }
-
-        .service-card h3 {
-            color: #1e3c72;
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .service-card p {
-            color: #666;
-            line-height: 1.8;
-        }
-
-        /* Why Choose Section */
-        .why-choose {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 5rem 2rem;
-        }
-
-        .why-choose h2 {
-            font-size: 2.5rem;
-            color: #1e3c72;
-            margin-bottom: 1.5rem;
-            text-align: center;
-        }
-
-        .why-choose p {
-            font-size: 1.1rem;
-            text-align: center;
-            max-width: 900px;
-            margin: 0 auto 3rem;
-            color: #555;
-            line-height: 1.8;
-        }
-
-        .features-list {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .features-list ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .features-list li {
-            background: white;
-            padding: 1.5rem;
-            margin-bottom: 1rem;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            border-left: 4px solid #1e3c72;
-            font-size: 1.05rem;
-            color: #555;
-        }
-
-        .features-list li::before {
-            content: "✓ ";
-            color: #4ade80;
-            font-weight: bold;
-            margin-right: 0.5rem;
-        }
-
-        /* Experience Section */
-        .experience-section {
-            background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
-            color: white;
-            padding: 5rem 2rem;
-            text-align: center;
-        }
-
-        .experience-section h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
-            color: white;
-        }
-
-        .experience-section p {
-            font-size: 1.2rem;
-            margin-bottom: 2.5rem;
-            opacity: 0.95;
-            color: white;
-        }
-
-        /* CONTACT FORM SECTION */
-        .contact-form-section {
-            background-color: #f0f7ff;
-            padding: 5rem 3rem;
-            display: flex;
-            justify-content: center;
-        }
-
-        .contact-container {
-            max-width: 1100px;
-            width: 100%;
-        }
-
-        .contact-header h2 {
-            color: #3b4b6b;
-            font-size: 1.8rem;
-            margin-bottom: 1rem;
-            font-weight: 600;
-        }
-
-        .contact-header p {
-            color: #5a6b8a;
-            margin-bottom: 2.5rem;
-            max-width: 900px;
-            font-size: 1.1rem;
-            line-height: 1.5;
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .input-field {
-            width: 100%;
-            padding: 1rem;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            font-size: 1rem;
-            outline: none;
-            background: white;
-        }
-
-        .label-text {
-            display: block;
-            color: #3b4b6b;
-            margin-bottom: 0.5rem;
-            font-size: 1.1rem;
-            font-weight: 500;
-        }
-
-        .textarea-field {
-            width: 100%;
-            padding: 1rem;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            min-height: 150px;
-            margin-bottom: 1.5rem;
-            resize: vertical;
-            font-family: inherit;
-        }
-
-        /* FILE UPLOAD STYLING */
-        .file-upload-container {
-            margin-bottom: 2rem;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .choose-file-btn {
-            display: inline-block;
-            padding: 10px 20px;
-            background-color: #ffffff;
-            color: #1e3c72;
-            border: 2px solid #1e3c72;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            text-align: center;
-            width: fit-content;
-            transition: all 0.3s ease;
-        }
-
-        .choose-file-btn:hover {
-            background-color: #1e3c72;
-            color: #ffffff;
-        }
-
-        .file-input-hidden {
-            display: none;
-        }
-
-        .submit-btn {
-            background-color: #0066ff;
-            color: white;
-            padding: 0.9rem 2.2rem;
-            border: none;
-            border-radius: 6px;
-            font-weight: 500;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: background 0.3s ease;
-        }
-
-        .submit-btn:hover {
-            background-color: #0052cc;
-        }
+        .contact-form-section { background-color: #f0f7ff; padding: 5rem 3rem; display: flex; justify-content: center; }
+        .contact-container { max-width: 1100px; width: 100%; }
+        .form-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 1.5rem; }
+        .input-field, .textarea-field { width: 100%; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 1rem; outline: none; background: white; }
+        .choose-file-btn { display: inline-block; padding: 10px 20px; background-color: #ffffff; color: #1e3c72; border: 2px solid #1e3c72; border-radius: 6px; font-weight: 600; cursor: pointer; text-align: center; width: fit-content; }
+        .file-input-hidden { display: none; }
+        .submit-btn { background-color: #0066ff; color: white; padding: 0.9rem 2.2rem; border: none; border-radius: 6px; font-weight: 500; font-size: 1.1rem; cursor: pointer; }
 
         @media (max-width: 968px) {
-            nav { flex-direction: column; gap: 1rem; padding: 1.5rem; }
-            .nav-menu { flex-direction: column; gap: 1rem; }
+            .hero-container { flex-direction: column; text-align: center; }
+            .hero-content { text-align: center; }
+            .hero p { margin: 0 auto 2.5rem; }
+            .hero-image-wrapper { justify-content: center; }
             .form-row { grid-template-columns: 1fr; }
-            .hero h1 { font-size: 2rem; }
-            .services-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.2rem; }
         }
       `}</style>
 
-      <header>
-        <nav>
-          <div className="logo">
-            <div className="logo-icon">eT</div>
-            <div className="logo-text">
-              <h1>eTaxMentor</h1>
-              <p>Expert Tax Solutions</p>
-            </div>
-          </div>
-          
-          <ul className="nav-menu">
-            <li><a href="/">Home</a></li>
-            <li>
-              <a href="#advisory">
-                Advisory Services
-                <span className="arrow">▼</span>
-              </a>
-              <ul className="dropdown">
-                <li><a href="/business-feasibility">Business Feasibility & Financial Projections</a></li>
-                <li><a href="/compliance-advisory">Compliance & Due Diligence Advisory</a></li>
-                <li><a href="/exit-strategy">Exit & Business Strategy Structuring</a></li>
-                <li><a href="/fema-advisory">FEMA & International Business Advisory</a></li>
-                <li><a href="/fundraising-advisory">Fundraising Strategies & Investment Advisory</a></li>
-              </ul>
-            </li>
-            <li>
-              <a href="#cfo">
-                CFO Services
-                <span className="arrow">▼</span>
-              </a>
-              <ul className="dropdown">
-                <li><a href="/cfo-service-1">Service 1</a></li>
-                <li><a href="/cfo-service-2">Service 2</a></li>
-              </ul>
-            </li>
-            <li>
-              <a href="#tax">
-                Tax Services
-                <span className="arrow">▼</span>
-              </a>
-              <ul className="dropdown">
-                <li><a href="/tax-service-1">Service 1</a></li>
-                <li><a href="/tax-service-2">Service 2</a></li>
-              </ul>
-            </li>
-            <li><a href="/itr-filing">ITR Filing</a></li>
-          </ul>
-        </nav>
-      </header>
-
+      {/* --- REVISED HERO SECTION --- */}
       <section className="hero">
-        <h1>Fundraising Strategies & Investment Advisory</h1>
-        <p>Looking to secure funding for your startup or scale your business with strategic investment? At eTaxMentor, we provide comprehensive fundraising strategies and investment advisory services to help entrepreneurs, startups, and growing businesses attract investors, structure deals, and raise capital efficiently to fuel sustainable growth.</p>
+        <div className="hero-container">
+          <div className="hero-content">
+            <h1>Fundraising Strategies & Investment Advisory</h1>
+            <p>
+              Looking to secure funding for your startup or scale your business with strategic investment? 
+              At eTaxMentor, we provide comprehensive fundraising strategies and investment advisory services 
+              to help you attract investors, structure deals, and raise capital efficiently.
+            </p>
+            <a href="#contact" className="cta-button">Free Fundraising Consultation</a>
+          </div>
+
+          <div className="hero-image-wrapper">
+            {/* Asset mapped from public directory */}
+            <img src="/advser/img2.png" alt="Fundraising and Investment Strategy" />
+          </div>
+        </div>
       </section>
 
+      {/* --- SERVICES OVERVIEW --- */}
       <section className="services-overview">
         <h2>Our Fundraising & Investment Services</h2>
       </section>
 
       <section className="why-section">
         <h2>Why Strategic Fundraising Planning is Essential</h2>
-        <p>Raising capital is more than just securing money—it's about inviting the right partners into your business, maintaining control, and setting a foundation for long-term success. Poor fundraising decisions can lead to unfavorable terms, diluted ownership, and strategic misalignment. Our expert advisors help you navigate the entire fundraising journey with clarity, preparation, and strategic conviction.</p>
+        <p>Raising capital is more than just securing money—it's about inviting the right partners into your business. Poor decisions can lead to unfavorable terms and diluted ownership. Our experts help you navigate the journey with preparation and strategic conviction.</p>
 
         <div className="services-grid">
           <div className="service-card">
             <h3>Fundraising Strategy & Planning</h3>
-            <p>Comprehensive fundraising roadmaps tailored to your business stage, growth goals, and capital needs. We help you determine optimal funding types, timing, and amounts while developing compelling narratives that resonate with investors and secure the best terms.</p>
+            <p>Comprehensive fundraising roadmaps tailored to your stage and goals. We determine optimal funding types while developing narratives that resonate with investors.</p>
           </div>
           <div className="service-card">
-            <h3>Investor-Ready Pitch Decks & Business Plans</h3>
-            <p>Professional pitch deck creation and business plan development that clearly communicates your vision, market opportunity, traction, and financial projections. We distill complex business models into compelling stories that capture investor attention and drive funding decisions.</p>
+            <h3>Investor-Ready Pitch Decks</h3>
+            <p>Professional pitch deck creation that clearly communicates your vision, market opportunity, and financial projections to capture investor attention.</p>
           </div>
           <div className="service-card">
             <h3>Financial Modeling & Valuation</h3>
-            <p>Detailed financial models including revenue projections, expense forecasts, cash flow analysis, and break-even calculations. Expert business valuation services that establish credible valuations and help you negotiate from a position of strength with potential investors.</p>
+            <p>Detailed models including revenue projections and cash flow analysis. We establish credible valuations to help you negotiate from strength.</p>
           </div>
           <div className="service-card">
-            <h3>Investor Network & Introductions</h3>
-            <p>Access to our extensive network of angel investors, venture capitalists, private equity firms, and strategic corporate investors. We facilitate warm introductions to the right investors who align with your industry, stage, and strategic vision.</p>
+            <h3>Investor Network</h3>
+            <p>Access to our network of angel investors and venture capitalists. We facilitate warm introductions to partners who align with your industry.</p>
           </div>
           <div className="service-card">
-            <h3>Deal Structuring & Term Sheet Negotiation</h3>
-            <p>Expert guidance on structuring equity deals, convertible notes, SAFEs, and other funding instruments. We help you understand and negotiate term sheets, ensuring favorable terms on valuation, equity dilution, board composition, and investor rights.</p>
+            <h3>Deal Structuring</h3>
+            <p>Expert guidance on equity deals, convertible notes, and SAFEs. We ensure favorable terms on valuation and investor rights.</p>
           </div>
           <div className="service-card">
-            <h3>Due Diligence & Compliance Support</h3>
-            <p>Complete preparation for investor due diligence including financial documentation, legal compliance verification, and data room setup. We ensure your business is investor-ready with all necessary documentation organized and potential red flags addressed proactively.</p>
+            <h3>Due Diligence Support</h3>
+            <p>Complete preparation for investor due diligence, including financial documentation and data room setup to ensure you are investor-ready.</p>
           </div>
         </div>
       </section>
 
       <section className="why-choose">
-        <h2>Why Choose eTaxMentor for Fundraising Advisory?</h2>
-        <p>With extensive experience supporting startups and growth-stage companies through successful funding rounds, eTaxMentor combines financial expertise, strategic insight, and investor relationships to maximize your fundraising success. Our team includes professionals with backgrounds in finance, investment banking, and strategic consulting.</p>
-        
-        <div className="features-list">
-          <ul>
-            <li>Proven track record of helping businesses successfully raise capital across multiple funding stages and instruments.</li>
-            <li>Deep expertise in financial modeling, valuation methodologies, and investor expectations across various industries.</li>
-            <li>Extensive network of angel investors, venture capitalists, and institutional funding sources for strategic introductions.</li>
-            <li>Comprehensive support from initial strategy through term sheet negotiation, closing, and post-funding integration.</li>
-            <li>Transparent, founder-friendly approach that prioritizes your long-term interests and helps you retain appropriate control.</li>
-            <li>Technology-driven solutions including annual budgeting, forecasting, board deck preparation, and SaaS metrics tracking.</li>
-          </ul>
+        <div className="why-choose-container">
+          <div className="why-choose-text">
+            <h2>Why Choose eTaxMentor?</h2>
+            <div className="features-list">
+              <ul>
+                <li>Proven track record across multiple funding stages and instruments.</li>
+                <li>Deep expertise in financial modeling and investor expectations.</li>
+                <li>Extensive network of VCs and institutional funding sources.</li>
+                <li>Comprehensive support from strategy through to closing.</li>
+                <li>Founder-friendly approach prioritizing your long-term interests.</li>
+              </ul>
+            </div>
+          </div>
+          <div className="why-choose-image">
+            <img src="/advser/img0.png" alt="Fundraising Advisory" />
+          </div>
         </div>
       </section>
 
       <section className="experience-section">
-        <h2>Ready to Secure Funding for Your Business?</h2>
-        <h2>Turn Your Vision into Investment-Ready Reality</h2>
-        <p>Let eTaxMentor's fundraising experts help you craft a winning strategy, connect with the right investors, and close your funding round successfully.</p>
-        <a href="#contact" className="cta-button">Schedule Your Free Fundraising Consultation</a>
+        <div className="experience-container">
+          <div className="experience-text">
+            <h2 className="text-3xl-white">Ready to Expand Your Global Presence?</h2>
+            <p>Let eTaxMentor's experts help you manage cross-border operations smoothly.</p>
+            <a href="#contact" className="cta-button">Contact Our Experts</a>
+          </div>
+          <div className="experience-image">
+            <img src="/advser/img4.1.png" alt="Global Expansion" />
+          </div>
+        </div>
       </section>
 
+      {/* --- CONTACT FORM --- */}
       <section id="contact" className="contact-form-section">
         <div className="contact-container">
-          <div className="contact-header">
-            <h2>Send us a Note</h2>
-            <p>
-              Thankyou for choosing eTaxMentor for your tax and financial needs. We value your feedback, 
-              inquiries and concerns. Our dedicated team is here to assist you. Please feel free 
-              to reach out to us.
+          <div className="contact-header" style={{marginBottom: '2.5rem'}}>
+            <h2 style={{color: '#3b4b6b', fontSize: '2rem', fontWeight: '700'}}>Send us a Note</h2>
+            <p style={{color: '#5a6b8a', fontSize: '1.1rem'}}>
+              Thank you for choosing eTaxMentor. Our dedicated team is here to assist you with your fundraising and investment needs.
             </p>
           </div>
-          <form>
+          <form onSubmit={handleSubmit}>
             <div className="form-row">
               <input type="text" placeholder="Name" className="input-field" required />
               <input type="email" placeholder="Email" className="input-field" required />
               <input type="text" placeholder="Mobile No" className="input-field" required />
             </div>
             
-            <label className="label-text">Purpose of Inquiry</label>
-            <textarea className="textarea-field" placeholder="Tell us more about your requirements..." required></textarea>
+            <label style={{display: 'block', marginBottom: '0.5rem', fontWeight: '600', color: '#1e3c72'}}>Purpose of Enquiry</label>
+            <textarea className="textarea-field" style={{minHeight: '150px', marginBottom: '1.5rem'}} placeholder="Tell us more about your requirements..." required></textarea>
             
-            <div className="file-upload-container">
-              <label className="label-text">Attach Supporting Documents (Optional)</label>
-              
+            <div className="file-upload-container" style={{marginBottom: '2rem'}}>
+              <label style={{display: 'block', marginBottom: '0.8rem', fontWeight: '600', color: '#1e3c72'}}>Attach Supporting Documents (Optional)</label>
               <label htmlFor="user-file-upload" className="choose-file-btn">
-                Choose a File
+                {fileName ? fileName : 'Choose a File'}
               </label>
               <input 
                 id="user-file-upload" 
                 type="file" 
-                className="file-input-hidden" 
+                style={{display: 'none'}}
                 accept=".jpg,.jpeg,.png,.pdf,.doc,.docx"
+                onChange={handleFileChange}
               />
-              
-              <p style={{fontSize: '0.8rem', color: '#666', marginTop: '5px'}}>
+              <p style={{fontSize: '0.85rem', color: '#666', marginTop: '8px'}}>
                 Supported formats: PDF, DOC, PNG, JPG
               </p>
             </div>
             
-            <button type="submit" className="submit-btn">
+            <button type="submit" style={{backgroundColor: '#0066ff', color: 'white', border: 'none', padding: '1.2rem 2.5rem', borderRadius: '8px', cursor: 'pointer', fontSize: '1.1rem', fontWeight: '600', width: 'fit-content'}}>
               Submit Your Message Securely!
             </button>
           </form>

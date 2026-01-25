@@ -1,13 +1,11 @@
 'use client';
 
-'use client';
-
-import React, { useState, ChangeEvent, FormEvent } from 'react';
+import React, { useState } from 'react';
 
 const FEMAAdvisory = () => {
   const [fileName, setFileName] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
-  
+
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       setFileName(e.target.files[0].name);
@@ -18,11 +16,8 @@ const FEMAAdvisory = () => {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const form = e.currentTarget; // Store reference to the form
-    
+    const form = e.currentTarget;
     setIsSubmitted(true);
-    
-    // Reset form after 5 seconds
     setTimeout(() => {
       setIsSubmitted(false);
       setFileName('');
@@ -75,157 +70,68 @@ const FEMAAdvisory = () => {
             line-height: 1.6;
         }
 
-        /* Header Styles */
-        header {
-            background: white;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        nav {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 3rem;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-        }
-
-        .logo-icon {
-            background: #1e3c72;
-            color: white;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 1.2rem;
-        }
-
-        .logo-text h1 {
-            color: #1e3c72;
-            font-size: 1.5rem;
-        }
-
-        .logo-text p {
-            color: #666;
-            font-size: 0.85rem;
-        }
-
-        .nav-menu {
-            display: flex;
-            list-style: none;
-            gap: 2.5rem;
-            align-items: center;
-        }
-
-        .nav-menu > li {
-            position: relative;
-        }
-
-        .nav-menu > li > a {
-            text-decoration: none;
-            color: #333;
-            font-weight: 500;
-            font-size: 1rem;
-            padding: 0.5rem 0;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            transition: color 0.3s;
-        }
-
-        .nav-menu > li > a:hover {
-            color: #1e3c72;
-        }
-
-        .arrow {
-            font-size: 0.7rem;
-            transition: transform 0.3s;
-        }
-
-        .dropdown {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            background: white;
-            min-width: 300px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-            border-radius: 8px;
-            padding: 1rem 0;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(-10px);
-            transition: all 0.3s ease;
-            margin-top: 0.5rem;
-            list-style: none;
-        }
-
-        .nav-menu > li:hover .dropdown {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-
-        .nav-menu > li:hover .arrow {
-            transform: rotate(180deg);
-        }
-
-        .dropdown li a {
-            display: block;
-            padding: 0.75rem 1.5rem;
-            color: #333;
-            text-decoration: none;
-            transition: all 0.3s;
-            border-left: 3px solid transparent;
-        }
-
-        .dropdown li a:hover {
-            background: #f5f7fa;
-            border-left-color: #1e3c72;
-            color: #1e3c72;
-        }
-
-        /* Hero Section */
+        /* --- UPDATED HERO SECTION --- */
         .hero {
             background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
             color: white;
-            padding: 6rem 2rem 4rem;
-            text-align: center;
+            padding: 6rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 500px;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .hero-content {
+            flex: 1;
+            text-align: left;
         }
 
         .hero h1 {
-            font-size: 3rem;
+            font-size: 3.2rem;
             margin-bottom: 1.5rem;
             font-weight: 700;
+            line-height: 1.2;
             color: white;
         }
 
         .hero p {
-            font-size: 1.25rem;
-            max-width: 900px;
-            margin: 0 auto 2.5rem;
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2.5rem;
             line-height: 1.8;
             opacity: 0.95;
             color: white;
         }
 
+        .hero-image-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            max-width: 550px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        /* --- REMAINING STYLES --- */
         .cta-button {
             display: inline-block;
             background: white;
             color: #1e3c72;
-            padding: 1.25rem 3rem;
+            padding: 1.1rem 2.5rem;
             border-radius: 8px;
             text-decoration: none;
             font-weight: 600;
@@ -239,7 +145,6 @@ const FEMAAdvisory = () => {
             box-shadow: 0 6px 20px rgba(0,0,0,0.3);
         }
 
-        /* Services Overview */
         .services-overview {
             background: #f8f9fa;
             padding: 4rem 2rem;
@@ -249,10 +154,8 @@ const FEMAAdvisory = () => {
         .services-overview h2 {
             font-size: 2.5rem;
             color: #1e3c72;
-            margin-bottom: 1rem;
         }
 
-        /* Why Section */
         .why-section {
             max-width: 1400px;
             margin: 0 auto;
@@ -272,7 +175,6 @@ const FEMAAdvisory = () => {
             max-width: 900px;
             margin: 0 auto 4rem;
             color: #555;
-            line-height: 1.8;
         }
 
         .services-grid {
@@ -291,55 +193,18 @@ const FEMAAdvisory = () => {
             border-top: 4px solid #1e3c72;
         }
 
-        .service-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
-        }
+        .service-card:hover { transform: translateY(-8px); }
 
-        .service-card h3 {
-            color: #1e3c72;
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
+        .service-card h3 { color: #1e3c72; margin-bottom: 1rem; }
 
-        .service-card p {
-            color: #666;
-            line-height: 1.8;
-        }
+        .why-choose { max-width: 1400px; margin: 0 auto; padding: 5rem 2rem; }
+        .why-choose-container { display: flex; align-items: center; justify-content: space-between; gap: 50px; }
+        .why-choose-text { flex: 1; text-align: left; }
+        .why-choose-image { flex: 1; display: flex; justify-content: flex-end; }
+        .why-choose-image img { max-width: 70%; height: auto; border-radius: 12px; }
+        .why-choose h2 { font-size: 2.5rem; color: #1e3c72; text-align: left; margin-bottom: 1.5rem; }
 
-        /* Why Choose Section */
-        .why-choose {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 5rem 2rem;
-        }
-
-        .why-choose h2 {
-            font-size: 2.5rem;
-            color: #1e3c72;
-            margin-bottom: 1.5rem;
-            text-align: center;
-        }
-
-        .why-choose p {
-            font-size: 1.1rem;
-            text-align: center;
-            max-width: 900px;
-            margin: 0 auto 3rem;
-            color: #555;
-            line-height: 1.8;
-        }
-
-        .features-list {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .features-list ul {
-            list-style: none;
-            padding: 0;
-        }
-
+        .features-list { max-width: 800px; margin: 0 auto; }
         .features-list li {
             background: white;
             padding: 1.5rem;
@@ -347,230 +212,138 @@ const FEMAAdvisory = () => {
             border-radius: 8px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.05);
             border-left: 4px solid #1e3c72;
-            font-size: 1.05rem;
-            color: #555;
+            list-style: none;
         }
 
-        .features-list li::before {
-            content: "✓ ";
-            color: #4ade80;
-            font-weight: bold;
-            margin-right: 0.5rem;
-        }
-
-        /* Experience Section */
         .experience-section {
             background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
             color: white;
             padding: 5rem 2rem;
-            text-align: center;
         }
+        .experience-container { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 50px; }
+        .experience-text { flex: 1; text-align: left; }
+        .experience-image { flex: 1; display: flex; justify-content: flex-end; }
+        .experience-image img { max-width: 70%; height: auto; border-radius: 12px; }
+        .text-3xl-white { font-size: 3rem !important; color: white !important; margin-bottom: 1.5rem; }
 
-        .experience-section h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
-            color: white;
-        }
-
-        .experience-section p {
-            font-size: 1.2rem;
-            margin-bottom: 2.5rem;
-            opacity: 0.95;
-            color: white;
-        }
-
-        /* CONTACT FORM SECTION */
-        .contact-form-section {
-            background-color: #f0f7ff;
-            padding: 5rem 3rem;
-            display: flex;
-            justify-content: center;
-        }
-
-        .contact-container {
-            max-width: 1100px;
-            width: 100%;
-        }
-
-        .contact-header h2 {
-            color: #3b4b6b;
-            font-size: 1.8rem;
-            margin-bottom: 1rem;
-            font-weight: 600;
-        }
-
-        .contact-header p {
-            color: #5a6b8a;
-            margin-bottom: 2.5rem;
-            max-width: 900px;
-            font-size: 1.1rem;
-            line-height: 1.5;
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .input-field {
-            width: 100%;
-            padding: 1rem;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            font-size: 1rem;
-            outline: none;
-            background: white;
-        }
-
-        .label-text {
-            display: block;
-            color: #3b4b6b;
-            margin-bottom: 0.5rem;
-            font-size: 1.1rem;
-            font-weight: 500;
-        }
-
-        .textarea-field {
-            width: 100%;
-            padding: 1rem;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            min-height: 150px;
-            margin-bottom: 1.5rem;
-            resize: vertical;
-            font-family: inherit;
-        }
-
-        /* FILE UPLOAD STYLING */
-        .file-upload-container {
-            margin-bottom: 2rem;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .choose-file-btn {
-            display: inline-block;
-            padding: 10px 20px;
-            background-color: #ffffff;
-            color: #1e3c72;
-            border: 2px solid #1e3c72;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            text-align: center;
-            width: fit-content;
-            transition: all 0.3s ease;
-        }
-
-        .choose-file-btn:hover {
-            background-color: #1e3c72;
-            color: #ffffff;
-        }
-
-        .file-input-hidden {
-            display: none;
-        }
-
-        .submit-btn {
-            background-color: #0066ff;
-            color: white;
-            padding: 0.9rem 2.2rem;
-            border: none;
-            border-radius: 6px;
-            font-weight: 500;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: background 0.3s ease;
-        }
-
-        .submit-btn:hover {
-            background-color: #0052cc;
-        }
+        .contact-form-section { background-color: #f0f7ff; padding: 5rem 3rem; display: flex; justify-content: center; }
+        .contact-container { max-width: 1100px; width: 100%; }
+        .form-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 1.5rem; }
+        .input-field, .textarea-field { width: 100%; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 8px; outline: none; }
+        .choose-file-btn { display: inline-block; padding: 10px 20px; border: 2px solid #1e3c72; border-radius: 6px; cursor: pointer; color: #1e3c72; font-weight: 600; }
+        .file-input-hidden { display: none; }
+        .submit-btn { background-color: #0066ff; color: white; padding: 0.9rem 2.2rem; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; }
 
         @media (max-width: 968px) {
-            nav { flex-direction: column; gap: 1rem; padding: 1.5rem; }
-            .nav-menu { flex-direction: column; gap: 1rem; }
+            .hero-container { flex-direction: column; text-align: center; }
+            .hero-content { text-align: center; }
+            .hero p { margin: 0 auto 2.5rem; }
+            .hero-image-wrapper { justify-content: center; }
+            .hero h1 { font-size: 2.4rem; }
             .form-row { grid-template-columns: 1fr; }
-            .hero h1 { font-size: 2rem; }
-            .services-grid { grid-template-columns: 1fr; }
         }
       `}</style>
 
+      {/* --- HERO SECTION --- */}
       <section className="hero">
-        <h1>Expand Internationally with Confidence</h1>
-        <p>Expanding your business globally or managing cross-border transactions? At eTaxMentor, we provide expert FEMA compliance and international business advisory services to help you navigate the complexities of foreign exchange regulations, international taxation, and cross-border operations with confidence and regulatory certainty.</p>
+        <div className="hero-container">
+          <div className="hero-content">
+            <h1>Expand Internationally with Confidence</h1>
+            <p>
+              Expanding your business globally? At eTaxMentor, we provide expert 
+              FEMA compliance and international advisory services to help you navigate 
+              foreign exchange regulations and cross-border operations with ease.
+            </p>
+            <a href="#contact" className="cta-button">Free FEMA Consultation</a>
+          </div>
+          
+          <div className="hero-image-wrapper">
+            {/* In Next.js, files in /public are served at the root. 
+               The path C:\Code\etaxmentor\public\advser\img4.png 
+               maps to /advser/img4.png 
+            */}
+            <img src="/advser/img5.png" alt="International Advisory" />
+          </div>
+        </div>
       </section>
 
+      {/* --- REST OF THE COMPONENT --- */}
       <section className="services-overview">
         <h2>Our FEMA & International Advisory Services</h2>
       </section>
 
       <section className="why-section">
-        <h2>Why FEMA Compliance is Critical for International Business</h2>
-        <p>The Foreign Exchange Management Act governs all cross-border transactions, foreign investments, and international business operations in India. Non-compliance can result in severe penalties, legal complications, and operational disruptions. Our specialized FEMA consultants help multinational corporations, startups, and businesses navigate Indian and overseas bookkeeping, foreign exchange compliances, local law requirements, and international taxation seamlessly.</p>
+        <h2>Why FEMA Compliance is Critical</h2>
+        <p>The Foreign Exchange Management Act governs all cross-border transactions in India. Non-compliance can result in severe penalties. We help you navigate Indian and overseas requirements seamlessly.</p>
 
         <div className="services-grid">
           <div className="service-card">
             <h3>FEMA Compliance & RBI Approvals</h3>
-            <p>Complete assistance with FEMA regulations, RBI guidelines, and obtaining necessary approvals for foreign exchange transactions. We ensure your business stays fully compliant with all regulatory requirements and reporting obligations.</p>
+            <p>Complete assistance with FEMA regulations and obtaining necessary approvals for foreign exchange transactions.</p>
           </div>
           <div className="service-card">
-            <h3>Cross-Border Transaction Management</h3>
-            <p>Expert guidance on managing international payments, foreign investments, inbound and outbound remittances, and foreign currency transactions while maintaining complete documentation and compliance records.</p>
+            <h3>Cross-Border Management</h3>
+            <p>Expert guidance on managing international payments, inbound/outbound remittances, and currency transactions.</p>
           </div>
           <div className="service-card">
-            <h3>Foreign Direct Investment Advisory</h3>
-            <p>Strategic planning and structuring for foreign direct investments in India, including guidance on FDI routes, sectoral caps, approval mechanisms, and structuring investments to optimize tax efficiency and regulatory compliance.</p>
+            <h3>FDI Advisory</h3>
+            <p>Strategic planning for Foreign Direct Investments, including sectoral caps and approval mechanisms.</p>
           </div>
           <div className="service-card">
-            <h3>International Tax Planning & Structuring</h3>
-            <p>Comprehensive international tax advisory covering transfer pricing, double taxation avoidance agreements, withholding tax compliance, and tax-efficient structures for global operations to minimize tax liabilities across jurisdictions.</p>
+            <h3>International Tax Planning</h3>
+            <p>Advisory covering transfer pricing, DTAA, and tax-efficient global structures.</p>
           </div>
           <div className="service-card">
-            <h3>Overseas Investment & ODI Compliance</h3>
-            <p>Complete support for Indian companies investing overseas, including ODI structuring, RBI reporting, compliance with overseas investment rules, and strategic planning for global expansion while adhering to FEMA regulations.</p>
+            <h3>ODI Compliance</h3>
+            <p>Support for Indian companies investing overseas, including ODI structuring and RBI reporting.</p>
           </div>
           <div className="service-card">
-            <h3>Company Setup & Foreign Entity Registration</h3>
-            <p>End-to-end assistance for foreign companies setting up operations in India, including choosing the right business structure (subsidiary, branch office, liaison office), obtaining licenses, and managing incorporation formalities under FEMA guidelines.</p>
+            <h3>Foreign Entity Registration</h3>
+            <p>Assistance for foreign companies setting up in India via subsidiaries, branch, or liaison offices.</p>
           </div>
         </div>
       </section>
 
       <section className="why-choose">
-        <h2>Why Choose eTaxMentor for FEMA Advisory?</h2>
-        <p>With multinational corporations and startups trusting us to manage their Indian and overseas operations, eTaxMentor brings deep expertise in foreign exchange compliances, local law requirements, and international taxation. Our team has successfully helped clients smoothly navigate complex cross-border transactions and regulatory requirements.</p>
-        
-        <div className="features-list">
-          <ul>
-            <li>Expert team with extensive experience in FEMA regulations, RBI guidelines, and international tax laws across multiple jurisdictions.</li>
-            <li>Proven track record with multinational corporations managing complex Indian and overseas bookkeeping and compliance requirements.</li>
-            <li>Comprehensive support covering foreign exchange compliances, local law adherence, and international taxation matters.</li>
-            <li>Strategic advisory for business structure selection, foreign investments, and cross-border transaction optimization.</li>
-            <li>Complete regulatory compliance management ensuring all RBI reporting, documentation, and approval requirements are met on time.</li>
-            <li>Dedicated partnership approach acting as your guiding partner at every stage of international business expansion and operations.</li>
-          </ul>
+        <div className="why-choose-container">
+          <div className="why-choose-text">
+            <h2>Why Choose eTaxMentor?</h2>
+            <div className="features-list">
+              <ul>
+                <li>Expert team with extensive experience in RBI guidelines and international tax laws.</li>
+                <li>Proven track record with MNCs managing complex overseas bookkeeping.</li>
+                <li>Comprehensive support covering local law adherence and foreign exchange.</li>
+                <li>Strategic advisory for transaction optimization and business structure.</li>
+                <li>Complete regulatory management ensuring all reporting is met on time.</li>
+              </ul>
+            </div>
+          </div>
+          <div className="why-choose-image">
+            <img src="/advser/img0.png" alt="FEMA Advisory" />
+          </div>
         </div>
       </section>
 
       <section className="experience-section">
-        <h2>Ready to Expand Your Global Presence?</h2>
-        <h2>Navigate International Business with Confidence</h2>
-        <p>Let eTaxMentor's FEMA experts help you manage cross-border operations smoothly while ensuring complete regulatory compliance.</p>
-        <a href="#contact" className="cta-button">Schedule Your Free FEMA Consultation</a>
+        <div className="experience-container">
+          <div className="experience-text">
+            <h2 className="text-3xl-white">Ready to Expand Your Global Presence?</h2>
+            <p>Let eTaxMentor's experts help you manage cross-border operations smoothly.</p>
+            <a href="#contact" className="cta-button">Contact Our Experts</a>
+          </div>
+          <div className="experience-image">
+            <img src="/advser/img4.1.png" alt="Global Expansion" />
+          </div>
+        </div>
       </section>
 
+      {/* --- CONTACT FORM --- */}
       <section id="contact" className="contact-form-section">
         <div className="contact-container">
-          <div className="contact-header">
-            <h2>Send us a Note</h2>
-            <p>
-              Thankyou for choosing eTaxMentor for your tax and financial needs. We value your feedback, 
-              inquiries and concerns. Our dedicated team is here to assist you. Please feel free 
-              to reach out to us.
+          <div className="contact-header" style={{marginBottom: '2.5rem'}}>
+            <h2 style={{color: '#3b4b6b', fontSize: '2rem', fontWeight: '700'}}>Send us a Note</h2>
+            <p style={{color: '#5a6b8a', fontSize: '1.1rem'}}>
+              Thank you for choosing eTaxMentor. Our dedicated team is here to assist you with your compliance needs.
             </p>
           </div>
           <form onSubmit={handleSubmit}>
@@ -580,29 +353,27 @@ const FEMAAdvisory = () => {
               <input type="text" placeholder="Mobile No" className="input-field" required />
             </div>
             
-            <label className="label-text">Purpose of Inquiry</label>
-            <textarea className="textarea-field" placeholder="Tell us more about your requirements..." required></textarea>
+            <label style={{display: 'block', marginBottom: '0.5rem', fontWeight: '600', color: '#1e3c72'}}>Purpose of Enquiry</label>
+            <textarea className="textarea-field" style={{minHeight: '150px', marginBottom: '1.5rem'}} placeholder="Tell us more about your requirements..." required></textarea>
             
-            <div className="file-upload-container">
-              <label className="label-text">Attach Supporting Documents (Optional)</label>
-              
+            <div className="file-upload-container" style={{marginBottom: '2rem'}}>
+              <label style={{display: 'block', marginBottom: '0.8rem', fontWeight: '600', color: '#1e3c72'}}>Attach Supporting Documents (Optional)</label>
               <label htmlFor="user-file-upload" className="choose-file-btn">
                 {fileName ? fileName : 'Choose a File'}
               </label>
               <input 
                 id="user-file-upload" 
                 type="file" 
-                className="file-input-hidden" 
+                style={{display: 'none'}}
                 accept=".jpg,.jpeg,.png,.pdf,.doc,.docx"
                 onChange={handleFileChange}
               />
-              
-              <p style={{fontSize: '0.8rem', color: '#666', marginTop: '5px'}}>
+              <p style={{fontSize: '0.85rem', color: '#666', marginTop: '8px'}}>
                 Supported formats: PDF, DOC, PNG, JPG
               </p>
             </div>
             
-            <button type="submit" className="submit-btn">
+            <button type="submit" style={{backgroundColor: '#0066ff', color: 'white', border: 'none', padding: '1.2rem 2.5rem', borderRadius: '8px', cursor: 'pointer', fontSize: '1.1rem', fontWeight: '600', width: 'fit-content'}}>
               Submit Your Message Securely!
             </button>
           </form>
