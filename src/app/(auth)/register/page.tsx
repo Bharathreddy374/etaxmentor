@@ -140,7 +140,7 @@ export default function RegisterPage() {
                 error={errors.name}
                 required
               />
-              <User className="absolute right-3 top-9 w-5 h-5 text-gray-400" />
+              <User className="absolute right-3 top-9 -translate-y-1/2 w-5 h-5 text-gray-400" />
             </div>
 
             <div className="relative">
@@ -153,7 +153,7 @@ export default function RegisterPage() {
                 error={errors.email}
                 required
               />
-              <Mail className="absolute right-3 top-9 w-5 h-5 text-gray-400" />
+              <Mail className="absolute right-3 top-9 -translate-y-1/2 w-5 h-5 text-gray-400" />
             </div>
 
             <div className="relative">
@@ -166,7 +166,7 @@ export default function RegisterPage() {
                 error={errors.phone}
                 required
               />
-              <Phone className="absolute right-3 top-9 w-5 h-5 text-gray-400" />
+              <Phone className="absolute right-3 top-9 -translate-y-1/2 w-5 h-5 text-gray-400" />
             </div>
 
             <div className="relative">
@@ -183,7 +183,7 @@ export default function RegisterPage() {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-9 text-gray-400 hover:text-gray-600"
+                className="absolute right-3 top-9 -translate-y-1/2 text-gray-400 hover:text-gray-600"
               >
                 {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
               </button>
@@ -199,7 +199,7 @@ export default function RegisterPage() {
                 error={errors.confirmPassword}
                 required
               />
-              <Lock className="absolute right-3 top-9 w-5 h-5 text-gray-400" />
+              <Lock className="absolute right-3 top-9 -translate-y-1/2 w-5 h-5 text-gray-400" />
             </div>
 
             <div>
