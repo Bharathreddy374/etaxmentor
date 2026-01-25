@@ -1,10 +1,12 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { useState } from 'react'
 import { Menu, X, ChevronDown,Phone,Mail ,User, LogOut, LayoutDashboard } from 'lucide-react'
 import { NAV_LINKS,APP_CONFIG } from '@/lib/constants'
 import { useAuth } from '@/contexts'
+import logo from '../../../public/logo12.jpeg';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -24,13 +26,19 @@ export default function Header() {
         <div className="flex items-center justify-between h-16 md:h-20 px-4 md:px-6 -mx-4 md:-mx-6">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 shrink-0">
-            <div className="w-12 h-12 bg-linear-to-br from-[#1E3A8A] to-[#3B82F6] rounded-lg flex items-center justify-center shadow-md">
+            {/* <div className="w-12 h-12 bg-linear-to-br from-[#1E3A8A] to-[#3B82F6] rounded-lg flex items-center justify-center shadow-md">
               <span className="text-white font-bold text-xl">eT</span>
             </div>
             <div className="flex flex-col leading-tight">
               <span className="text-lg md:text-2xl font-bold text-[#1E3A8A]">eTaxMentor</span>
               <span className="text-xs md:text-[11px] text-gray-500 -mt-0.5 hidden sm:block font-medium">Expert Tax Solutions</span>
-            </div>
+            </div> */}
+            <Image
+              src={logo}
+              alt="eTaxMentor Logo"
+              className="w-32 md:w-40 object-contain"
+              priority
+            />
           </Link>
 
           {/* Desktop Navigation */}

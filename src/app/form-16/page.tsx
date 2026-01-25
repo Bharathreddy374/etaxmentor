@@ -6,7 +6,7 @@ import './tds-portal.css';
 
 const TDSPortal = () => {
   const [activeTab, setActiveTab] = useState('home');
-  const [uploadFile, setUploadFile] = useState(null);
+  const [uploadFile, setUploadFile] = useState<File | null>(null);
   const [formData, setFormData] = useState({
     fullName: '',
     mobile: '',
@@ -16,8 +16,8 @@ const TDSPortal = () => {
   const [uploadSuccess, setUploadSuccess] = useState(false);
   const [uploadError, setUploadError] = useState('');
 
-  const handleFileChange = (e) => {
-    const file = e.target.files[0];
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
     if (file) {
       if (file.type !== 'application/pdf') {
         setUploadError('Please upload a PDF file only');
@@ -34,14 +34,14 @@ const TDSPortal = () => {
     }
   };
 
-  const handleInputChange = (e) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!formData.fullName || !formData.mobile || !formData.companyName) {
       setUploadError('Please fill all required fields');
