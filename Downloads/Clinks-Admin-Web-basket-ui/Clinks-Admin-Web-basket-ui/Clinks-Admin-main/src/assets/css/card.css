@@ -1,0 +1,35 @@
+.stats-card {
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+  padding: 20px 25px;
+}
+.stats-card h5 {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.stats-card .stat-value {
+  font-size: 22px;
+  font-weight: bold;
+}
+.stats-card .stat-label {
+  font-size: 13px;
+  opacity: 0.7;
+}
+/* Make card spacing uniform everywhere */
+.card,
+.metric-card {
+  margin-bottom: 1.5rem; /* Same space for all pages */
+}
+
+/* Ensure each card has same padding inside */
+.card {
+  padding: 1.25rem;
+}
+
+/* Remove weird overridden margins from grid items */
+.col-lg-4,
+.col-md-6,
+.col-12 {
+  margin-bottom: 1.5rem !important;
+}

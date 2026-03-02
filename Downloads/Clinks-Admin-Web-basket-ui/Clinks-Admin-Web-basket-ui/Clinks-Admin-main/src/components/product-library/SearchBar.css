@@ -1,0 +1,90 @@
+/* SearchBar.css — matches searchbar-wrapper / searchbar-input-container classes */
+
+.searchbar-wrapper {
+  width: 100%;
+}
+
+.searchbar-input-container {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #e1e4eb;
+  border-radius: 12px;
+  padding: 8px 10px;
+  transition: box-shadow 160ms ease, border-color 160ms ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.searchbar-input-container:focus-within {
+  border-color: #bfc7d8;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+.searchbar-icon {
+  color: #b1b7c6;
+  font-size: 17px;
+  display: inline-flex;
+  align-items: center;
+  margin-right: 10px;
+  width: 26px;
+  justify-content: center;
+}
+
+.searchbar-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #333;
+  background: transparent;
+  padding: 6px 4px;
+}
+
+.searchbar-input::placeholder {
+  color: #b7bdc9;
+}
+
+.searchbar-go-btn {
+  padding: 6px 14px;
+  border-radius: 10px;
+  border: 1px solid #d0d4dd;
+  background: #f5f7fa;
+  color: #333;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.searchbar-go-btn:hover {
+  background: #e9ecf1;
+  border-color: #c4c9d4;
+}
+
+.searchbar-go-btn:active {
+  transform: scale(0.97);
+}
+
+.searchbar-go-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* small spinner */
+.searchbar-spinner {
+  margin-left: 8px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #e2e5ee;
+  border-top-color: #333;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 480px) {
+  .searchbar-input-container { padding: 7px; }
+  .searchbar-go-btn { padding: 6px 10px; font-size: 12px; }
+  .searchbar-icon { width: 22px; font-size: 15px; }
+}

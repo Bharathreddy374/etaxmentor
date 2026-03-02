@@ -1,0 +1,81 @@
+/* /src/pages/components/stats-cards/StatsCard.css */
+
+/* Card wrapper – matches Metronic style (simple, no fancy effects) */
+.metric-card {
+  background-color: #ffffff;
+  border-radius: 0.42rem;
+  padding: 1.5rem 1.25rem;
+  box-shadow: 0 0 13px 0 rgba(82, 63, 105, 0.05);
+  height: 100%;
+  display: flex;
+  align-items: stretch;
+  margin-bottom: 1.5rem;
+}
+
+/* Inner layout */
+.metric-card__content {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  width: 100%;
+}
+
+/* LEFT SIDE: icon + main value */
+.metric-card__main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Only the icon inside our metric card – DOES NOT touch global .svg-icon */
+.metric-card__icon {
+  margin-bottom: 0.5rem;
+}
+
+.metric-card__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Main number */
+.metric-card__value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #181c32;
+}
+
+/* Main label */
+.metric-card__label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #b5b5c3;
+}
+
+/* RIGHT SIDE: Cork / Limerick column */
+.metric-card__split {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0.35rem;
+}
+
+/* Split item labels */
+.metric-card__split-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #b5b5c3;
+}
+
+/* Split item values */
+.metric-card__split-value {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #181c32;
+}
+
+/* Remove any hover/scale/fancy effects – mentor ne bola simple rakhna */
+.metric-card,
+.metric-card * {
+  transition: none !important;
+}

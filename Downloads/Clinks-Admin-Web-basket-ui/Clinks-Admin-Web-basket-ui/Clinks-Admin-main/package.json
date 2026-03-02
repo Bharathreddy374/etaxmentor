@@ -1,0 +1,115 @@
+{
+  "name": "clinks",
+  "version": "0.1.0",
+  "private": true,
+  "meta": {
+    "installNote": "Run `npm install --legacy-peer-deps` because react-charts and radium ship legacy React 16 peerDependencies."
+  },
+  "dependencies": {
+    "@mars/heroku-js-runtime-env": "^3.0.2",
+    "@material-ui/core": "^4.9.10",
+    "@material-ui/icons": "^4.11.2",
+    "@react-google-maps/api": "^2.20.7",
+    "@stripe/react-stripe-js": "^1.1.2",
+    "@stripe/stripe-js": "^1.7.0",
+    "@testing-library/jest-dom": "^5.14.1",
+    "@testing-library/react": "^11.2.7",
+    "@testing-library/user-event": "^12.8.3",
+    "axios": "^1.7.7",
+    "bootstrap": "^5.1.3",
+    "chart.js": "^2.9.3",
+    "cropperjs": "^1.5.12",
+    "draft-js": "^0.11.5",
+    "draft-js-export-html": "^1.4.1",
+    "draft-js-import-html": "^1.4.1",
+    "file-saver": "^2.0.5",
+    "html-to-draftjs": "^1.5.0",
+    "jquery": "^3.4.1",
+    "jwt-decode": "^2.2.0",
+    "limax": "^2.1.0",
+    "lottie-web": "^5.7.1",
+    "moment": "^2.24.0",
+    "print-js": "^1.6.0",
+    "printd": "^1.5.0",
+    "rc-slider": "^9.7.5",
+    "react": "^17.0.1",
+    "react-bootstrap": "^1.0.0-beta.14",
+    "react-chartjs-2": "^2.9.0",
+    "react-charts": "^2.0.0-beta.6",
+    "react-chips": "^0.8.0",
+    "react-collapsible": "^2.8.0",
+    "react-color": "^2.18.1",
+    "react-content-loader": "^5.0.4",
+    "react-copy-to-clipboard": "^5.0.3",
+    "react-csv": "^2.0.1",
+    "react-dom": "^17.0.1",
+    "react-draft-wysiwyg": "^1.14.5",
+    "react-flatpickr": "^3.10.0",
+    "react-google-maps-loader": "^4.2.6",
+    "react-google-places-suggest": "^3.9.2",
+    "react-infinite-scroller": "^1.2.4",
+    "react-inlinesvg": "^2.3.0",
+    "react-phone-input-2": "^2.13.5",
+    "react-portal": "^4.2.1",
+    "react-router-dom": "^5.1.2",
+    "react-scripts": "4.0.3",
+    "react-select": "^3.0.8",
+    "react-select-async-paginate": "^0.3.9",
+    "react-share": "^4.4.0",
+    "react-sortable-hoc": "^1.11.0",
+    "react-switch": "^5.0.1",
+    "react-table": "^6.10.3",
+    "react-toastify": "^6.0.5",
+    "react-tooltip": "^4.2.6",
+    "typeface-poppins": "0.0.72",
+    "web-vitals": "^1.1.2",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.16.0",
+    "@babel/plugin-proposal-nullish-coalescing-operator": "^7.18.6",
+    "@babel/plugin-proposal-optional-chaining": "^7.21.0",
+    "@babel/plugin-proposal-private-property-in-object": "latest",
+    "@babel/preset-env": "^7.16.0",
+    "@babel/preset-react": "^7.16.0"
+  },
+  "overrides": {
+    "react-charts": {
+      "react": "^17.0.2"
+    },
+    "radium": {
+      "react": "^17.0.2"
+    }
+  },
+  "resolutions": {
+    "@babel/core": "^7.16.0"
+  },
+  "engines": {
+    "node": "16.13.0",
+    "npm": "8.1.0"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts --openssl-legacy-provider build",
+    "test": "react-scripts --openssl-legacy-provider test",
+    "eject": "react-scripts eject"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}

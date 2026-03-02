@@ -1,0 +1,91 @@
+/* Settings Page */
+.wizard-step {
+  cursor: pointer;
+}
+
+.kt-menu__nav li {
+  list-style-type: none;
+  margin-top: 20px;
+}
+
+.secondary-bg {
+  background-color: #000000;
+  border-color: #000000;
+  color: #fff;
+}
+
+.table-fixed {
+  table-layout: fixed;
+}
+
+.vendor-logo {
+  background-size: contain !important;
+}
+
+/*** Not Found Page Styles ***/
+.notFound-container {
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  gap: 1rem;
+  background: white;
+  height: 100vh;
+  color: white;
+  overflow-y: hidden;
+  background: #d6d6da;
+}
+
+.logo-section img {
+  width: 85%;
+}
+
+.notFound-container h2 {
+  font-size: 50px;
+  margin-top: 1rem;
+  color: #c63030;
+}
+
+.notFound-container h4 {
+  font-size: 30px;
+  color: black;
+}
+
+.notFound-img {
+  width: 40%;
+  margin-bottom: 1rem;
+}
+
+.home-btn {
+  font-size: 1.2rem !important;
+  margin-top: 1rem;
+}
+
+@media (min-width: 700px) {
+  .mt-minus-140 {
+    margin-top: -140px;
+  }
+  .d-md-none {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .w-xs-100 {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  .d-xs-none {
+    display: none;
+  }
+  #category-tabs {
+    display: block;
+  }
+  .table-fixed {
+    overflow-y: auto;
+    display: block;
+  }
+  .d-block-xs {
+    display: block !important;
+  }
+}
